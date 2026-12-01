@@ -2,7 +2,7 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 1.4, **PŘIJATO** vlastníkem 2026-12-01. Anglická verze: `README.en.md`.
+> Stav tohoto README: verze 1.4, **PŘIJATO** vlastníkem 2026-12-01. Anglická verze: `README.md`.
 
 PRCAT je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
