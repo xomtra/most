@@ -1,95 +1,95 @@
 # PRCAT – Process with Review, Controls, Adoption and Traceability
 
-**Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
+**A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Stav tohoto README: verze 1.4, **PŘIJATO** vlastníkem 2026-12-01. Anglická verze: `README.en.md`.
+> Status of this README: version 1.4, **ACCEPTED** by the owner on 2026-12-01. Czech version: `README.cs.md`.
 
-PRCAT je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
+PRCAT is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
-## Pro koho je
-- Jeden vlastník nebo malý tým, AI agenti píšou většinu změn, repozitář na GitHubu (ideálně veřejný), CI v GitHub Actions.
-- Produkty, kde záleží na bezpečnosti, upgradu a pravdivé komunikaci (self-hosted software, datové platformy, nástroje pro uživatele).
-- Méně vhodná pro velké týmy s vlastním procesem a lidskými revizory, pro jednorázové prototypy a pro projekty bez verzovaných dat.
+## Who it is for
+- A single owner or a small team, AI agents writing most changes, a repository on GitHub (ideally public), CI in GitHub Actions.
+- Products where security, upgrades and honest communication matter (self-hosted software, data platforms, user tools).
+- Less suitable for large teams with their own process and human reviewers, for one-off prototypes and for projects without versioned data.
 
-## Jak začít
-1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
-2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
-3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“.
+## Getting started
+1. Read the introduction, the glossary, section 1 (principles) and 5.6 (minimal mode).
+2. Paste the text of section 17.1 into the project instructions and work through the Day 0 checklist (section 16.1, first part).
+3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date".
 
-## Soubory
-| Soubor | Obsah |
+## Files
+| File | Contents |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.4.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v1.4.md` | anglická verze se stejnou strukturou |
-| `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
-| `archive/` | předchozí verze beze změny |
+| `metodika-ai-assisted-vyvoje-v1.4.md` | Czech version (the text for AI context) |
+| `ai-assisted-development-methodology-v1.4.md` | English version with the same structure |
+| `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
+| `archive/` | earlier versions, unchanged |
 
-Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich požadované chování.
+The scripts and checks the text names are not included; the text describes the behaviour they must have.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/prcat](https://github.com/xomtra/prcat) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/prcat](https://github.com/xomtra/prcat) (Issues).
 
 ---
 
-## SWOT: kde je metodika silná a kde slabá
+## SWOT: where the methodology is strong and where it is weak
 
-**Na čem stojí:** jeden projekt (open-source datová platforma, dvě veřejná repa), období 2026-11-22 až 2026-12-01: 238 mergnutých PR (185 produkt, 53 web), 23 vydání produktu; metodika ve verzích 1.0–1.4. Počty jsou z GitHub API k 2026-12-01. Ostatní podklady jsou záznamy projektu (PR, běhy CI, rozhodnutí, oponentury).
+**What it rests on:** one project (an open-source data platform, two public repositories), 2026-11-22 to 2026-12-01: 238 merged PRs (185 product, 53 website), 23 product releases; methodology versions 1.0–1.4. Counts are from the GitHub API as of 2026-12-01. Other evidence comes from project records (PRs, CI runs, decisions, external reviews).
 
-**Jak je hodnoceno:** druh důkazu **M** = změřeno (běh, počet z API), **D** = doloženo záznamem (stav repa, PR, rozhodnutí), **P** = pozorování z praxe bez záznamu, **O** = odhad nebo úsudek. Dopad na cíl metodiky (bezpečný a udržitelný vývoj s AI): **V** vysoký, **S** střední, **N** nízký. U příležitostí a hrozeb i pravděpodobnost (V/S/N). Položky v kvadrantu jsou seřazené podle dopadu.
+**How it is rated:** type of evidence **M** = measured (a run, a count from the API), **D** = documented by a record (repository state, PR, decision), **P** = observation from practice without a record, **O** = estimate or judgement. Impact on the methodology's goal (safe and sustainable development with AI): **H** high, **M** medium, **L** low. Opportunities and threats also have a likelihood (H/M/L). Items in each quadrant are ordered by impact.
 
-**Omezení hodnocení:** jeden projekt, jeden vlastník, devět dní (2026-11-22 až 12-01), bez kontrolní skupiny. Autor, revizor, tester i většina oponentur byly stejná rodina modelů. Analýzu připravila AI, která metodiku spoluvytvářela, a posoudili ji dva AI oponenti (jeden jiné rodiny); verdikty oponentů jsou podklad, rozhoduje vlastník. Platí pro verzi 1.4.
+**Limitations:** one project, one owner, nine days (2026-11-22 to 2026-12-01), no control group. The author, the reviewer, the tester and most of the external reviewers came from the same model family. The analysis was prepared by the AI that co-wrote the methodology and was assessed by two AI reviewers (one from a different family); their verdicts are input, and the owner decides. Valid for version 1.4.
 
-### Silné stránky (S)
-| # | Silná stránka | Důkaz | Dopad |
+### Strengths (S)
+| # | Strength | Evidence | Impact |
 |---|---|---|---|
-| S1 | **Člověk rozhoduje, AI připravuje.** ADR, výslovné „ano“ vlastníka, posudek AI není souhlas; nevratné kroky jen na přímý pokyn. | D: žádné ADR ani změna metodiky nebyly přijaty bez výslovného „ano“ vlastníka; posudky oponentů se slovem „přijmout“ se nezačaly zavádět dřív. (Neplatí pro drobná rozhodnutí uvnitř vláken – viz W2 a antivzory.) | V |
-| S2 | **Nezávislá kontrola ve více vrstvách:** AI revize jinou relací ze skriptu v base větvi, negativní testy od třetí relace s mutační kontrolou, checklist vlastníka u `security`. | M: jedna sada nezávislých testů (350+ testů) chytila všech 18 vložených mutací a našla 7 mezer – mutace ale vkládal sám autor testů, nejde o nezávislé měření; D: bezpečnostní revize fáze před betou bez nálezu vysoké závažnosti | V |
-| S3 | **Upgrade a data od prvního řádku dat:** migrace s verzí schématu, changelog po fragmentech. | D: migrace s verzí schématu od začátku; M: test upgradu N-1 → N běží v CI od zhruba 10. vydání (vznikl pozdě, což vedlo k pravidlu „od prvního vydání“) | S |
-| S4 | **Metodika se učí z reálných selhání:** antivzory a pravidla s doloženým spouštěčem, postup změn 14.1 s oponenturou. | D: každá položka změn verze má doložený důvod z praxe | S |
-| S5 | **Konkrétnost:** šablony (ADR, PR, checklisty, zadání revize a testů), kontrolní seznamy, metriky. | O: nové vlákno začíná bez vymýšlení postupu | S |
-| S6 | **Měřitelné brány s předregistrací.** | D: měření brány kvality dvakrát neprošlo; každá změna metody šla přes ADR s oponenturou, odchylka v dílčí buňce jen s výslovným souhlasem vlastníka | S |
-| S7 | **Zdroj pravdy v souborech.** | D: po ztrátě dokumentu se smazáním chatu se ztráta za 3 dny neopakovala (krátké okno) | N |
+| S1 | **Humans decide, AI prepares.** ADRs, the owner's explicit "yes", an AI verdict is not approval; irreversible steps only on direct instruction. | D: no ADR or methodology change was accepted without the owner's explicit "yes"; external reviews saying "accept" were not adopted early. (Does not cover minor decisions inside threads – see W2 and the anti-patterns.) | H |
+| S2 | **Layered independent checks:** AI review by a different session from a script on the base branch, negative tests by a third session with a mutation check, the owner's checklist on `security` PRs. | M: one set of independent tests (350+ tests) caught all 18 inserted mutations and found 7 gaps – but the mutations were inserted by the test author, so this is not an independent measurement; D: the end-of-phase security review before the beta found nothing of high severity | H |
+| S3 | **Upgrades and data handled from the first line of persistent data:** migrations with schema versioning, changelog as fragments. | D: migrations with schema versioning from the start; M: the N-1 → N upgrade test has run in CI since roughly the 10th release (it came late, which led to the "from the first release" rule) | M |
+| S4 | **The methodology learns from real failures:** anti-patterns and rules with a documented trigger, the 14.1 change procedure with external review. | D: every item in a version's changes has a documented reason from practice | M |
+| S5 | **Concreteness:** templates (ADR, PR, checklists, review and test briefs), checklists, metrics. | O: a new thread can start without inventing its own process | M |
+| S6 | **Measurable gates with pre-registration.** | D: the quality gate measurement failed twice; every change of method went through an ADR with external review, and a deviation in one cell only with the owner's explicit consent | M |
+| S7 | **Source of truth in files.** | D: after a document was lost when a chat was deleted, the loss did not recur within 3 days (a short window) | L |
 
-### Slabé stránky (W)
-| # | Slabá stránka | Důkaz | Dopad |
+### Weaknesses (W)
+| # | Weakness | Evidence | Impact |
 |---|---|---|---|
-| W1 | **Pravidlo bez mechanismu.** Text předbíhá zavedení. | D: z mechanismů verze 1.3 v projektu po 2 dnech neběžel žádný (rozpočet kol, potvrzené riziko, check migrací, lint xfail); P: následovaly kolize čísel migrací a ruční merge přes červenou revizi. Verze 1.4 tomu má předejít adopčním záznamem (W8). | V |
-| W2 | **Zátěž a jediný bod selhání: vlastník.** Rozhodnutí, merge, checklisty a oponentury jdou přes jednoho člověka; zástup při nedostupnosti není. Verze 1.4 přidává tři opakované povinnosti (adopční záznam, revize registru, část B checklistu). | P: rozhodnutí se hromadí do krátkých oken; čas vlastníka není měřený | V |
-| W3 | **Korelované chyby jedné rodiny modelů** (autor, revizor, tester, většina oponentur), revize levným modelem. | O: metodika to uvádí jako riziko; měření druhého modelu probíhá | V |
-| W4 | **Priority a tempo vydávání se nedrží.** | M: 81 ze 185 mergnutých PR produktu má štítek (zbylých 104 vzniklo před zavedením štítků); z nich `security` 39, `infra` 17, `analyzy` 15, `gate-beta` 14 (štítky se mohou překrývat). PR na analýzy a bránu tvoří nejvýš ~36 % štítkovaných, pod cílem ≥ 60 %; bez štítků u starších PR to nejde zobecnit. Vydání: 23 za 8 dní (2026-11-23 až 11-30), i po zavedení release trainu 2 minor verze za 2 dny | V |
-| W5 | **Šum a náklady AI revize.** | M: u dvou `security` PR 8 a 10 běhů revize; u jiného PR červená revize na 9 commitech po sobě kvůli výjimce, kterou vlastník přijal | S |
-| W6 | **Rozsah a tempo změn metodiky:** ~680 řádků (CZ), 5 verzí za 4 dny; čtenář se těžko orientuje, co platí. | M | S |
-| W7 | **Úzký základ důkazů:** jeden projekt, devět dní, před betou, bez kontrolní skupiny; počty PR a vydání měří aktivitu, ne kvalitu. | D | S |
-| W8 | **Mechanismy 1.4 jsou zatím jen procesní** (adopční záznam, rezervace čísel, kolo revize, důkaz u přijatého rizika); účinek ukážou až metriky kap. 15. | O | S |
-| W9 | **Vazba na platformy** (Claude projekt, kontejnery, konektor, GitHub rulesets, Cloudflare); přenos jinam vyžaduje úpravy. | D: několik pravidel řeší chování konkrétní platformy | S |
+| W1 | **A rule without a mechanism.** The text runs ahead of implementation. | D: two days after 1.3, none of its mechanisms ran in the project (round budget, acknowledged risk, migration check, xfail lint); P: colliding migration numbers and manual merges over a red review followed. Version 1.4 aims to prevent this with the adoption record (W8). | H |
+| W2 | **Load and a single point of failure: the owner.** Decisions, merges, checklists and reviews all go through one person; there is no stand-in. Version 1.4 adds three recurring duties (adoption record, backlog review, checklist part B). | P: decisions pile up into short windows; the owner's time is not measured | H |
+| W3 | **Correlated errors of one model family** (author, reviewer, tester, most external reviews), review by a cheap model. | O: the methodology lists this as a risk; measuring a second model is in progress | H |
+| W4 | **Priorities and release pace are not held.** | M: 81 of the 185 merged product PRs have a label (the other 104 predate labels); of those, `security` 39, `infra` 17, `analyzy` (the project's analytics label) 15, `gate-beta` 14 (labels may overlap). PRs on analytics and the gate make up at most ~36 % of labelled PRs, below the ≥ 60 % target; without labels on older PRs this cannot be generalised. Releases: 23 in 8 days (2026-11-23 to 11-30), and 2 minor releases in 2 days even after the release train was introduced | H |
+| W5 | **AI review noise and cost.** | M: 8 and 10 review runs on two `security` PRs; on another PR a red review on 9 commits in a row because of an exception the owner had accepted | M |
+| W6 | **Size and pace of methodology changes:** ~680 lines (Czech), 5 versions in 4 days; it is hard for readers to see what applies. | M | M |
+| W7 | **A narrow evidence base:** one project, nine days, before the beta, no control group; PR and release counts measure activity, not quality. | D | M |
+| W8 | **The 1.4 mechanisms are only procedural so far** (adoption record, number reservations, review rounds, evidence for an accepted risk); their effect will show only in the section 15 metrics. | O | M |
+| W9 | **Platform ties** (Claude project, containers, connector, GitHub rulesets, Cloudflare); moving elsewhere needs adjustments. | D: several rules deal with the behaviour of a specific platform | M |
 
-### Příležitosti (O)
-| # | Příležitost | Pravděpodobnost | Dopad |
+### Opportunities (O)
+| # | Opportunity | Likelihood | Impact |
 |---|---|---|---|
-| O1 | **Automatizace adopce a metrik:** checky v CI, které hlásí stav pravidel a počítají metriky kap. 15. Odstraní W1, sníží W2. | V | V |
-| O2 | **Druhý model jiné rodiny** jako revizor a oponent. Sníží W3 a W5. | S | V |
-| O3 | **Zveřejnění (CC BY 4.0) a zpětná vazba** z dalších projektů rozšíří základ důkazů (W7). | S | S |
-| O4 | **Nové funkce platforem:** merge fronta, federace identit, lepší zápisové API agentů. | S | S |
-| O5 | **Lehký profil** (minimální režim a nevypnutelné jádro) sníží vstupní bariéru (W6). | S | S |
+| O1 | **Automating adoption and metrics:** CI checks that report the status of rules and compute the section 15 metrics. Removes W1, reduces W2. | H | H |
+| O2 | **A second model from a different family** as reviewer and external reviewer. Reduces W3 and W5. | M | H |
+| O3 | **Publication (CC BY 4.0) and feedback** from other projects widen the evidence base (W7). | M | M |
+| O4 | **New platform features:** merge queues, identity federation, better write APIs for agents. | M | M |
+| O5 | **A light profile** (minimal mode and the core that cannot be switched off) lowers the barrier to entry (W6). | M | M |
 
-### Hrozby (T)
-| # | Hrozba | Pravděpodobnost | Dopad |
+### Threats (T)
+| # | Threat | Likelihood | Impact |
 |---|---|---|---|
-| T1 | **Procesní divadlo:** forma (štítky, checklisty, ADR) bez skutečné kontroly, falešný pocit bezpečí. | S | V |
-| T2 | **Únava vlastníka:** schvalování „naslepo“, odkládání checklistů, vypínání kontrol. | S | V |
-| T3 | **Útok na AI pipeline:** prompt injection z veřejných issue, PR a komentářů čtených agenty s právem zápisu; účet bota a klíč revize jako cíl. | S | V |
-| T4 | **Únik interních údajů** při zveřejnění projektových artefaktů. | S | V |
-| T5 | **Jeden poskytovatel modelu a platforma:** změna ceny, dostupnosti, modelu nebo rulesetů rozbije mechanismy nebo rozpočet. | S | S |
-| T6 | **Chybné použití bez kontextu:** převzetí celé metodiky najednou bez minimálního režimu zahltí nový projekt. | S | S |
-| T7 | **Tempo modelu předbíhá ověřování:** tlak vydávat rychleji, než stíhají brány a revize. | S | S |
-| T8 | **Právní nejistota** autorství a licence textu a kódu generovaného AI; podmínky poskytovatele. | N | S |
+| T1 | **Process theatre:** form (labels, checklists, ADRs) without real control, a false sense of security. | M | H |
+| T2 | **Owner fatigue:** approving "blind", putting off checklists, switching checks off. | M | H |
+| T3 | **Attack on the AI pipeline:** prompt injection from public issues, PRs and comments read by agents with write access; the bot account and the review key as targets. | M | H |
+| T4 | **Leak of internal details** when project artefacts are published. | M | H |
+| T5 | **A single model provider and platform:** a change in price, availability, model or rulesets breaks mechanisms or the budget. | M | M |
+| T6 | **Misuse without context:** adopting the whole methodology at once without minimal mode overwhelms a new project. | M | M |
+| T7 | **Model pace outruns verification:** pressure to release faster than gates and reviews can keep up. | M | M |
+| T8 | **Legal uncertainty** about authorship and licensing of AI-generated text and code; provider terms. | L | M |
 
-### Vyhodnocení (TOWS) a co z toho plyne
-| Strategie | Opatření | Kde v metodice |
+### Evaluation (TOWS) and what follows
+| Strategy | Measure | Where in the methodology |
 |---|---|---|
-| **SO** | Zveřejnit i s vlastním adopčním záznamem jako vzorem, otevřeně včetně toho, že většina mechanismů je zatím „ručně“; nezávislou kontrolu doplnit druhým modelem, jakmile měření ukáže přínos. | 14.1, 6.4, 6.5 |
-| **WO** | Každé pravidlo s „Vynucení“ dostane check nebo metriku v CI; lehký profil pro nové projekty. | 14.1, 15, 5.6 |
-| **ST** | Nevratné kroky, `security` a nevypnutelné jádro zůstávají u vlastníka i při tlaku na tempo; veřejný obsah jen jako data, ne pokyny. | 1, 2, 6.4, 8, 14.1 |
-| **WT** | Hlídat zátěž vlastníka (rozhodování jen o ADR, merge a měsíčním výběru, rozpočet kol, měření času revize); kontrola před zveřejněním bez interních údajů. | 5.6, 5.3, 6.4, 12 |
+| **SO** | Publish together with our own adoption record as an example, openly including that most mechanisms are still "manual"; add a second model to the independent checks once measurement shows the benefit. | 14.1, 6.4, 6.5 |
+| **WO** | Every rule with "Enforcement" gets a check or a metric in CI; a light profile for new projects. | 14.1, 15, 5.6 |
+| **ST** | Irreversible steps, `security` and the core that cannot be switched off stay with the owner even under pressure on pace; public content only as data, not instructions. | 1, 2, 6.4, 8, 14.1 |
+| **WT** | Watch the owner's load (deciding only on ADRs, merges and the monthly selection, a round budget, measuring review time); a pre-publication check with no internal details. | 5.6, 5.3, 6.4, 12 |
 
-**Závěr:** metodika je nejsilnější v řízení rozhodnutí a nezávislé kontrole (S1, S2): tam má doložené výsledky. Nejslabší je v převodu textu do mechanismů, v dodržení vlastních priorit a v zátěži jednoho vlastníka (W1, W2, W4). Verze 1.4 na to odpovídá jen procesně a sama zátěž vlastníka zvyšuje. Největší nejistotou je, zda adopční záznam a rozpočet kol skutečně sníží W1 a W2, a zda výsledky platí mimo jeden projekt a jednu rodinu modelů (W3, W7). Doporučené použití: začít minimálním režimem, zavádět po kapitolách s adopčním záznamem a sledovat metriky kap. 15.
+**Conclusion:** the methodology is strongest in governing decisions and in independent checks (S1, S2): that is where it has documented results. It is weakest in turning text into mechanisms, in keeping its own priorities and in the load on a single owner (W1, W2, W4). Version 1.4 answers this only procedurally and itself adds to the owner's load. The biggest uncertainty is whether the adoption record and the round budget will actually reduce W1 and W2, and whether the results hold beyond one project and one model family (W3, W7). Recommended use: start with minimal mode, adopt chapter by chapter with an adoption record, and track the section 15 metrics.
