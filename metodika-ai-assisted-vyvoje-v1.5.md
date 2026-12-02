@@ -1,8 +1,8 @@
-# PRCAT – Process with Review, Controls, Adoption and Traceability
+# MOST – Measured Oversight with Structured Traceability
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje** (Claude, GitHub, Cloudflare)
 
-Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: PRCAT Methodology. Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
+Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: MOST (MOST Methodology); do verze 1.4.0 se metodika jmenovala PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
 
 Verze 1.5.0-draft.2, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
 
@@ -10,7 +10,7 @@ Verze 1.5.0-draft.2, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou 
 
 | Verze | Datum | Stav | Změny |
 |---|---|---|---|
-| 1.5.0-draft.2 | 2026-12-02 | NÁVRH po oponentuře číslování (upravit, zapracováno) | číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
+| 1.5.0-draft.2 | 2026-12-02 | NÁVRH po oponentuře číslování (upravit, zapracováno) | název MOST místo PRCAT; číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
 | 1.4.0 | 2026-12-01 | PŘIJATO vlastníkem 2026-12-01 po oponentuře dvou AI oponentů a vlastníka (přijmout) a stylistické korektuře CZ i EN jinou relací; platná | název PRCAT a licence CC BY 4.0; adopce každé verze s nevypnutelným jádrem; rezervace čísel; markery xfail mezi relacemi; mechanická definice kola revize; důkaz u přijatého rizika; ověřená tvrzení o stavu; výjimka z velikosti PR; postup při selhání brány; registr námětů; veřejné AI kanály; pojmy. Detail v kap. 18 |
 | 1.3.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29; nahrazena 1.4.0 | jedna identita agenta, ruleset jako migrace, potvrzené riziko, vypnutí revize pro jeden PR, vzor nezávislého negativního testu, evaluace změn výpočtu, čísla migrací, rozpočet kol revize, koordinované zveřejnění |
 | 1.2.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29 | zdroj pravdy v souborech, revize z base větve, náklady revize, federace identit jako cíl, changelog po fragmentech, test upgradu od prvního vydání, posudek AI není souhlas, kap. 14.1 |
@@ -30,7 +30,7 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 - **Projekt, sdílené soubory, znalosti:** Claude projekt se společnou složkou souborů (zdroj pravdy) a volitelnými znalostmi (jen kopie).
 - **Bot:** samostatný účet, pod kterým vlákna zapisují do GitHubu; **konektor** je napojení Claude na GitHub, přes které commituje.
 - **Vlastník:** člověk, který rozhoduje (product owner).
-- **Verze metodiky MAJOR.MINOR.PATCH:** MAJOR jen podle uzavřeného výčtu (obrácení, zrušení nebo sloučení pravidla, přečíslování kapitol, oslabení nevypnutelného jádra, změna znění principu, změna licence zveřejněné verze); MINOR každá jiná změna významu; PATCH význam pravidel nemění. Odkaz „PRCAT X.Y“ znamená nejnovější PATCH řady X.Y, adopční záznam uvádí plnou verzi (14.1). Nezaměňovat s verzemi produktu (kap. 10).
+- **Verze metodiky MAJOR.MINOR.PATCH:** MAJOR jen podle uzavřeného výčtu (obrácení, zrušení nebo sloučení pravidla, přečíslování kapitol, oslabení nevypnutelného jádra, změna znění principu, změna licence zveřejněné verze); MINOR každá jiná změna významu; PATCH význam pravidel nemění. Odkaz „MOST X.Y“ znamená nejnovější PATCH řady X.Y, adopční záznam uvádí plnou verzi (14.1); „PRCAT 1.0–1.4“ jsou tytéž verze pod dřívějším názvem. Nezaměňovat s verzemi produktu (kap. 10).
 - **XPASS(strict):** test označený jako striktní očekávané selhání (xfail), který prošel; CI pak selže.
 - **Štítky PR:** `hodnota` (value), `analyza` (analysis), `gate-beta`, `security`, `infra`, `docs`.
 
@@ -448,7 +448,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 
 - Název souboru nese jen MAJOR.MINOR; PATCH upravuje soubor na místě, plná verze je v záhlaví a ve změnovníku. Při MINOR nebo MAJOR jde do `archive/` poslední PATCH řady (jeho záhlaví ho uvádí). Každá přijatá verze má v repozitáři anotovaný a podepsaný tag `vX.Y.Z` na svém merge commitu (vytváří a pushuje vlastník).
 - Změna jen README, `CHANGELOG.md`, licenčního souboru bez změny licence nebo struktury repozitáře verzi nemění (nejsou textem metodiky).
-- Odkazy („PRCAT X.Y“, „PRCAT 6.1“) stačí vést na MAJOR.MINOR; bez PATCH znamenají nejnovější PATCH řady X.Y. **Adopční záznam uvádí plnou verzi X.Y.Z** (nebo tag), podle které vznikl.
+- Odkazy („MOST X.Y“, „MOST 6.1“) stačí vést na MAJOR.MINOR; bez PATCH znamenají nejnovější PATCH řady X.Y. „PRCAT 1.0–1.4“ označuje tytéž verze 1.0.0–1.4.0 pod dřívějším názvem a dál platí v adopčních záznamech i odkazech. **Adopční záznam uvádí plnou verzi X.Y.Z** (nebo tag), podle které vznikl.
 - Oponentura MINOR nebo MAJOR dostane i souhrnný diff od tagu `vX.Y.0` předchozí řady (všechny její PATCH), aby se odhalil posun významu po malých krocích.
 - Rozpracované znění nese příponu `-draft.N` (např. `1.5.0-draft.1`); N se zvyšuje s každým zněním předaným oponentuře nebo korektuře. Návrh se do `main` nemerguje, `main` obsahuje jen přijaté verze; po přijetí se přípona odstraní.
 
@@ -554,7 +554,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 ## 17. Šablony
 
 ### 17.1 Instrukce projektu (vložit do nového Claude projektu)
-> Projekt: <název>. Repozitáře: <seznam>. Zdroj pravdy: soubory ve sdílené složce projektu `hld/HLD.md` a `hld/plan.md`, rejstřík ADR `pamet/rozhodnuti.md`, roadmapa `pamet/roadmapa.md`; metodika PRCAT (sdílené soubory) platí celá; odchylky jen podle adopčního záznamu schváleného vlastníkem. Nic trvalého nesmí existovat jen v chatu.
+> Projekt: <název>. Repozitáře: <seznam>. Zdroj pravdy: soubory ve sdílené složce projektu `hld/HLD.md` a `hld/plan.md`, rejstřík ADR `pamet/rozhodnuti.md`, roadmapa `pamet/roadmapa.md`; metodika MOST (sdílené soubory) platí celá; odchylky jen podle adopčního záznamu schváleného vlastníkem. Nic trvalého nesmí existovat jen v chatu.
 > Pravidla:
 > - Komunikace <jazyk>, technicky a stručně.
 > - Nová rozhodnutí jako ADR (číslo z rejstříku, kontext, rozhodnutí, alternativy, důvod, důsledky, mění sekci HLD/Plánu). Po přijetí uprav HLD/Plán přímo. Bez přijatého ADR neměnit výchozí chování.
@@ -686,6 +686,7 @@ Rozhodnutí vlastníka: <zapíše vlastník> · hodnota, náklad, stav
 
 ## 18. Změny ve verzi 1.5.0 (proti 1.4.0)
 Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou v kap. 18 jejího textu (`archive/`). Zdroj: podněty vlastníka a registr námětů (2026-12-02); údržbový dluh po oponentuře (upravit, zapracováno).
-1. **Číslování verzí MAJOR.MINOR.PATCH** (14.1, pojmy, změnovník). MAJOR uzavřeným výčtem, ostatní změny významu MINOR (zmírnění i zpřísnění, rozšíření jádra s povinnou poznámkou); zkrácený postup pro PATCH bez oponentury a adopčního záznamu, s kontrolou bez autorova zdůvodnění, bez normativních čísel a s omezenou opravou nesouladu CZ/EN; souhrnný diff PATCH k oponentuře další MINOR; název souboru jen MAJOR.MINOR; podepsaný tag `vX.Y.Z`; „PRCAT X.Y“ znamená nejnovější PATCH, adopční záznam uvádí plnou verzi; přípona `-draft.N`, návrh se nemerguje. Verze 1.0–1.4 převedeny na 1.0.0–1.4.0 (všechny byly MINOR; 1.4 jako první zveřejněná verze licenci stanovila poprvé, nezměnila ji). Důvod: dvě čísla nerozlišovala opravu překlepu od změny pravidla, takže každá oprava vyžadovala plný postup 14.1, nebo se dělala bez čísla; verze nešly dohledat v gitu.
+1. **Číslování verzí MAJOR.MINOR.PATCH** (14.1, pojmy, změnovník). MAJOR uzavřeným výčtem, ostatní změny významu MINOR (zmírnění i zpřísnění, rozšíření jádra s povinnou poznámkou); zkrácený postup pro PATCH bez oponentury a adopčního záznamu, s kontrolou bez autorova zdůvodnění, bez normativních čísel a s omezenou opravou nesouladu CZ/EN; souhrnný diff PATCH k oponentuře další MINOR; název souboru jen MAJOR.MINOR; podepsaný tag `vX.Y.Z`; „MOST X.Y“ znamená nejnovější PATCH, adopční záznam uvádí plnou verzi; přípona `-draft.N`, návrh se nemerguje. Verze 1.0–1.4 převedeny na 1.0.0–1.4.0 (všechny byly MINOR; 1.4 jako první zveřejněná verze licenci stanovila poprvé, nezměnila ji). Důvod: dvě čísla nerozlišovala opravu překlepu od změny pravidla, takže každá oprava vyžadovala plný postup 14.1, nebo se dělala bez čísla; verze nešly dohledat v gitu.
 2. **Údržbový dluh v registru námětů** (4.5, 5.3, 15, 17.12): typ `dluh` s testem hranice (bezpečnost / chyba / námět / dluh), stav Přijatý dluh s podmínkou návratu místo vypršení do Zamítnuto, nejvýš 2 dluhy mezi kandidáty revize, rozpočet vlastníka pro malý dluh s pravidlem pořadí, přítok z ponechaných středních nálezů revize, metriky bez stáří záznamů. Důvod: dluh neměl sběrné ani rozhodovací místo a byl roztroušený v revizních dokumentech, plánu a tělech PR; vypršení u dluhu by riziko jen skrylo. Zavedeno na výslovné rozhodnutí vlastníka před projektovou zkušeností; účinek ověří metriky kap. 15. Bez nového štítku PR a bez vynucení v CI (registr je ve sdílených souborech).
-3. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
+3. **Název MOST** (název, úvod, pojmy, 14.1, 17.1, README, CHANGELOG): metodika se od verze 1.5.0 jmenuje MOST – Measured Oversight with Structured Traceability; dřívější název PRCAT platí pro verze 1.0–1.4 a odkazy na ně se nemění. Pravidla se přejmenováním nemění. Důvod: rozhodnutí vlastníka; název vystihuje jádro metodiky (měřitelný dohled člověka a dohledatelnost rozhodnutí).
+4. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).

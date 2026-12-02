@@ -1,6 +1,6 @@
-# PRCAT – historie změn
+# MOST – historie změn
 
-Historie verzí metodiky PRCAT (dříve „Metodika AI-assisted vývoje software“). Aktuální změny jsou v kap. 18 textu metodiky. Čísla v historii pocházejí z jednoho projektu, ze kterého metodika vznikla; nemají veřejný odkaz na běh nebo commit a slouží jen jako ilustrace důvodu změny. Odkazy na kapitoly se vztahují k dané verzi.
+Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika AI-assisted vývoje software“). Aktuální změny jsou v kap. 18 textu metodiky. Čísla v historii pocházejí z jednoho projektu, ze kterého metodika vznikla; nemají veřejný odkaz na běh nebo commit a slouží jen jako ilustrace důvodu změny. Odkazy na kapitoly se vztahují k dané verzi.
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 

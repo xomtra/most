@@ -1,6 +1,6 @@
-# PRCAT – change history
+# MOST – change history
 
-History of PRCAT methodology versions (formerly "AI-Assisted Software Development Methodology"). Current changes are in section 18 of the methodology. Numbers in this history come from the one project the methodology grew out of; they have no public link to a run or commit and serve only to illustrate why a change was made. Section references apply to the version concerned.
+History of MOST methodology versions (called PRCAT up to version 1.4.0, before that "AI-Assisted Software Development Methodology"). Current changes are in section 18 of the methodology. Numbers in this history come from the one project the methodology grew out of; they have no public link to a run or commit and serve only to illustrate why a change was made. Section references apply to the version concerned.
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 

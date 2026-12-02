@@ -1,10 +1,10 @@
-# PRCAT – Process with Review, Controls, Adoption and Traceability
+# MOST – Measured Oversight with Structured Traceability
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
 > Status of this README: version 1.5.0-draft.2 (**DRAFT**; version 1.4.0, accepted by the owner on 2026-12-01, applies until it is accepted). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
-PRCAT is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
+MOST (called PRCAT up to version 1.4.0) is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
 ## Who it is for
 - A single owner or a small team, AI agents writing most changes, a repository on GitHub (ideally public), CI in GitHub Actions.
