@@ -4,13 +4,13 @@
 
 Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: MOST (MOST Methodology); do verze 1.4.0 se metodika jmenovala PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
 
-Verze 1.5.0-draft.4, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
+Verze 1.5.0-draft.5, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
 
 **Změnovník**
 
 | Verze | Datum | Stav | Změny |
 |---|---|---|---|
-| 1.5.0-draft.4 | 2026-12-02 | NÁVRH; oponentury číslování a připnuté verze (upravit) zapracovány | název MOST místo PRCAT; připnutá verze a upgrade v projektu (princip 12, 14.2, jádro); číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
+| 1.5.0-draft.5 | 2026-12-02 | NÁVRH; oponentury číslování, připnuté verze, údržbového dluhu a roadmapy zapracovány; čeká na korekturu a přijetí | název MOST místo PRCAT; připnutá verze a upgrade v projektu (princip 12, 14.2, jádro); číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |; roadmapa: hierarchie obsahu, struktura, operace změn a kontrola provázanosti; stav ADR IMPLEMENTOVÁNO (4.1, 4.2, 4.6, 17.13, 17.14)
 | 1.4.0 | 2026-12-01 | PŘIJATO vlastníkem 2026-12-01 po oponentuře dvou AI oponentů a vlastníka (přijmout) a stylistické korektuře CZ i EN jinou relací; platná | název PRCAT a licence CC BY 4.0; adopce každé verze s nevypnutelným jádrem; rezervace čísel; markery xfail mezi relacemi; mechanická definice kola revize; důkaz u přijatého rizika; ověřená tvrzení o stavu; výjimka z velikosti PR; postup při selhání brány; registr námětů; veřejné AI kanály; pojmy. Detail v kap. 18 |
 | 1.3.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29; nahrazena 1.4.0 | jedna identita agenta, ruleset jako migrace, potvrzené riziko, vypnutí revize pro jeden PR, vzor nezávislého negativního testu, evaluace změn výpočtu, čísla migrací, rozpočet kol revize, koordinované zveřejnění |
 | 1.2.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29 | zdroj pravdy v souborech, revize z base větve, náklady revize, federace identit jako cíl, changelog po fragmentech, test upgradu od prvního vydání, posudek AI není souhlas, kap. 14.1 |
@@ -31,6 +31,7 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 - **Bot:** samostatný účet, pod kterým vlákna zapisují do GitHubu; **konektor** je napojení Claude na GitHub, přes které commituje.
 - **Vlastník:** člověk, který rozhoduje (product owner).
 - **Připnutá verze:** verze metodiky X.Y.Z, podle které se projekt řídí; mění se jen upgradem podle 14.2.
+- **Roadmapa, milník, položka:** roadmapa je pořadí přijaté práce; milník je brána nebo vydání, ke kterému práce směřuje; položka `RM-NNN` je jeden výsledek s trvalým ID (4.6).
 - **Verze metodiky MAJOR.MINOR.PATCH:** MAJOR jen podle uzavřeného výčtu (obrácení, zrušení nebo sloučení pravidla, přečíslování kapitol, oslabení nevypnutelného jádra, změna znění principu, změna licence zveřejněné verze); MINOR každá jiná změna významu; PATCH význam pravidel nemění. Odkaz „MOST X.Y“ znamená nejnovější PATCH řady X.Y (v projektu jeho připnutou verzi), adopční záznam uvádí plnou verzi (14.1); „PRCAT 1.0–1.4“ jsou tytéž verze pod dřívějším názvem. Nezaměňovat s verzemi produktu (kap. 10).
 - **XPASS(strict):** test označený jako striktní očekávané selhání (xfail), který prošel; CI pak selže.
 - **Štítky PR:** `hodnota` (value), `analyza` (analysis), `gate-beta`, `security`, `infra`, `docs`.
@@ -57,8 +58,8 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 | Role | Kdo | Odpovědnost |
 |---|---|---|
 | **Vlastník produktu** | člověk | cíle, priority, schvalování ADR a gate, merge, podpis tagů, nasazení a vše nevratné; cílená revize bezpečnostních PR |
-| **Koordinátor** | Claude (projektový chat) | rozděluje práci do vláken, hlídá roadmapu a WIP, shrnuje výsledky, udržuje paměť; vede registr rezervací čísel migrací, rezervuje čísla ADR v rejstříku a dělá triáž registru námětů |
-| **Vlákno (worker)** | Claude (relace na úlohu) | jedna úloha = jedno vlákno = jedna větev; kód, testy, docs, PR; na konci aktualizuje stav ADR a roadmapy |
+| **Koordinátor** | Claude (projektový chat) | rozděluje práci do vláken, **přiděluje ID položek roadmapy, zapisuje změny roadmapy a spouští kontrolu provázanosti (4.6)**, hlídá WIP, shrnuje výsledky, udržuje paměť; vede registr rezervací čísel migrací, rezervuje čísla ADR v rejstříku a dělá triáž registru námětů |
+| **Vlákno (worker)** | Claude (relace na úlohu) | jedna úloha = jedno vlákno = jedna větev; kód, testy, docs, PR; na konci aktualizuje stav ADR a řádek své položky roadmapy (údržba, 4.6) |
 | **Revizor** | jiná Claude relace, ideálně jiný model | adversariální revize PR („najdi důvod, proč to nemergnout“), bezpečnostní checklist |
 | **Oponent** | jiný AI model (nebo člověk) | nezávislý posudek koncepce, roadmapy, metodiky a gate na samostatném podkladu |
 | **Beta testeři, hodnotitelé** | lidé | zpětná vazba, lidská hodnocení pro brány užitečnosti |
@@ -121,7 +122,7 @@ Pravidla:
 | HLD | sdílené soubory (`hld/HLD.md`) + veřejně `docs/architecture.md` | cíle a rozsah, pozice na trhu, architektura, bezpečnost, data, distribuce |
 | Plán | sdílené soubory (`hld/plan.md`) | fáze, iterace, gate, testování, nasazování, odloženo, co nebudeme dělat |
 | Rejstřík ADR | sdílené soubory (`pamet/rozhodnuti.md`), později `docs/adr/README.md` | číslo, rozhodnutí, stav, soubor; další volné číslo |
-| Roadmapa | `pamet/roadmapa.md` | pracovní pořadí, stav, čeká na vlastníka |
+| Roadmapa | `pamet/roadmapa.md` | pořadí přijaté práce: milníky, položky `RM-NNN` se zdrojem, vazbou na HLD/Plán a stavem (4.6); žurnál změn v `pamet/roadmapa-zurnal.md` |
 | Registr námětů | `pamet/namety.md` | nápady, o kterých se ještě nerozhodlo; stav a datum revize (kap. 4.5) |
 | Registr rezervací | `pamet/rezervace.md` | čísla migrací po komponentách přidělená vláknům (kap. 9); čísla ADR se rezervují v rejstříku |
 | Adopční záznamy | ADR nebo checklist projektu | ke každé verzi metodiky tabulka pravidlo → stav (kap. 14.1) |
@@ -129,13 +130,16 @@ Pravidla:
 | Metodika evaluace | `docs/evaluation.md` | u produktů s analýzou nebo AI výstupem: metriky, předregistrace, výsledky s commitem a během |
 | Runbook | interně | release, klíče, účty, rotace, incident, obnova |
 
+**Hierarchie obsahu produktu.** Pro rozsah, architekturu a plán produktu platí při rozporu pořadí: **přijaté, dosud nezapracované ADR → HLD → Plán → roadmapa**. HLD je nejvyšší popisný dokument. Věcnou změnu HLD a Plánu přináší jen přijaté ADR, které vlákno hned po přijetí zapracuje (4.2); redakční úpravy a komprese beze změny významu ADR nepotřebují. Nižší dokument nesmí odporovat vyššímu: rozpor je chyba nižšího dokumentu; nezapracované přijaté ADR je chyba HLD nebo Plánu, ne roadmapy. Práce, která by vyžadovala jiné HLD nebo Plán, se do roadmapy zařadí až po přijetí ADR, které je mění. Rejstřík ADR je zdroj stavu rozhodnutí, ne obsahu. Registr námětů do hierarchie nepatří: je to nezávazný vstup a námět smí HLD odporovat (rozpor zapíše do pole „Rozpory a rizika“). Procesní pravidla neurčuje HLD, ale připnutá verze metodiky s adopčním záznamem (14.1, 14.2).
+
 ### 4.2 ADR
-- **Jedna číselná řada pro všechna repa projektu.** Stavy: NÁVRH → PŘIJATO / ZAMÍTNUTO / ODLOŽENO / NAHRAZENO (odkaz na nové). Implementace bez přijetí se neslučuje do výchozího chování.
-- Šablona v kap. 17.2: kontext, rozhodnutí, alternativy, důvod, důsledky, **mění sekce HLD/Plánu**. Po přijetí vlastníkem vlákno sekce v `hld/` upraví přímo a v ADR uvede, co změnilo.
+- **Jedna číselná řada pro všechna repa projektu.** Stavy: NÁVRH → PŘIJATO → IMPLEMENTOVÁNO; dále ZAMÍTNUTO / ODLOŽENO / NAHRAZENO (odkaz na nové). IMPLEMENTOVÁNO = všechny položky roadmapy ze zdroje tohoto ADR jsou Hotovo; dílčí stav se zapíše „PŘIJATO, implementace RM-xxx“. ADR, které nic nestaví (procesní rozhodnutí, pozice, licence), nese u stavu PŘIJATO značku „bez implementace“. Implementace bez přijetí se neslučuje do výchozího chování.
+- Šablona v kap. 17.2: kontext, rozhodnutí, alternativy, důvod, důsledky, **mění sekce HLD/Plánu**. Po přijetí vlastníkem vlákno sekce v `hld/` upraví přímo a v ADR uvede, co změnilo. Po zapracování vlákno doplní do hlavičky ADR řádek **Zapracováno:** HLD <kap.>, Plán <kap.> · datum (u ADR bez změny HLD/Plánu „Mění: –“ a řádek se nevyplňuje).
 - ADR je PŘIJATO jen výslovnou zprávou vlastníka. Kladný posudek oponenta se zapíše do ADR jako podklad („oponent: přijmout s úpravami“), stav se tím nemění.
 - Každý PR, který implementuje ADR, aktualizuje jeho stav v rejstříku (definice hotovo). Při vydání se stav rejstříku porovná s kódem.
 - Číslo se přidělí z rejstříku při založení návrhu (řádek NÁVRH), nebo dřív rezervací (řádek REZERVOVÁNO, kap. 9); rejstřík je jediný zdroj čísel ADR. Pracovní čísla při rozboru nepoužívat (vedou ke kolizím). Zamítnuté i propadlé číslo zůstává v rejstříku a znovu se nepoužije. Přepracovaný návrh je nová verze téhož čísla (v1, v2), ne nové číslo.
 - Veřejné ADR (`docs/adr/`, anglicky, bez interních údajů) nejpozději ke startu bety; do té doby stačí interní rejstřík a aktuální README.
+- Rejstřík ADR vede jeden řádek na ADR podle šablony 17.14 (číslo, název, stav, datum, soubor, mění, položky roadmapy); rozsahy čísel v jednom řádku nepoužívat.
 
 ### 4.3 Otevřené otázky
 Každý dokument s návrhem končí očíslovanými otevřenými otázkami. Při rozhodnutí se seznam aktualizuje a odpověď zapíše do ADR.
@@ -149,7 +153,7 @@ roadmapa/         revize roadmapy, gate, oponentury
 archiv/           hotové a překonané soubory (README s důvodem), slepé cesty
 uploads/          soubory vlastníka (nesahat)
 ```
-Pravidla: aktivní paměť (index + oblasti; registr námětů a registr rezervací se nepočítají, čtou se jen při triáži, revizi a přidělování) nejvýš ~15 KB, index do ~8 KB (pro větší projekty se strop mění ADR); nové soubory do podsložek; screenshoty z review po merge smazat (dají se vygenerovat znovu); **komprese jednou měsíčně nebo na konci fáze** (překonané ADR a dokumenty do archivu, HLD jen aktuální stav, stavové hlavičky „Stav k …“). Vlastník smí kterýkoli dokument označit „zastaralé – nepoužívat“; vlákna ho pak nečtou.
+Pravidla: aktivní paměť (index + oblasti) nejvýš ~15 KB, index do ~8 KB; **roadmapa má vlastní rozpočet ~8 KB mimo tento strop** (čte ji každé vlákno při startu, 4.6); registr námětů, registr rezervací a žurnál roadmapy se nepočítají, čtou se jen při triáži, revizi, přidělování a kontrole (pro větší projekty se stropy mění ADR); nové soubory do podsložek; screenshoty z review po merge smazat (dají se vygenerovat znovu); **komprese jednou měsíčně nebo na konci fáze** (překonané ADR a dokumenty do archivu, HLD jen aktuální stav, stavové hlavičky „Stav k …“). Vlastník smí kterýkoli dokument označit „zastaralé – nepoužívat“; vlákna ho pak nečtou.
 
 ### 4.5 Registr námětů (idea backlog)
 Registr námětů je jedno místo pro nezávazné nápady. Odděluje „napadlo nás“ od „rozhodli jsme“ (ADR) a „děláme“ (roadmapa). Vztah: registr námětů → (výběr vlastníka) → ADR → roadmapa. Námět není závazek, ADR je rozhodnutí, roadmapa je pořadí práce.
@@ -175,8 +179,57 @@ Nový ──triáž──▶ Posouzeno ──revize vlastníka──▶ Vybráno
   - **Zamítnuto:** s důvodem; zamítnutý námět (i vypršelý) se znovu otevírá jen s novým argumentem (jako zamítnuté ADR).
   - **Sloučeno:** duplicita, odkaz na hlavní záznam.
   - **Přijatý dluh** (jen typ `dluh`): vědomě neřešit, s důvodem a podmínkou návratu; nahrazuje u dluhu Zamítnuto i vypršení (viz odrážka Údržbový dluh).
+  - **Návrat z roadmapy:** když vlastník vyřadí položku roadmapy, jejímž zdrojem byl námět nebo dluh (4.6), přejde záznam z Vybráno do Odloženo, Zamítnuto nebo (u dluhu) Přijatý dluh s odkazem na RM-NNN. Návrat je možný jednou a do limitu odložení se nepočítá.
 - Vybrané, zamítnuté a sloučené záznamy se při revizi nebo měsíční kompresi (4.4) přesunou do `archiv/namety-<rok>.md`; v tabulce zůstane jeden řádek.
 - Kadence a rozhodování: kap. 5.3.
+
+### 4.6 Roadmapa
+Roadmapa je pořadí přijaté práce: co se dělá teď, co další a co později, k jakému milníku to vede a proč (zdroj). Není to rejstřík rozhodnutí (4.2), registr nápadů (4.5), deník stavu ani historie. Tok: registr námětů → ADR → HLD/Plán → **roadmapa** → PR → historie. Roadmapa musí být v souladu s vyššími dokumenty (4.1).
+
+- **Obsah** (šablona 17.13): (1) hlavička `Stav k <datum čas> · poslední ADR NNN · poslední změna RM-NNN`; každý zápis do roadmapy ji aktualizuje; (2) milníky v pořadí (brány a vydání, např. Do Gate β, Beta, Do Gate 1.0, Po 1.0) s odkazem na kritéria v Plánu; (3) v každém milníku tabulka položek; (4) oddíl **Podmíněně** jen pro položky ze zdroje ADR se spouštěčem (ostatní „možná někdy“ patří do registru jako Odloženo); (5) **Čeká na vlastníka**, doporučeně jako odkazy.
+- **Položka:** ID `RM-NNN` přiděluje koordinátor (bez koordinátora rezervací v registru rezervací, kap. 9); ID se nepřečísluje, nemaže ani znovu nepoužije. Název jako výsledek („uživatel obnoví zálohu podle návodu“, ne „práce na zálohách“); **zdroj** (níže); **vazba** na kapitolu HLD nebo Plánu, kterou položka naplňuje („–“ u dluhu a dokumentace); štítek (5.3); náklad S/M/L (4.5); horizont (jen nejbližší milník); stav; závislosti (RM-xxx); odkazy jen na aktuální PR, vlákno a ADR. Popis nejvýš ~3 řádky; podrobnosti patří do ADR, PR nebo podkladů tématu.
+- **Zdroj:** přijaté ADR; námět nebo dluh ve stavu Vybráno (NM-NNN jen u malého úkolu bez změny chování a HLD, jinak zdrojem je ADR, které z něj vzniklo); dluh S v rozpočtu malého dluhu z revize <datum> (5.3); bod brány s číslem kritéria v Plánu; blokující chyba s odkazem na issue; pokyn vlastníka jen pro dokumentaci, obsah webu (ne nové funkce), testy, provozní úkoly a dluh S; koordinátor ho zapíše do žurnálu s odkazem na zprávu, citací pokynu a větou „nemění HLD, Plán ani výchozí chování“; při pochybnosti ADR. Cokoli se štítkem `hodnota`, `analyza` nebo `security`, změna výchozího chování nebo položka v rozporu se seznamem „co nebudeme dělat“ potřebuje ADR. Bez zdroje se položka nezapíše.
+- **Horizonty (nejbližší milník):** **Teď** = rozpracované nebo přidělené vláknu; výchozí strop 5 položek (projekt ho mění ADR); do Gate β aspoň 3 z 5 položek v Teď se štítkem ověření hodnoty (5.3); **Další** = připravené a seřazené (pořadí řádků je priorita). Položky pozdějších milníků horizont nemají.
+- **Stavy:** Plán → Běží → Hotovo; kdykoli Blokováno (na čem, od kdy, odkaz) a zpět; jinak položka končí jen jako Vyřazeno nebo Nahrazeno (RM-xxx), obojí operací níže. Odklad není stav, ale změna milníku. **Hotovo** = mergnutý poslední PR, splněná DoD a stav ADR v rejstříku odpovídá; u bodu brány zapíše vlákno „Hotovo – čeká na vlastníka“ s odkazem na měření a Hotovo zapíše koordinátor až po zprávě vlastníka.
+- **Doporučení k obsahu:** do roadmapy nepsat pravidla a shrnutí ADR, kritéria bran a seznam „co nebudeme dělat“ (vede Plán, roadmapa odkazuje, 5.4), nápady a dluh bez výběru (4.5), historii PR, nálezů a vydání, hotové řádky starší než poslední komprese. Kontrola je hlásí jako varování.
+- **Rozpočet a jeden zdroj stavu:** roadmapa má nejvýš ~8 KB (4.4); překročení je signál ke kompresi. Stav práce vede roadmapa; HLD, Plán, index paměti a předávací poznámky na položky odkazují ID místo opisu. Kapitola stavu v HLD nebo Plánu, pokud ji projekt vede, popisuje to, co platí (architektura, splněné body bran), ne frontu práce.
+- **Žurnál** (`pamet/roadmapa-zurnal.md`, jen připisovat, mimo start vlákna): `datum · RM-NNN · operace · zdroj · kdo` u každé operace kromě údržby. Komprese přesune starší záznamy do historie a zachová počet změn rozsahu a milníku od poslední velké revize.
+- **Souběžný zápis:** vlákno mění jen řádek své položky a soubor těsně před zápisem znovu načte; nové řádky, přeřazení a vyřazení zapisuje koordinátor.
+
+**Operace změn**
+
+| Operace | Co | Kdo zapisuje | Souhlas |
+|---|---|---|---|
+| **Zařazení** | nová položka ze zdroje | koordinátor (přidělí ID) | zdroj je souhlas; do Teď jen pod stropem; každé zařazení od poslední revize se ukáže vlastníkovi v týdenním výstupu kontroly (může ho vrátit) |
+| **Údržba** | jen Stav, Odkazy, Závisí na, rozpad na PR (A, B, C) | vlákno u své položky; koordinátor | žádný; nežurnáluje se |
+| **Přeřazení** | Další → Teď v pořadí řádků; Teď → Další kvůli blokaci; změna pořadí v Další | koordinátor | žurnál s důvodem; vlastník může do příští revize vrátit |
+| **Změna rozsahu nebo milníku** | změna Výsledku, Zdroje nebo Milníku; přesun do Podmíněně; Nahrazeno; rozdělení s jiným cílem | koordinátor nebo vlákno navrhne, zapíše koordinátor | zpráva vlastníka; mění-li přijaté ADR, HLD, Plán, bod brány nebo „co nebudeme dělat“, nejdřív nové ADR (princip 4, 4.1). Rozdělení se stejným cílem na víc položek stačí se žurnálem |
+| **Uzavření** | Hotovo podle definice výše | vlákno, které mergnulo poslední PR; u bodu brány koordinátor po zprávě vlastníka | žádný; u bodu brány vlastník |
+| **Vyřazení** | položka se nebude dělat | koordinátor | zpráva vlastníka; pochází-li z ADR, ADR změní stav (ZAMÍTNUTO, ODLOŽENO, NAHRAZENO); námět nebo dluh se vrátí do registru (4.5) |
+
+- Vlákno nezařazuje práci z vlastního nápadu (zapíše ho do registru, 4.5) a nemění Výsledek, Zdroj ani Milník.
+- **Vazba na registr:** námět nebo dluh ve stavu Vybráno nese odkaz na ADR nebo RM-NNN, položka odkaz zpět. Přijatý dluh do roadmapy nepatří, dokud nenastane jeho podmínka návratu a vlastník ho nevybere. Dluh se počítá do PR mimo ověření hodnoty (5.3).
+- **Týdenní kontrola** (koordinátor, nejpozději k release trainu, jen fakta): spustí `consistency`, vypíše nová zařazení a přeřazení od poslední revize, položky Běží nebo Blokováno bez commitu či PR déle než 14 dní a stav Teď proti stropu; výsledek je podklad pro vlastníka, ne změna.
+- **Revize roadmapy** (vlastník, 1× měsíčně spolu s revizí registru 5.3 a kompresí 4.4, cíl ≤ 10 min navíc): veto zařazení a přeřazení, změny rozsahu, vyřazení; komprese přesune hotové, vyřazené a nahrazené řádky do historie projektu.
+- **Velká revize** (po bráně, na konci fáze, nebo když od poslední velké revize změnila rozsah nebo milník víc než třetina položek): samostatný podklad a oponentura v novém chatu (kap. 14), výsledek jako ADR; roadmapa se přestaví až po přijetí.
+
+**Kontrola provázanosti `consistency`.** Skript projektu se verzuje v repozitáři, má testy a reviduje se jako ostatní checky (6.4); metodika popisuje jen požadované chování. Kontrola jen hlásí, nic neopravuje; opravy jdou operacemi výše nebo ADR.
+
+| Pravidlo | Kontroluje | Závažnost |
+|---|---|---|
+| K1 Zdroj existuje a platí | ADR v rejstříku ve stavu PŘIJATO nebo IMPLEMENTOVÁNO; NM-NNN ve stavu Vybráno (registr i archiv) a bez ADR, které z něj vzniklo; dluh S s odkazem na rozpočet z revize; bod brány s existujícím číslem kritéria v Plánu; blokující chyba s odkazem na issue; pokyn vlastníka se záznamem v žurnálu (odkaz, citace, potvrzení) a štítkem z povoleného výčtu | chyba |
+| K2 Neplatný zdroj | otevřená položka nemá zdroj ve stavu NÁVRH, ZAMÍTNUTO, ODLOŽENO, NAHRAZENO, Zamítnuto, Odloženo ani Přijatý dluh | chyba |
+| K3 Vazba na registr | každý NM-NNN ve stavu Vybráno (i v archivu) má odkaz na ADR nebo RM-NNN, který existuje; každá vyřazená položka ze zdroje NM-NNN má návrat v registru | chyba |
+| K4 Vazba na rejstřík | každé ADR ve stavu PŘIJATO bez značky „bez implementace“ má aspoň jednu položku RM; ADR ve stavu IMPLEMENTOVÁNO nemá otevřenou položku | varování (chyba u ADR přijatých před víc než 14 dny) |
+| K5 Zapracování | každé ADR ve stavu PŘIJATO nebo IMPLEMENTOVÁNO s neprázdným řádkem „Mění“ má řádek „Zapracováno“; vazba položky a milník ukazují na existující kapitolu HLD nebo Plánu | chyba |
+| K7 Odkazy | každý odkaz RM-NNN, NM-NNN a ADR NNN v HLD, Plánu, paměti, registru a předávacích poznámkách existuje; odkaz na roadmapu pozicí („bod 4“) | chyba / varování |
+| K8 Tvar | gramatika 17.13 a 17.14; ID jedinečná; Teď ≤ strop; řádek zmizelý bez vyřazení nebo komprese v žurnálu; velikost ≤ ~8 KB | chyba (velikost varování) |
+| K9 Fronta práce mimo roadmapu | tabulkový řádek se stavem Běží nebo Blokováno bez `RM-NNN` v HLD, Plánu nebo indexu paměti | varování |
+| K10 Aktivita | Běží nebo Blokováno bez commitu či PR déle než 14 dní; podíl štítků v Teď | varování |
+| K11 Implementace bez platného zdroje | položka s mergnutým PR (Běží nebo Hotovo), jejíž zdroj neprojde K1 nebo K2, zejména ADR v jiném stavu než PŘIJATO nebo IMPLEMENTOVÁNO | chyba, **blokuje release train** |
+
+- **Kdy běží:** (1) vlákno, které změnilo roadmapu, rejstřík, registr, HLD nebo Plán, ji spustí před předávací poznámkou; chyba blokuje uzavření vlákna, pokud ji vlákno neopraví nebo neuvede v poznámce s důvodem; (2) koordinátor při týdenní kontrole a před měsíční revizí; (3) drží-li projekt tyto dokumenty v repozitáři, běží i jako check s pravidly z base větve (kap. 7). Release train blokuje jen K11.
+- **AI kontrola souladu** (1× měsíčně před revizí, jiná relace než koordinátor; zadání: HLD, Plán, roadmapa, rejstřík): najdi položky, které věcně odporují HLD, Plánu nebo seznamu „co nebudeme dělat“, nemají oporu v ADR, nebo ADR, jejichž zapracování neodpovídá textu HLD; dál frontu práce ve volném textu HLD, Plánu a indexu. Výsledek je podklad pro vlastníka, ne rozhodnutí (princip 1).
 
 ## 5. Plánování
 
@@ -197,13 +250,13 @@ Nový ──triáž──▶ Posouzeno ──revize vlastníka──▶ Vybráno
 - **Release train 1× týdně** (pevný den), patch jen pro bezpečnost a blokující chyby. Před betou i v betě. Rychlost generování kódu není důvod vydávat častěji.
 - **Registr námětů (4.5):**
   - **Triáž** (koordinátor, průběžně, nejpozději k týdennímu release trainu; bez koordinátora vlákno při zápisu): každý Nový → Posouzeno nebo Sloučeno, jen fakta. Koordinátor nerozhoduje o výběru ani zamítnutí a hodnotu s nákladem nezapisuje.
-  - **Revize registru** (vlastník, 1× měsíčně, cíl ≤ 15 min, spojená s měsíční kompresí 4.4): koordinátor připraví podklad (17.12) s nejvýš 5 kandidáty (nejdřív Odloženo s prošlým datem, pak nejstarší Posouzeno; z nich nejvýš 2 dluhy, v pořadí: nejdřív Přijatý dluh s nastalou podmínkou návratu, pak vyšší dopad při nižším nákladu, pak starší záznam), u každého nejdřív fakta, pak odděleně označený odhad a doporučení vybrat / odložit / zamítnout s dopadem na WIP. Vlastník zapíše hodnotu a náklad a rozhodne; výsledek se zapíše do registru. Skutečný čas revize se zapisuje; trvá-li opakovaně déle než 30 min, sníží se počet kandidátů.
+  - **Revize registru** (vlastník, 1× měsíčně, cíl ≤ 15 min, spojená s měsíční kompresí 4.4): koordinátor připraví podklad (17.12) s nejvýš 5 kandidáty (nejdřív Odloženo s prošlým datem, pak nejstarší Posouzeno; z nich nejvýš 2 dluhy, v pořadí: nejdřív Přijatý dluh s nastalou podmínkou návratu, pak vyšší dopad při nižším nákladu, pak starší záznam), u každého nejdřív fakta, pak odděleně označený odhad a doporučení vybrat / odložit / zamítnout s dopadem na WIP. Vlastník zapíše hodnotu a náklad a rozhodne; výsledek se zapíše do registru. Skutečný čas revize se zapisuje; trvá-li opakovaně déle než 30 min, sníží se počet kandidátů. Spolu s revizí registru proběhne revize roadmapy (4.6).
   - **Mimořádná revize** při bráně (Gate β, Gate 1.0) a při uvolnění kapacity (WIP pod limitem, prázdná fronta práce na hodnotě).
   - **Doporučený strop výběru:** nejvýš 2 Vybráno za jednu revizi, aby výběr nerozbil WIP pravidlo; je to doporučení koordinátora, ne tvrdé pravidlo. Z toho doporučeně nejvýš 1 dluh (uvnitř stropu, ne navíc). **Rozpočet pro malý dluh:** vlastník může při revizi schválit rozpočet (např. 1 PR za iteraci) pro dluhy s nákladem S, které nemění chování, výchozí hodnoty ani bezpečnost; v jeho rámci určuje pořadí pravidlo výše a vlastník jednotlivě rozhoduje jen o dluzích M a L. Do Gate β se dluh počítá do PR mimo ověření hodnoty a bere se jen ten, který blokuje bod brány, snižuje riziko upgradu nebo zrychluje práci na hodnotě (např. nestabilní test v CI). Námět v rozporu se seznamem „co nebudeme dělat“ (5.4) může být Vybráno jen spolu s ADR, které seznam mění.
   - **Rozhoduje jen vlastník.** Doporučení koordinátora ani oponenta není výběr (stejně jako u ADR).
 
 ### 5.4 Co nebudeme dělat
-Explicitní seznam v Plánu a roadmapě (do Gate 1.0), např.: cloudová verze, appliance, další edice a distribuční kanály, pluginová architektura, lokalizace administrace, nové API/nástroje do Gate β, změny chování AI mimo bezpečnostní jádro, nové veřejné kanály podpory a dokumentace (chatbot, komunita) kromě statických docs a kanálů podpory z kap. 11 (jen přes ADR s posouzením WIP). Změna jen přes ADR.
+Explicitní seznam vede Plán (do Gate 1.0); roadmapa na něj odkazuje, opis se nevyžaduje (4.6). Např.: cloudová verze, appliance, další edice a distribuční kanály, pluginová architektura, lokalizace administrace, nové API/nástroje do Gate β, změny chování AI mimo bezpečnostní jádro, nové veřejné kanály podpory a dokumentace (chatbot, komunita) kromě statických docs a kanálů podpory z kap. 11 (jen přes ADR s posouzením WIP). Změna jen přes ADR.
 
 ### 5.5 Trh a pozice
 Před betou krátký průzkum trhu (ověřené zdroje, datum) a ADR o pozici: co produkt je, co ne, vedle čeho běží. Web, README a oznámení podle něj.
@@ -213,7 +266,7 @@ Aby proces nezahltil jednoho člověka, platí na začátku jen povinné jádro:
 
 | Povinné od Dne 0 | Až od Gate β (nebo prvního externího uživatele) |
 |---|---|
-| instrukce projektu, rejstřík ADR, roadmapa, paměť (index), registr námětů s měsíční revizí (4.5, 5.3), registr rezervací čísel migrací (kap. 9; bez koordinátora ho vede vlastník, nebo do něj vlákno zapíše číslo před prvním commitem), adopční záznam ke každé verzi metodiky v rozsahu této tabulky (14.1) | týdenní dogfooding report |
+| instrukce projektu, rejstřík ADR, roadmapa, paměť (index), registr námětů s měsíční revizí (4.5, 5.3), registr rezervací čísel migrací (kap. 9; bez koordinátora ho vede vlastník, nebo do něj vlákno zapíše číslo před prvním commitem), adopční záznam ke každé verzi metodiky v rozsahu této tabulky (14.1); roadmapa podle 4.6 (ID, zdroj, vazba, stav, rozpočet); zdroj se ověří při zařazení (K1, K2 ručně) | týdenní dogfooding report; kontrola `consistency` jako skript (nejpozději ke Gate β), měsíční AI kontrola souladu, velká revize roadmapy s oponenturou |
 | ADR jen pro cíl, pozici, licenci, stack, bezpečnostní principy, schéma dat a výchozí chování (vždy včetně telemetrie, vzdáleného ovládání a výchozích rolí) | staging a canary, release train s kanálem `beta` |
 | PR šablona s DoD, AI revize, checklist u `security`; jedna identita agenta (3.1) | diagnostický balíček, podpora, runbook v plném rozsahu |
 | CI: lint, typy, testy, matice autorizace, sken; migrace s verzí schématu; test upgradu N-1 → N od druhého vydání | test obnovy, fuzz, benchmark na HW |
@@ -225,7 +278,7 @@ Vlastník rozhoduje jen o ADR, merge a 1× měsíčně o výběru z registru ná
 ## 6. Vývojový cyklus
 
 ### 6.1 Od zadání k PR
-1. Vlastník zadá úlohu (koordinátor ji přidělí vláknu, vlákno dostane titulek podle cíle).
+1. Vlastník zadá úlohu (koordinátor ji přidělí vláknu s ID položky `RM-NNN`, je-li úloha v roadmapě; vlákno dostane titulek podle cíle).
 2. **Start vlákna:** načíst aktuální rejstřík ADR, roadmapu, paměť a dotčené části HLD/Plánu; v checklistu uvést, z jakého stavu vychází (datum, poslední ADR). Neplatná a zamítnutá ADR se neimplementují.
 3. Vlákno založí checklist kroků a větev `claude/<vlákno>`; čísla migrací a ADR dostane rezervací (kap. 9); nejdřív píše testy z ADR (u bezpečnosti a migrací povinně), pak implementaci.
 4. **Malé PR:** cíl < 400 řádků mimo testy (přidané a změněné řádky bez testů, generovaných souborů, zámků verzí a testovacích dat; dokumentace a migrace se počítají), jedna věc. Velká změna = řada PR s jasným pořadím (A, B, C). U řady PR, které na sobě závisejí (stacked PR, testový PR do větve autora), pořadí merge stanoví zadání vlákna, ne až kolize. **Výjimka z velikosti:** překročení cíle je přípustné jen tehdy, když by rozdělení vytvořilo nefunkční nebo nebezpečný mezistav; PR pak má sekci „Výjimka z velikosti“ (řádky mimo testy, proč nejde dělit, co revize čte jako celek) a AI revize i vlastník ji posoudí. Opakované výjimky (víc než 1 z 10 PR) jsou důvod upravit dělení práce, ne cíl. Když vlákno ztrácí přehled nebo se blíží komprese kontextu, PR se dokončí v menším rozsahu a pokračuje se v novém vlákně s předávací poznámkou (kap. 2).
@@ -233,7 +286,7 @@ Vlastník rozhoduje jen o ADR, merge a 1× měsíčně o výběru z registru ná
 6. CI zelené. Červený main zastaví merge všeho kromě opravy.
 7. **AI revize** jinou relací (status check), u `security` i **revize vlastníka podle checklistu** (kap. 17.4).
 8. Squash merge vlastníkem (nebo vláknem na jeho výslovný pokyn ve vlákně; souhlas revizora ani oponenta to není).
-9. Vlákno aktualizuje stav ADR, roadmapu a paměť; uzavře se, až je PR mergnutý.
+9. Vlákno aktualizuje stav ADR, řádek své položky roadmapy a paměť a spustí kontrolu provázanosti (4.6); uzavře se, až je PR mergnutý.
 
 ### 6.2 Definice hotovo (každý PR)
 - stav ADR v rejstříku a v souboru ADR odpovídá kódu;
@@ -381,6 +434,7 @@ Pravidla:
 - Před velkým rozhodnutím samostatný podklad a oponentura (kap. 14). Výsledek oponentury předložit vlastníkovi jako návrh; zavádět až po jeho výslovném „ano“.
 - Všechno trvalé (rozhodnutí, stav, HLD, Plán) zapsat do souborů v tom tahu, kdy vzniklo; nic nenechávat jen v chatu.
 - Pravidelně (1× za fázi) úklid souborů a paměti: překonané do archivu, stavové hlavičky.
+- Roadmapu měnit jen operacemi 4.6 se zdrojem; nápady do registru; na položky odkazovat ID, ne pozicí.
 
 ### 13.2 Antivzory (z praxe)
 | Antivzor | Projev | Pojistka |
@@ -422,6 +476,11 @@ Pravidla:
 | Stav z paměti | odpověď o repu, vydání nebo nasazení z kontextu konverzace nebo paměti; nepřesnost se zapíše do paměti a šíří se | ověřit v aktuálním zdroji s odkazem, jinak „odhad, neověřeno“; stav v paměti s datem a zdrojem (13.1) |
 | Nápad mimo rozsah implementován bez ADR | vlákno rozšíří úlohu o vlastní nápad, mění chování bez rozhodnutí | zápis do registru námětů, výběr jen vlastníkem (4.5, 5.3) |
 | Nápad jen v chatu | nápad zůstane v konverzaci nebo předávací poznámce a ztratí se | registr námětů ve sdílených souborech (4.5) |
+| Roadmapa jako deník | roadmapa roste o historii PR, nálezů a vydání; hlavička „Stav k“ zastará; hotové položky zůstávají přeškrtnuté; vlákno čte při startu desítky KB | položky s ID a krátkým popisem, žurnál mimo roadmapu, rozpočet ~8 KB, komprese (4.6) |
+| Stav ve více kopiích | stejný stav práce v roadmapě, Plánu, HLD a indexu paměti; kopie se rozejdou | stav práce jen v roadmapě, jinde odkaz ID; K9 a AI kontrola (4.6) |
+| Odkaz podle pozice | „v roadmapě bod 4“; po přestavbě ukazuje jinam | trvalé ID `RM-NNN`; K7 |
+| Tichá změna plánu | položka přibude, změní výsledek nebo zmizí bez zdroje a záznamu | operace se zdrojem a žurnálem, výsledek mění jen vlastník; K1, K2, K8 |
+| Roadmapa předbíhá HLD | položka mění architekturu nebo výchozí chování, které HLD popisuje jinak; HLD se dorovná podle kódu | hierarchie obsahu, zařazení až po ADR, řádek Zapracováno; K5, K11, AI kontrola (4.1, 4.6) |
 
 ## 14. Oponentury
 
@@ -513,6 +572,8 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 | Přijatý dluh s nastalou podmínkou návratu mimo příští revizi | 0 |
 | Počet aktivních dluhů (stáří záznamů se u dluhu nesleduje: vědomé odklady ho drží trvale nenulové) | sledovat trend; růst ve 3 revizích po sobě = varování |
 | Poslední revize registru námětů | ≤ 35 dní (varování, ne cíl: víc než 25 aktivních námětů → agresivnější archivace nebo strop) |
+| Chyby `consistency` při uzavření vláken (za měsíc) | sledovat trend; cíl 0 |
+| Velikost roadmapy | ≤ ~8 KB |
 
 ## 16. Kontrolní seznamy
 
@@ -538,12 +599,14 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 - [ ] první ADR: cíl a pozice, licence, stack, bezpečnostní principy, co nebudeme dělat
 - [ ] registr námětů (4.5) a termín první měsíční revize; registr rezervací čísel migrací a stav REZERVOVÁNO v rejstříku ADR (kap. 9)
 - [ ] připnutá verze metodiky X.Y.Z v instrukcích projektu a adopční záznam k ní v rozsahu minimálního režimu (14.1, 14.2, 5.6)
+- [ ] roadmapa podle 17.13 (milníky podle bran, položky s ID, zdrojem a vazbou), prázdný žurnál; rejstřík ADR podle 17.14; hierarchie obsahu v instrukcích projektu
 
 **Do Gate β (mechanismy; stav vede adopční záznam, do zavedení ručně):**
 - [ ] AI revize: potvrzení rizika a vypnutí pro jeden PR jen vlastníkem (ověřeno přes API), globální přepínač s upozorněním a lhůtou; rozpočet kol a jeho výpis v revizním skriptu
 - [ ] checky `last-pusher` (kde to platforma umožňuje, ověřeno zkušebním PR) a `migrations`
 - [ ] lint markerů xfail
 - [ ] u produktů s analýzou: `.github/analysis-paths`, soubor kritérií (prahy, tolerance) s vlastníkem v CODEOWNERS, pevná syntetická sada, check `evaluation` (kap. 7)
+- [ ] skript `consistency` (K1–K5, K7–K11) v repu s testy; měsíční AI kontrola souladu roadmapy s HLD
 
 ### 16.2 Před betou (Gate β)
 - [ ] kritéria Gate β splněná a změřená
@@ -557,6 +620,7 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 - [ ] runbook a záložní klíč ověřené
 - [ ] plán beta testerů a lidských hodnocení
 - [ ] mimořádná revize registru námětů (5.3)
+- [ ] velká revize roadmapy po bráně (4.6); `consistency` bez chyb
 
 ### 16.3 Před 1.0 (Gate 1.0)
 - [ ] plná kvalita podle předregistrace (nebo vědomý konzervativní fallback)
@@ -566,6 +630,7 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 - [ ] bezpečnostní revize fáze bez vysokých nálezů
 - [ ] CI bez dlouhodobých klíčů tam, kde to poskytovatel umí (federace identit)
 - [ ] mimořádná revize registru námětů (5.3)
+- [ ] velká revize roadmapy po bráně (4.6); `consistency` bez chyb
 
 ## 17. Šablony
 
@@ -574,6 +639,7 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 > Pravidla:
 > - Komunikace <jazyk>, technicky a stručně.
 > - Nová rozhodnutí jako ADR (číslo z rejstříku, kontext, rozhodnutí, alternativy, důvod, důsledky, mění sekci HLD/Plánu). Po přijetí uprav HLD/Plán přímo. Bez přijatého ADR neměnit výchozí chování.
+> - Hierarchie obsahu: přijaté nezapracované ADR → HLD → Plán → roadmapa; věcnou změnu HLD a Plánu přináší jen přijaté ADR. Roadmapu měň jen operacemi podle 4.6 se zdrojem; nápady do registru námětů; po změně spusť kontrolu provázanosti.
 > - Souhlas je jen výslovná zpráva vlastníka; posudek AI oponenta nebo revizora je podklad, ne schválení.
 > - Nevratné kroky (nasazení, tag, mazání dat, zprávy ven) jen na přímý textový pokyn vlastníka ve vlákně. Tagy podepisuje a pushuje vlastník.
 > - Do veřejných rep nic interního (adresy, hostnamy, identity, reálná data, jména osob), jen placeholdery.
@@ -591,8 +657,9 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 ### 17.2 ADR
 ```
 # ADR NNN – <název>
-**Stav:** NÁVRH | PŘIJATO <vlastník, datum, odkaz na zprávu> | ZAMÍTNUTO | ODLOŽENO | NAHRAZENO ADR MMM
+**Stav:** NÁVRH | PŘIJATO <vlastník, datum, odkaz na zprávu> [bez implementace | implementace RM-xxx] | IMPLEMENTOVÁNO <datum> | ZAMÍTNUTO | ODLOŽENO | NAHRAZENO ADR MMM
 **Mění:** HLD – <sekce>; Plán – <sekce>. Souvisí: ADR …
+**Zapracováno:** HLD – <kap.>; Plán – <kap.> · <datum> (vyplní vlákno po zapracování)
 ## Kontext
 ## Rozhodnutí
 ## Alternativy  (tabulka varianta | proč ne)
@@ -663,7 +730,7 @@ Release krok za krokem · podpisové klíče (umístění, záloha, obnova, rota
 
 ### 17.10 Předávací poznámka (konec vlákna)
 ```
-Cíl: … | Stav: hotovo / rozpracováno (PR …) | Vychází ze stavu: rejstřík ADR k <datum>, poslední ADR NNN
+Cíl: … (RM-NNN) | Stav: hotovo / rozpracováno (PR …) | Vychází ze stavu: rejstřík ADR k <datum>, poslední ADR NNN | Kontrola provázanosti: bez chyb / chyby: …
 Rozhodnutí v tomto vlákně: … (ADR / zpráva vlastníka)
 Otevřené body a další krok: …
 Odkazy: PR, ADR, soubory
@@ -700,10 +767,51 @@ NM-NNN <název> · fakta: problém, rozpory, dotčená ADR, nejdřív kdy
 Rozhodnutí vlastníka: <zapíše vlastník> · hodnota, náklad, stav
 ```
 
+### 17.13 Roadmapa: šablona
+Gramatika: pevné pořadí a názvy sloupců, jeden řádek na položku, v buňkách žádné `|` ani zalomení, stav a horizont jen z výčtu.
+```
+# Roadmapa <projekt>
+Stav k RRRR-MM-DD HH:MM · poslední ADR NNN · poslední změna RM-NNN
+Nadřazené: přijaté ADR, HLD, Plán (kritéria bran: kap. <n>; co nebudeme dělat: kap. <n>). Pravidla: metodika 4.6. Žurnál: pamet/roadmapa-zurnal.md
+
+## <Nejbližší milník, např. Do Gate β> (kritéria: Plán kap. <n>)
+| ID | Výsledek | Zdroj | Vazba | Štítek | Náklad | Horizont | Stav | Závisí na | Odkazy |
+|---|---|---|---|---|---|---|---|---|---|
+| RM-001 | uživatel nainstaluje produkt do 15 min | bod brány 1; ADR 012 | HLD 7.2 | gate-beta | M | Teď | Běží | – | PR #… |
+| RM-002 | jedna cesta orchestrace | ADR 015 (z NM-011, dluh) | HLD 5.1 | infra | M | Další | Plán | RM-001 | – |
+
+## <Další milník, např. Do Gate 1.0> (kritéria: Plán kap. <n>)
+| ID | Výsledek | Zdroj | Vazba | Štítek | Náklad | Stav | Závisí na | Odkazy |
+
+## Podmíněně (jen zdroj ADR se spouštěčem)
+| ID | Výsledek | Zdroj | Vazba | Spouštěč | Stav |
+
+## Čeká na vlastníka
+- ADR NNN (NÁVRH) · RM-NNN Blokováno: <na čem, od kdy> · RM-NNN Hotovo – čeká na vlastníka (bod brány)
+```
+Žurnál (`pamet/roadmapa-zurnal.md`, jen připisovat):
+```
+Změn rozsahu a milníku od poslední velké revize: <n> z <počet položek>
+RRRR-MM-DD · RM-NNN · zařazení | přeřazení | změna rozsahu | změna milníku | uzavření | vyřazení | nahrazení · zdroj (ADR NNN, NM-NNN, zpráva vlastníka <odkaz>) · kdo
+```
+
+### 17.14 Rejstřík ADR: šablona
+```
+# Rejstřík ADR <projekt> (stav k RRRR-MM-DD)
+Další volné číslo: NNN
+| ADR | Název | Stav | Datum stavu | Soubor | Mění | Roadmapa |
+|---|---|---|---|---|---|---|
+| 012 | Instalace bez zásahů | PŘIJATO, implementace RM-001 | RRRR-MM-DD | <tema>/ADR-012-….md | HLD 7.2 | RM-001 |
+| 013 | Licence | PŘIJATO, bez implementace | RRRR-MM-DD | … | HLD 1 | – |
+| 014 | … | REZERVOVÁNO (vlákno …) | RRRR-MM-DD | – | – | – |
+```
+Stav jen z výčtu 4.2 (plus REZERVOVÁNO, kap. 9); jeden řádek na ADR; zamítnutá a nahrazená zůstávají.
+
 ## 18. Změny ve verzi 1.5.0 (proti 1.4.0)
 Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou v kap. 18 jejího textu (`archive/`). Zdroj: podněty vlastníka a registr námětů (2026-12-02); údržbový dluh po oponentuře (upravit, zapracováno).
 1. **Číslování verzí MAJOR.MINOR.PATCH** (14.1, pojmy, změnovník). MAJOR uzavřeným výčtem, ostatní změny významu MINOR (zmírnění i zpřísnění, rozšíření jádra s povinnou poznámkou); zkrácený postup pro PATCH bez oponentury a adopčního záznamu, s kontrolou bez autorova zdůvodnění, bez normativních čísel a s omezenou opravou nesouladu CZ/EN; souhrnný diff PATCH k oponentuře další MINOR; název souboru jen MAJOR.MINOR; podepsaný tag `vX.Y.Z`; „MOST X.Y“ znamená nejnovější PATCH, adopční záznam uvádí plnou verzi; přípona `-draft.N`, návrh se nemerguje. Verze 1.0–1.4 převedeny na 1.0.0–1.4.0 (všechny byly MINOR; 1.4 jako první zveřejněná verze licenci stanovila poprvé, nezměnila ji). Důvod: dvě čísla nerozlišovala opravu překlepu od změny pravidla, takže každá oprava vyžadovala plný postup 14.1, nebo se dělala bez čísla; verze nešly dohledat v gitu.
 2. **Údržbový dluh v registru námětů** (4.5, 5.3, 15, 17.12): typ `dluh` s testem hranice (bezpečnost / chyba / námět / dluh), stav Přijatý dluh s podmínkou návratu místo vypršení do Zamítnuto, nejvýš 2 dluhy mezi kandidáty revize, rozpočet vlastníka pro malý dluh s pravidlem pořadí, přítok z ponechaných středních nálezů revize, metriky bez stáří záznamů. Důvod: dluh neměl sběrné ani rozhodovací místo a byl roztroušený v revizních dokumentech, plánu a tělech PR; vypršení u dluhu by riziko jen skrylo. Zavedeno na výslovné rozhodnutí vlastníka před projektovou zkušeností; účinek ověří metriky kap. 15. Bez nového štítku PR a bez vynucení v CI (registr je ve sdílených souborech).
 3. **Název MOST** (název, úvod, pojmy, 14.1, 17.1, README, CHANGELOG): metodika se od verze 1.5.0 jmenuje MOST – Measured Oversight with Structured Traceability; dřívější název PRCAT platí pro verze 1.0–1.4 a odkazy na ně se nemění. Pravidla se přejmenováním nemění. Důvod: rozhodnutí vlastníka; název vystihuje jádro metodiky (měřitelný dohled člověka a dohledatelnost rozhodnutí).
 4. **Připnutá verze a upgrade metodiky v projektu** (nový princip 12, nová 14.2, nevypnutelné jádro, adopční záznam, pojmy, 13.2, 16.1, 17.1, „Jak ji použít“): každá verze trvale dohledatelná (podepsaný tag, archiv, tagy se nemažou); projekt má jednu připnutou verzi a čte metodiku z ní, ne z `main`; upgrade jen po analýze nesouladu, vypořádání a souhlasu vlastníka; rozpracovaná úloha se dokončí podle původní verze. **Rozšiřuje nevypnutelné jádro** (princip 12). Přechod pro projekty bez připnutí: za připnutou se považuje poslední verze s adopčním záznamem (14.2). Důvod: podnět vlastníka; metodika vychází v nových verzích a projekt, který ji čte z `main`, by změnil pravidla uprostřed práce bez rozhodnutí.
-5. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
+5. **Roadmapa: hierarchie obsahu, struktura, změny a kontrola provázanosti** (záhlaví, pojmy, 2, 4.1, 4.2, 4.4, 4.5, nová 4.6, 5.3, 5.4, 5.6, 6.1, 13.1, 13.2, 15, 16.1–16.3, 17.1, 17.2, 17.10, nové 17.13 a 17.14): hierarchie přijaté nezapracované ADR → HLD → Plán → roadmapa (registr mimo ni); stav ADR IMPLEMENTOVÁNO, řádek Zapracováno a rejstřík po řádcích; položky `RM-NNN` (ID přiděluje koordinátor) se zdrojem, vazbou na HLD/Plán a stavem v milnících podle bran, horizonty jen v nejbližším milníku, Teď ≤ 5; roadmapa s vlastním rozpočtem ~8 KB a žurnálem mimo ni; operace změn, kdo je zapisuje a čí souhlas je třeba; návrat vyřazené položky do registru; kontrola `consistency` (K1–K5, K7–K11, release blokuje jen implementace bez platného zdroje) a měsíční AI kontrola souladu s HLD; týdenní kontrola, měsíční revize s registrem, velká revize s oponenturou po bráně. Seznam „co nebudeme dělat“ vede Plán, opis v roadmapě se nevyžaduje (zmírnění 5.4). Důvod: metodika roadmapu jmenovala jako zdroj pravdy, ale nedefinovala její obsah, změny ani vazby; v projektu přerostla strop aktivní paměti, mísila pravidla, plán a historii, stav práce se vedl ve čtyřech kopiích, které se rozešly, a odkazy na položky byly podle pozice. Zavedení vyžaduje adopční záznam (14.1, 14.2): přestavba roadmapy, rejstříku ADR a kapitol stavu.
+6. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).

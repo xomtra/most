@@ -4,13 +4,13 @@
 
 This is neither a product nor an endorsement of the companies named; it is a process tested with their tools. Short name: MOST (MOST Methodology); up to version 1.4.0 the methodology was called PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Creative Commons Attribution 4.0 International): you may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. Source and feedback: github.com/xomtra/prcat (Issues). The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit.
 
-Version 1.5.0-draft.4, 2026-12-02 (**DRAFT**, awaiting external review, stylistic copy-editing and acceptance by the owner; version 1.4.0 applies). This is a general methodology for new greenfield projects in which Claude writes most of the code, tests and documentation, and a single product owner (or a small team) makes the decisions. It draws on one real project (an open-source data platform, hundreds of PRs in its first weeks) and on repeated independent review. It contains nothing project-specific. The scripts and checks the text names (`release prepare`, `migrations`, `last-pusher`, `evaluation`, the review script) are not part of the methodology; the text describes the behaviour they must have.
+Version 1.5.0-draft.5, 2026-12-02 (**DRAFT**, awaiting external review, stylistic copy-editing and acceptance by the owner; version 1.4.0 applies). This is a general methodology for new greenfield projects in which Claude writes most of the code, tests and documentation, and a single product owner (or a small team) makes the decisions. It draws on one real project (an open-source data platform, hundreds of PRs in its first weeks) and on repeated independent review. It contains nothing project-specific. The scripts and checks the text names (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, the review script) are not part of the methodology; the text describes the behaviour they must have.
 
 **Change log**
 
 | Version | Date | Status | Changes |
 |---|---|---|---|
-| 1.5.0-draft.4 | 2026-12-02 | DRAFT; reviews of the numbering and the pinned version (revise) incorporated | the name MOST instead of PRCAT; pinned version and upgrade in a project (principle 12, 14.2, core); MAJOR.MINOR.PATCH version numbering (14.1, glossary); maintenance debt in the idea backlog (4.5, 5.3, 15, 17.12); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |
+| 1.5.0-draft.5 | 2026-12-02 | DRAFT; reviews of the numbering, the pinned version, maintenance debt and the roadmap incorporated; awaiting copy-editing and acceptance | the name MOST instead of PRCAT; pinned version and upgrade in a project (principle 12, 14.2, core); MAJOR.MINOR.PATCH version numbering (14.1, glossary); maintenance debt in the idea backlog (4.5, 5.3, 15, 17.12); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |; roadmap: content hierarchy, structure, change operations and consistency check; ADR status IMPLEMENTED (4.1, 4.2, 4.6, 17.13, 17.14)
 | 1.4.0 | 2026-12-01 | ACCEPTED by the owner on 2026-12-01 after review by two AI reviewers and by the owner (accept) and stylistic copy-editing of the Czech and English versions by another session; in force | the PRCAT name and the CC BY 4.0 licence; adoption of every version with a core that cannot be switched off; number reservations; xfail markers across sessions; a mechanical definition of a review round; evidence for an accepted risk; verified claims about state; a PR size exception; a procedure for a failed gate; the idea backlog; public AI channels; glossary. Details in section 18 |
 | 1.3.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29; replaced by 1.4.0 | one agent identity, ruleset as a migration, acknowledged risk, switching review off for a single PR, the independent negative test pattern, evaluation of calculation changes, migration numbers, a budget of review rounds, coordinated disclosure |
 | 1.2.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29 | source of truth in files, review from the base branch, review costs, identity federation as the target, changelog as fragments, upgrade test from the first release, an AI verdict is not approval, section 14.1 |
@@ -35,6 +35,7 @@ Versions are numbered MAJOR.MINOR.PATCH (14.1); versions 1.0–1.4 correspond to
 - **Bot:** a separate account under which threads write to GitHub; the **connector** is the link between Claude and GitHub through which it commits.
 - **Owner:** the person who decides (product owner).
 - **Pinned version:** the methodology version X.Y.Z a project follows; it changes only through an upgrade under 14.2.
+- **Roadmap, milestone, item:** the roadmap is the order of accepted work; a milestone is a gate or a release the work leads to; an item `RM-NNN` is one outcome with a permanent ID (4.6).
 - **Methodology version MAJOR.MINOR.PATCH:** MAJOR only by a closed list (a rule reversed, removed or merged, sections renumbered, the core that cannot be switched off weakened, the wording of a principle changed, the licence of a published version changed); MINOR is any other change of meaning; PATCH does not change the meaning of the rules. A reference to "MOST X.Y" means the latest PATCH of the X.Y line (within a project, its pinned version); the adoption record states the full version (14.1); "PRCAT 1.0–1.4" are the same versions under the earlier name. Not to be confused with product versions (section 10).
 - **XPASS(strict):** a test marked as a strict expected failure (xfail) that passed; CI then fails.
 - **PR labels:** `value`, `analysis`, `gate-beta`, `security`, `infra`, `docs`.
@@ -61,8 +62,8 @@ Versions are numbered MAJOR.MINOR.PATCH (14.1); versions 1.0–1.4 correspond to
 | Role | Who | Responsibilities |
 |---|---|---|
 | **Product owner** | human | goals, priorities, approving ADRs and gates, merging, signing tags, deployment and anything irreversible; targeted review of security PRs |
-| **Coordinator** | Claude (project chat) | splits work into threads, watches the roadmap and WIP, summarises results, maintains memory; keeps the register of migration number reservations, reserves ADR numbers in the register and triages the idea backlog |
-| **Thread (worker)** | Claude (one session per task) | one task = one thread = one branch; code, tests, docs, PR; updates ADR status and the roadmap at the end |
+| **Coordinator** | Claude (project chat) | splits work into threads, **assigns roadmap item IDs, records roadmap changes and runs the consistency check (4.6)**, watches WIP, summarises results, maintains memory; keeps the register of migration number reservations, reserves ADR numbers in the register and triages the idea backlog |
+| **Thread (worker)** | Claude (one session per task) | one task = one thread = one branch; code, tests, docs, PR; at the end updates ADR status and the row of its own roadmap item (maintenance, 4.6) |
 | **Reviewer** | a different Claude session, ideally a different model | adversarial PR review ("find a reason not to merge this"), security checklist |
 | **External reviewer** | a different AI model (or a person) | independent assessment of the concept, roadmap, methodology and gates, based on a self-contained brief |
 | **Beta testers, raters** | people | feedback and human ratings for the usefulness gates |
@@ -129,7 +130,7 @@ Rules:
 | HLD | shared files (`hld/HLD.md`), publicly `docs/architecture.md` | goals and scope, market position, architecture, security, data, distribution |
 | Plan | shared files (`hld/plan.md`) | phases, iterations, gates, testing, deployment, deferred work, what we will not do |
 | ADR register | shared files (`memory/decisions.md`), later `docs/adr/README.md` | number, decision, status, file; next free number |
-| Roadmap | `memory/roadmap.md` | working order, status, items waiting on the owner |
+| Roadmap | `memory/roadmap.md` | the order of accepted work: milestones, items `RM-NNN` with a source, an HLD/Plan link and a status (4.6); change journal in `memory/roadmap-journal.md` |
 | Idea backlog | `memory/ideas.md` | ideas not yet decided on; status and review date (section 4.5) |
 | Reservation register | `memory/reservations.md` | migration numbers per component assigned to threads (section 9); ADR numbers are reserved in the ADR register |
 | Adoption records | an ADR or checklist in the project | for every methodology version, a table rule → status (section 14.1) |
@@ -137,13 +138,16 @@ Rules:
 | Evaluation methodology | `docs/evaluation.md` | for products with analytics or AI output: metrics, pre-registration, results with commit and run |
 | Runbook | internal | releases, keys, accounts, rotation, incidents, recovery |
 
+**Content hierarchy of the product.** For the product's scope, architecture and plan, the order in case of conflict is: **an accepted ADR not yet incorporated → HLD → Plan → roadmap**. The HLD is the highest descriptive document. Only an accepted ADR brings a substantive change to the HLD and the Plan, and the thread incorporates it right after acceptance (4.2); editorial edits and compaction that do not change meaning need no ADR. A lower document must not contradict a higher one: a conflict is an error in the lower document; an accepted ADR not yet incorporated is an error in the HLD or Plan, not in the roadmap. Work that would require a different HLD or Plan enters the roadmap only after an ADR that changes them has been accepted. The ADR register is the source of decision status, not of content. The idea backlog is outside the hierarchy: it is non-binding input, and an idea may contradict the HLD (it records the conflict in "Conflicts and risks"). Process rules are set not by the HLD but by the pinned methodology version with its adoption record (14.1, 14.2).
+
 ### 4.2 ADRs
-- **One number sequence across all of the project's repositories.** Statuses: PROPOSED → ACCEPTED / REJECTED / DEFERRED / SUPERSEDED (with a link to the replacement). An implementation without an accepted ADR does not become default behaviour.
-- Template in section 17.2: context, decision, alternatives, rationale, consequences, **HLD/Plan sections changed**. Once the owner accepts it, the thread edits those sections in `hld/` directly and notes in the ADR what it changed.
+- **One number sequence across all of the project's repositories.** Statuses: PROPOSED → ACCEPTED → IMPLEMENTED; also REJECTED / DEFERRED / SUPERSEDED (with a link to the replacement). IMPLEMENTED = every roadmap item sourced from this ADR is Done; a partial state is written "ACCEPTED, implementation RM-xxx". An ADR that builds nothing (a process decision, positioning, licence) carries the mark "no implementation" next to ACCEPTED. An implementation without an accepted ADR does not become default behaviour.
+- Template in section 17.2: context, decision, alternatives, rationale, consequences, **HLD/Plan sections changed**. Once the owner accepts it, the thread edits those sections in `hld/` directly and notes in the ADR what it changed. After incorporating it, the thread adds an **Incorporated:** line to the ADR header: HLD <section>, Plan <section> · date (for an ADR with "Changes: –" the line is left empty).
 - An ADR becomes ACCEPTED only through an explicit message from the owner. A positive verdict from the external reviewer is recorded in the ADR as input ("reviewer: accept with changes"); it does not change the status.
 - Every PR that implements an ADR updates its status in the register (definition of done). At release time the register is checked against the code.
 - The number is assigned from the register when the proposal is created (a PROPOSED row), or earlier through a reservation (a RESERVED row, section 9); the register is the only source of ADR numbers. Do not use provisional numbers while drafting, as they collide. A rejected or lapsed number stays in the register and is never reused. A reworked proposal is a new version of the same number (v1, v2), not a new number.
 - Publish ADRs (`docs/adr/`, in English, with no internal details) by the start of the beta at the latest. Until then, the internal register and an up-to-date README are enough.
+- The ADR register keeps one row per ADR following template 17.14 (number, title, status, date, file, changes, roadmap items); no number ranges in one row.
 
 ### 4.3 Open questions
 Every proposal document ends with numbered open questions. When a decision is made, the list is updated and the answer recorded in the ADR.
@@ -158,7 +162,7 @@ archive/          finished and superseded files (README with reasons), dead ends
 uploads/          the owner's files (do not touch)
 ```
 Rules:
-- Active memory (index plus area files; the idea backlog and the reservation register do not count, as they are read only during triage, review and number assignment) stays under ~15 KB, with the index under ~8 KB. Larger projects change the cap through an ADR.
+- Active memory (index plus area files) stays under ~15 KB, with the index under ~8 KB; **the roadmap has its own budget of ~8 KB outside this cap** (every thread reads it at start, 4.6); the idea backlog, the reservation register and the roadmap journal do not count and are read only at triage, review, allocation and checks. Larger projects change the caps through an ADR.
 - New files go into subfolders.
 - Delete review screenshots after the merge, since they can be regenerated.
 - **Compact once a month or at the end of each phase:** superseded ADRs and documents move to the archive, the HLD keeps only the current state, and long-lived documents get "Status as of …" headers.
@@ -188,8 +192,57 @@ New ──triage──▶ Assessed ──owner review──▶ Selected → ADR 
   - **Rejected:** with a reason; a rejected idea (including an expired one) is reopened only with a new argument (as with rejected ADRs).
   - **Merged:** a duplicate, with a link to the main entry.
   - **Accepted debt** (type `debt` only): consciously not addressed, with a reason and a return condition; for debt it replaces Rejected and expiry (see the Maintenance debt bullet).
+  - **Return from the roadmap:** when the owner drops a roadmap item whose source was an idea or debt (4.6), the entry moves from Selected to Deferred, Rejected or (for debt) Accepted debt, with a link to RM-NNN. This return can happen once and does not count towards the deferral limit.
 - Selected, rejected and merged entries move to `archive/ideas-<year>.md` at the review or the monthly compaction (4.4); one row stays in the table.
 - Cadence and decisions: section 5.3.
+
+### 4.6 Roadmap
+The roadmap is the order of accepted work: what is being done now, what comes next and what later, which milestone it leads to, and why (its source). It is not a decision register (4.2), an idea backlog (4.5), a status diary or a history. Flow: idea backlog → ADR → HLD/Plan → **roadmap** → PR → history. The roadmap must be consistent with the higher documents (4.1).
+
+- **Contents** (template 17.13): (1) a header `Status as of <date time> · latest ADR NNN · latest change RM-NNN`, updated by every write to the roadmap; (2) milestones in order (gates and releases, e.g. Before Gate β, Beta, Before Gate 1.0, After 1.0) with a link to the criteria in the Plan; (3) a table of items in each milestone; (4) a **Conditional** section only for items sourced from an ADR with a trigger (any other "maybe some day" belongs in the backlog as Deferred); (5) **Waiting on the owner**, preferably as links.
+- **Item:** the coordinator assigns the ID `RM-NNN` (without a coordinator, by reservation in the reservation register, section 9); an ID is never renumbered, deleted or reused. A title phrased as an outcome ("a user restores a backup by following the guide", not "work on backups"); a **source** (below); a **link** to the HLD or Plan section the item fulfils ("–" for debt and documentation); a label (5.3); cost S/M/L (4.5); horizon (nearest milestone only); status; dependencies (RM-xxx); links only to the current PR, thread and ADR. A description of at most ~3 lines; details belong in the ADR, the PR or the topic's working files.
+- **Source:** an accepted ADR; an idea or debt with status Selected (IDEA-NNN only for a small task that changes neither behaviour nor the HLD; otherwise the source is the ADR created from it); S debt within the small-debt budget from the review of <date> (5.3); a gate item with the number of a criterion in the Plan; a blocking bug with a link to an issue; an owner's instruction only for documentation, website content (not new features), tests, operational tasks and S debt; the coordinator records it in the journal with a link to the message, a quotation of the instruction and the statement "changes neither the HLD, the Plan nor default behaviour"; when in doubt, an ADR. Anything labelled `value`, `analysis` or `security`, a change of default behaviour, or an item in conflict with the "what we will not do" list needs an ADR. An item without a source is not recorded.
+- **Horizons (nearest milestone):** **Now** = in progress or assigned to a thread; a default cap of 5 items (the project changes it by ADR); before Gate β at least 3 of 5 items in Now carry a value-validation label (5.3); **Next** = ready and ordered (row order is priority). Items in later milestones have no horizon.
+- **Statuses:** Planned → In progress → Done; at any time Blocked (on what, since when, link) and back; otherwise an item ends only as Dropped or Replaced (RM-xxx), both through an operation below. Deferral is not a status but a milestone change. **Done** = the last PR is merged, the DoD is met and the ADR status in the register matches; for a gate item, the thread records "Done – awaiting the owner" with a link to the measurement, and the coordinator records Done only after the owner's message.
+- **Content guidance:** do not put into the roadmap rules and ADR summaries, gate criteria and the "what we will not do" list (kept in the Plan, the roadmap links to it, 5.4), ideas and debt not yet selected (4.5), the history of PRs, findings and releases, or Done rows older than the last compaction. The check reports them as warnings.
+- **Budget and one source of status:** the roadmap is at most ~8 KB (4.4); exceeding it is a signal to compact. The roadmap holds the work status; the HLD, the Plan, the memory index and handoff notes refer to items by ID instead of copying them. A status section in the HLD or Plan, if the project keeps one, describes what holds (architecture, gate items met), not the work queue.
+- **Journal** (`memory/roadmap-journal.md`, append-only, not read at thread start): `date · RM-NNN · operation · source · who` for every operation except maintenance. Compaction moves older entries to the history and keeps the count of scope and milestone changes since the last major review.
+- **Concurrent writes:** a thread changes only the row of its own item and re-reads the file immediately before writing; new rows, reorders and drops are written by the coordinator.
+
+**Change operations**
+
+| Operation | What | Who records it | Approval |
+|---|---|---|---|
+| **Add** | a new item from a source | the coordinator (assigns the ID) | the source is the approval; into Now only under the cap; every addition since the last review is shown to the owner in the weekly check output (the owner may reverse it) |
+| **Maintain** | only Status, Links, Depends on, split into PRs (A, B, C) | the thread for its own item; the coordinator | none; not journaled |
+| **Reorder** | Next → Now in row order; Now → Next because of a block; a change of order in Next | the coordinator | a journal entry with a reason; the owner may reverse it until the next review |
+| **Change scope or milestone** | a change of Outcome, Source or Milestone; a move to Conditional; Replaced; a split with a different goal | proposed by the coordinator or a thread, recorded by the coordinator | an owner's message; if it changes an accepted ADR, the HLD, the Plan, a gate item or "what we will not do", a new ADR first (principle 4, 4.1). A split with the same goal into several items needs only a journal entry |
+| **Close** | Done as defined above | the thread that merged the last PR; for a gate item, the coordinator after the owner's message | none; for a gate item, the owner |
+| **Drop** | the item will not be done | the coordinator | an owner's message; if it came from an ADR, the ADR changes status (REJECTED, DEFERRED, SUPERSEDED); an idea or debt returns to the backlog (4.5) |
+
+- A thread does not add work from its own idea (it records it in the backlog, 4.5) and does not change Outcome, Source or Milestone.
+- **Link to the backlog:** an idea or debt with status Selected links to the ADR or RM-NNN, and the item links back. Accepted debt does not enter the roadmap until its return condition occurs and the owner selects it. Debt counts towards PRs outside value validation (5.3).
+- **Weekly check** (coordinator, at the release train at the latest, facts only): runs `consistency`, lists additions and reorders since the last review, items In progress or Blocked with no commit or PR for more than 14 days, and Now against its cap; the result is input for the owner, not a change.
+- **Roadmap review** (owner, monthly together with the backlog review 5.3 and compaction 4.4, target ≤ 10 extra minutes): veto of additions and reorders, scope changes, drops; compaction moves Done, Dropped and Replaced rows to the project history.
+- **Major review** (after a gate, at the end of a phase, or when more than a third of the items have changed scope or milestone since the last major review): a self-contained brief and an external review in a new chat (section 14), the result as an ADR; the roadmap is rebuilt only after acceptance.
+
+**Consistency check `consistency`.** The project's script is versioned in a repository, has tests and is reviewed like the other checks (6.4); the methodology describes only the required behaviour. The check only reports and fixes nothing; fixes go through the operations above or through an ADR.
+
+| Rule | Checks | Severity |
+|---|---|---|
+| K1 Source exists and is valid | an ADR in the register with status ACCEPTED or IMPLEMENTED; IDEA-NNN with status Selected (backlog and archive) and no ADR created from it; S debt linked to the budget from a review; a gate item with an existing criterion number in the Plan; a blocking bug with a link to an issue; an owner's instruction with a journal entry (link, quotation, statement) and a label from the permitted list | error |
+| K2 Invalid source | no open item has a source with status PROPOSED, REJECTED, DEFERRED, SUPERSEDED, Rejected, Deferred or Accepted debt | error |
+| K3 Backlog link | every IDEA-NNN with status Selected (including the archive) links to an existing ADR or RM-NNN; every dropped item sourced from IDEA-NNN has a return in the backlog | error |
+| K4 Register link | every ACCEPTED ADR without the mark "no implementation" has at least one RM item; an IMPLEMENTED ADR has no open item | warning (error for ADRs accepted more than 14 days ago) |
+| K5 Incorporation | every ACCEPTED or IMPLEMENTED ADR with a non-empty "Changes" line has an "Incorporated" line; an item's link and a milestone point to an existing HLD or Plan section | error |
+| K7 References | every reference RM-NNN, IDEA-NNN and ADR NNN in the HLD, Plan, memory, backlog and handoff notes exists; a positional reference to the roadmap ("item 4") | error / warning |
+| K8 Form | the grammar of 17.13 and 17.14; unique IDs; Now ≤ cap; a row that disappeared without a drop or compaction in the journal; size ≤ ~8 KB | error (size: warning) |
+| K9 Work queue outside the roadmap | a table row with status In progress or Blocked without `RM-NNN` in the HLD, Plan or memory index | warning |
+| K10 Activity | In progress or Blocked with no commit or PR for more than 14 days; the share of labels in Now | warning |
+| K11 Implementation without a valid source | an item with a merged PR (In progress or Done) whose source fails K1 or K2, in particular an ADR with a status other than ACCEPTED or IMPLEMENTED | error, **blocks the release train** |
+
+- **When it runs:** (1) a thread that changed the roadmap, the register, the backlog, the HLD or the Plan runs it before its handoff note; an error blocks closing the thread unless the thread fixes it or states it in the note with a reason; (2) the coordinator at the weekly check and before the monthly review; (3) if the project keeps these documents in a repository, also as a check with rules from the base branch (section 7). Only K11 blocks the release train.
+- **AI consistency check** (monthly before the review, by a session other than the coordinator; brief: HLD, Plan, roadmap, register): find items that contradict the HLD, the Plan or the "what we will not do" list in substance, have no basis in an ADR, or ADRs whose incorporation does not match the HLD text; also any work queue in the free text of the HLD, Plan and memory index. The result is input for the owner, not a decision (principle 1).
 
 ## 5. Planning
 
@@ -217,13 +270,13 @@ New ──triage──▶ Assessed ──owner review──▶ Selected → ADR 
 - **A weekly release train** on a fixed day, with patch releases only for security issues and blocking bugs, both before and during the beta. Fast code generation is no reason to release more often.
 - **Idea backlog (4.5):**
   - **Triage** (the coordinator, continuously, by the weekly release train at the latest; without a coordinator, the thread when recording): every New → Assessed or Merged, facts only. The coordinator neither selects nor rejects and does not record value or cost.
-  - **Backlog review** (the owner, once a month, target ≤ 15 min, combined with the monthly compaction 4.4): the coordinator prepares a brief (17.12) with at most 5 candidates (Deferred past their date first, then the oldest Assessed; at most 2 of them debt, in this order: first Accepted debt whose return condition has occurred, then higher impact at lower cost, then the older entry), for each first the facts, then a separately labelled estimate and a recommendation to select / defer / reject with the impact on WIP. The owner records value and cost and decides; the outcome is written to the backlog. The actual time of the review is recorded; if it repeatedly takes longer than 30 min, the number of candidates is reduced.
+  - **Backlog review** (the owner, once a month, target ≤ 15 min, combined with the monthly compaction 4.4): the coordinator prepares a brief (17.12) with at most 5 candidates (Deferred past their date first, then the oldest Assessed; at most 2 of them debt, in this order: first Accepted debt whose return condition has occurred, then higher impact at lower cost, then the older entry), for each first the facts, then a separately labelled estimate and a recommendation to select / defer / reject with the impact on WIP. The owner records value and cost and decides; the outcome is written to the backlog. The actual time of the review is recorded; if it repeatedly takes longer than 30 min, the number of candidates is reduced. The roadmap review (4.6) takes place together with the backlog review.
   - **An extraordinary review** at a gate (Gate β, Gate 1.0) and when capacity frees up (WIP below the limit, an empty queue of value work).
   - **Recommended selection cap:** at most 2 Selected per review, so selection does not break the WIP rule; this is the coordinator's recommendation, not a hard rule. Of these, at most 1 debt is recommended (within the cap, not on top of it). **Budget for small debt:** at a review the owner may approve a budget (for example 1 PR per iteration) for debt with cost S that changes neither behaviour, defaults nor security; within it the order follows the rule above, and the owner decides individually only on M and L debt. Until Gate β, debt counts towards PRs outside value validation and is taken only if it blocks a gate item, lowers upgrade risk or speeds up work on value (for example a flaky test in CI). An idea that conflicts with the "what we will not do" list (5.4) can be Selected only together with an ADR that changes the list.
   - **Only the owner decides.** A recommendation from the coordinator or an external reviewer is not a selection (as with ADRs).
 
 ### 5.4 What we will not do
-An explicit list in the Plan and the roadmap, valid until Gate 1.0. Examples:
+The Plan keeps an explicit list, valid until Gate 1.0; the roadmap links to it and need not copy it (4.6). Examples:
 - a cloud version, an appliance, extra editions and distribution channels;
 - a plugin architecture, localisation of the admin interface;
 - new APIs or tools before Gate β;
@@ -240,7 +293,7 @@ To keep the process from overwhelming a single person, only a mandatory core app
 
 | Required from Day 0 | Deferred until Gate β (or the first external user) |
 |---|---|
-| project instructions, ADR register, roadmap, memory (index), idea backlog with a monthly review (4.5, 5.3), reservation register for migration numbers (section 9; without a coordinator the owner keeps it, or the thread records the number before its first commit), an adoption record for every methodology version within the scope of this table (14.1) | weekly dogfooding report |
+| project instructions, ADR register, roadmap, memory (index), idea backlog with a monthly review (4.5, 5.3), reservation register for migration numbers (section 9; without a coordinator the owner keeps it, or the thread records the number before its first commit), an adoption record for every methodology version within the scope of this table (14.1); a roadmap as in 4.6 (ID, source, link, status, budget); the source is verified when an item is added (K1, K2 by hand) | weekly dogfooding report; the `consistency` check as a script (by Gate β at the latest), the monthly AI consistency check, a major roadmap review with an external review |
 | ADRs only for goal, positioning, licence, stack, security principles, data schema and default behaviour (always covering telemetry, remote control and default roles) | staging and canary, a release train with a `beta` channel |
 | PR template with DoD, AI review, checklist on `security` PRs; one agent identity (3.1) | diagnostic bundle, support, the full runbook |
 | CI: lint, types, tests, authorisation matrix, scan; migrations with schema versioning; N-1 → N upgrade test from the second release | restore test, fuzzing, benchmarks on hardware |
@@ -252,7 +305,7 @@ The owner decides only on ADRs, merges and, once a month, the selection from the
 ## 6. Development cycle
 
 ### 6.1 From task to PR
-1. The owner assigns a task. The coordinator hands it to a thread, and the thread gets a title that names its goal.
+1. The owner assigns a task. The coordinator hands it to a thread, with the item ID `RM-NNN` if the task is on the roadmap, and the thread gets a title that names its goal.
 2. **Thread start:** load the current ADR register, roadmap, memory and the relevant parts of the HLD and Plan. The checklist states which state the thread starts from (date, latest ADR). Superseded and rejected ADRs are never implemented.
 3. The thread posts a checklist of steps and creates a `claude/<thread>` branch. It gets migration and ADR numbers through a reservation (section 9). Tests derived from the ADR come first (mandatory for security and migrations), then the implementation.
 4. **Small PRs:** aim for under 400 lines excluding tests (added and changed lines excluding tests, generated files, lock files and test data; documentation and migrations count), one thing per PR. A large change becomes a series of PRs in a clear order (A, B, C). For a series of PRs that depend on each other (stacked PRs, a test PR into the author's branch), the thread's brief sets the merge order, not a later collision. **Size exception:** exceeding the target is acceptable only when splitting would create a broken or unsafe intermediate state; the PR then has a "Size exception" section (lines excluding tests, why it cannot be split, which parts the review must read together), and both the AI review and the owner assess it. Repeated exceptions (more than 1 in 10 PRs) are a reason to change how work is split, not the target. If the thread is losing track or nearing context compaction, finish the PR with a smaller scope and continue in a new thread with a handoff note (section 2).
@@ -260,7 +313,7 @@ The owner decides only on ADRs, merges and, once a month, the selection from the
 6. CI is green. A red main blocks every merge except the fix.
 7. **AI review** by a different session runs as a status check. A `security` PR also gets an **owner review against the checklist** (section 17.4).
 8. The owner squash-merges, or the thread does so on the owner's explicit instruction in the thread (approval from a reviewer or the external reviewer does not count).
-9. The thread updates ADR status, the roadmap and memory, and closes only once the PR is merged.
+9. The thread updates ADR status, the row of its roadmap item and memory, and runs the consistency check (4.6); it closes only once the PR is merged.
 
 ### 6.2 Definition of done (every PR)
 - ADR status in the register and in the ADR file matches the code;
@@ -424,6 +477,7 @@ Rules:
 - Before a major decision, prepare a self-contained brief and get an external review (section 14). Present the outcome to the owner as a proposal, and adopt it only after their explicit "yes".
 - Write everything lasting (decisions, status, HLD, Plan) to files in the turn it emerges; leave nothing only in the chat.
 - Clean up files and memory regularly (once per phase): move superseded items to the archive and add status headers.
+- Change the roadmap only through the operations in 4.6, with a source; ideas go to the backlog; refer to items by ID, not by position.
 
 ### 13.2 Anti-patterns (from practice)
 | Anti-pattern | Symptom | Safeguard |
@@ -465,6 +519,11 @@ Rules:
 | State from memory | an answer about a repository, release or deployment from the conversation context or memory; the inaccuracy is written to memory and spreads | verify in the current source with a link, otherwise "estimate, unverified"; state in memory with a date and source (13.1) |
 | Out-of-scope idea implemented without an ADR | a thread extends its task with its own idea and changes behaviour without a decision | record it in the idea backlog, selection by the owner only (4.5, 5.3) |
 | Idea only in the chat | an idea stays in a conversation or handoff note and gets lost | an idea backlog in the shared files (4.5) |
+| Roadmap as a diary | the roadmap grows with the history of PRs, findings and releases; the "Status as of" header goes stale; Done items stay struck through; a thread reads tens of KB at start | items with an ID and a short description, the journal outside the roadmap, a ~8 KB budget, compaction (4.6) |
+| Status in several copies | the same work status in the roadmap, Plan, HLD and memory index; the copies drift apart | work status only in the roadmap, elsewhere a link by ID; K9 and the AI check (4.6) |
+| Positional reference | "roadmap item 4"; after a rebuild it points elsewhere | permanent ID `RM-NNN`; K7 |
+| Silent plan change | an item appears, changes its outcome or disappears without a source or a record | operations with a source and a journal, only the owner changes the outcome; K1, K2, K8 |
+| Roadmap ahead of the HLD | an item changes architecture or default behaviour that the HLD describes differently; the HLD is brought in line with the code afterwards | content hierarchy, add only after an ADR, the Incorporated line; K5, K11, the AI check (4.1, 4.6) |
 
 ## 14. External reviews
 
@@ -562,6 +621,8 @@ The methodology is alive and keeps getting new versions, but a project in progre
 | Accepted debt whose return condition occurred, left out of the next review | 0 |
 | Number of active debt entries (entry age is not tracked for debt: conscious deferrals keep it permanently non-zero) | watch the trend; growth over 3 reviews in a row = warning |
 | Last backlog review | ≤ 35 days (a warning, not a target: more than 25 active ideas → more aggressive archiving or a cap) |
+| `consistency` errors when closing threads (per month) | track the trend; target 0 |
+| Roadmap size | ≤ ~8 KB |
 
 ## 16. Checklists
 
@@ -587,12 +648,14 @@ The methodology is alive and keeps getting new versions, but a project in progre
 - [ ] first ADRs: goal and positioning, licence, stack, security principles, what we will not do
 - [ ] idea backlog (4.5) and the date of the first monthly review; reservation register for migration numbers and the RESERVED status in the ADR register (section 9)
 - [ ] the pinned methodology version X.Y.Z in the project instructions and an adoption record for it, within the scope of minimal mode (14.1, 14.2, 5.6)
+- [ ] a roadmap as in 17.13 (milestones by gate, items with ID, source and link) and an empty journal; the ADR register as in 17.14; the content hierarchy in the project instructions
 
 **By Gate β (mechanisms; the adoption record tracks their status, manual until in place):**
 - [ ] AI review: acknowledging a risk and switching off for a single PR by the owner only (verified through the API), a global switch with a warning and a deadline; the round budget and its output in the review script
 - [ ] `last-pusher` (where the platform allows it, verified with a test PR) and `migrations` checks
 - [ ] xfail marker lint
 - [ ] for products with analytics: `.github/analysis-paths`, a criteria file (thresholds, tolerances) with the owner in CODEOWNERS, a fixed synthetic set, the `evaluation` check (section 7)
+- [ ] the `consistency` script (K1–K5, K7–K11) in a repository with tests; the monthly AI check of roadmap consistency with the HLD
 
 ### 16.2 Before the beta (Gate β)
 - [ ] Gate β criteria met and measured
@@ -606,6 +669,7 @@ The methodology is alive and keeps getting new versions, but a project in progre
 - [ ] runbook and backup key verified
 - [ ] plan for beta testers and human ratings
 - [ ] extraordinary review of the idea backlog (5.3)
+- [ ] a major roadmap review after the gate (4.6); `consistency` without errors
 
 ### 16.3 Before 1.0 (Gate 1.0)
 - [ ] full quality according to the pre-registration (or a deliberate conservative fallback)
@@ -615,6 +679,7 @@ The methodology is alive and keeps getting new versions, but a project in progre
 - [ ] end-of-phase security review with no high-severity findings
 - [ ] CI without long-lived keys wherever the provider supports it (identity federation)
 - [ ] extraordinary review of the idea backlog (5.3)
+- [ ] a major roadmap review after the gate (4.6); `consistency` without errors
 
 ## 17. Templates
 
@@ -623,6 +688,7 @@ The methodology is alive and keeps getting new versions, but a project in progre
 > Rules:
 > - Communicate in <language>, technically and concisely.
 > - Record new decisions as ADRs (number from the register, context, decision, alternatives, rationale, consequences, HLD/Plan section changed). Once accepted, edit the HLD and Plan directly. Do not change default behaviour without an accepted ADR.
+> - Content hierarchy: an accepted ADR not yet incorporated → HLD → Plan → roadmap; only an accepted ADR brings a substantive change to the HLD and the Plan. Change the roadmap only through the operations in 4.6, with a source; ideas go to the idea backlog; run the consistency check after a change.
 > - Approval is only an explicit message from the owner; a verdict from an AI reviewer or external reviewer is input, not approval.
 > - Irreversible steps (deployment, tags, deleting data, outbound messages) only on the owner's direct written instruction in the thread. The owner signs and pushes tags.
 > - Nothing internal goes into public repositories (addresses, hostnames, identities, real data, people's names); use placeholders.
@@ -640,8 +706,9 @@ The methodology is alive and keeps getting new versions, but a project in progre
 ### 17.2 ADR
 ```
 # ADR NNN – <title>
-**Status:** PROPOSED | ACCEPTED <owner, date, link to the message> | REJECTED | DEFERRED | SUPERSEDED BY ADR MMM
+**Status:** PROPOSED | ACCEPTED <owner, date, link to the message> [no implementation | implementation RM-xxx] | IMPLEMENTED <date> | REJECTED | DEFERRED | SUPERSEDED BY ADR MMM
 **Changes:** HLD – <section>; Plan – <section>. Related: ADR …
+**Incorporated:** HLD – <section>; Plan – <section> · <date> (filled in by the thread after incorporation)
 ## Context
 ## Decision
 ## Alternatives  (table: option | why not)
@@ -712,7 +779,7 @@ Releasing step by step · signing keys (location, backup, recovery, rotation) ·
 
 ### 17.10 Handoff note (end of thread)
 ```
-Goal: … | Status: done / in progress (PR …) | Based on: ADR register as of <date>, latest ADR NNN
+Goal: … (RM-NNN) | Status: done / in progress (PR …) | Based on: ADR register as of <date>, latest ADR NNN | Consistency check: no errors / errors: …
 Decisions made in this thread: … (ADR / owner's message)
 Open items and next step: …
 Links: PRs, ADRs, files
@@ -749,10 +816,51 @@ IDEA-NNN <title> · facts: problem, conflicts, affected ADRs, earliest
 Owner's decision: <recorded by the owner> · value, cost, status
 ```
 
+### 17.13 Roadmap: template
+Grammar: a fixed order and names of columns, one row per item, no `|` or line breaks in cells, status and horizon only from the list.
+```
+# Roadmap <project>
+Status as of YYYY-MM-DD HH:MM · latest ADR NNN · latest change RM-NNN
+Higher documents: accepted ADRs, HLD, Plan (gate criteria: section <n>; what we will not do: section <n>). Rules: methodology 4.6. Journal: memory/roadmap-journal.md
+
+## <Nearest milestone, e.g. Before Gate β> (criteria: Plan section <n>)
+| ID | Outcome | Source | Link | Label | Cost | Horizon | Status | Depends on | Links |
+|---|---|---|---|---|---|---|---|---|---|
+| RM-001 | a user installs the product within 15 min | gate item 1; ADR 012 | HLD 7.2 | gate-beta | M | Now | In progress | – | PR #… |
+| RM-002 | a single orchestration path | ADR 015 (from IDEA-011, debt) | HLD 5.1 | infra | M | Next | Planned | RM-001 | – |
+
+## <Next milestone, e.g. Before Gate 1.0> (criteria: Plan section <n>)
+| ID | Outcome | Source | Link | Label | Cost | Status | Depends on | Links |
+
+## Conditional (ADR source with a trigger only)
+| ID | Outcome | Source | Link | Trigger | Status |
+
+## Waiting on the owner
+- ADR NNN (PROPOSED) · RM-NNN Blocked: <on what, since when> · RM-NNN Done – awaiting the owner (gate item)
+```
+Journal (`memory/roadmap-journal.md`, append-only):
+```
+Scope and milestone changes since the last major review: <n> of <number of items>
+YYYY-MM-DD · RM-NNN · add | reorder | change scope | change milestone | close | drop | replace · source (ADR NNN, IDEA-NNN, owner's message <link>) · who
+```
+
+### 17.14 ADR register: template
+```
+# ADR register <project> (as of YYYY-MM-DD)
+Next free number: NNN
+| ADR | Title | Status | Status date | File | Changes | Roadmap |
+|---|---|---|---|---|---|---|
+| 012 | Installation without intervention | ACCEPTED, implementation RM-001 | YYYY-MM-DD | <topic>/ADR-012-….md | HLD 7.2 | RM-001 |
+| 013 | Licence | ACCEPTED, no implementation | YYYY-MM-DD | … | HLD 1 | – |
+| 014 | … | RESERVED (thread …) | YYYY-MM-DD | – | – | – |
+```
+Status only from the list in 4.2 (plus RESERVED, section 9); one row per ADR; rejected and superseded ADRs stay.
+
 ## 18. Changes in version 1.5.0 (since 1.4.0)
 The history of earlier versions is in the methodology's `CHANGELOG.md`; the changes in version 1.4.0 are in section 18 of its text (`archive/`). Source: the owner's proposals and the idea backlog (2026-12-02); maintenance debt after external review (revise, incorporated).
 1. **MAJOR.MINOR.PATCH version numbering** (14.1, glossary, change log). MAJOR by a closed list, other changes of meaning MINOR (relaxing and tightening, extending the core with a mandatory note); a shortened procedure for a PATCH without external review or an adoption record, with a check that does not see the author's reasoning, no normative numbers and limited fixes of Czech/English mismatches; the cumulative PATCH diff goes to the review of the next MINOR; the file name carries only MAJOR.MINOR; a signed `vX.Y.Z` tag; "MOST X.Y" means the latest PATCH, the adoption record states the full version; the `-draft.N` suffix, a draft is not merged. Versions 1.0–1.4 converted to 1.0.0–1.4.0 (all were MINOR; 1.4, the first published version, set the licence for the first time rather than changing it). Why: two numbers did not distinguish a typo fix from a rule change, so every fix either needed the full 14.1 procedure or was made without a number; versions could not be found in git.
 2. **Maintenance debt in the idea backlog** (4.5, 5.3, 15, 17.12): the type `debt` with a boundary test (security / bug / idea / debt), the status Accepted debt with a return condition instead of expiring into Rejected, at most 2 debt entries among the review candidates, an owner budget for small debt with an ordering rule, inflow from kept medium review findings, metrics without entry age. Why: debt had no place to be collected or decided and was scattered across review documents, the plan and PR bodies; letting debt expire would only hide the risk. Introduced on the owner's explicit decision before project experience; its effect will be checked by the metrics in section 15. No new PR label and no CI enforcement (the backlog lives in the shared files).
 3. **The name MOST** (title, introduction, glossary, 14.1, 17.1, README, CHANGELOG): from version 1.5.0 the methodology is called MOST – Measured Oversight with Structured Traceability; the earlier name PRCAT applies to versions 1.0–1.4 and references to them do not change. The rules do not change with the name. Why: the owner's decision; the name captures the core of the methodology (measured human oversight and traceable decisions).
 4. **Pinned version and upgrading the methodology in a project** (new principle 12, new 14.2, the core that cannot be switched off, adoption record, glossary, 13.2, 16.1, 17.1, "How to use it"): every version stays traceable for good (signed tag, archive, tags are never deleted); a project has one pinned version and reads the methodology from it, not from `main`; upgrade only after a gap analysis, resolution and the owner's consent; a task in progress is finished under its original version. **Extends the core that cannot be switched off** (principle 12). Transition for projects not yet pinned: the pinned version is the last version with an adoption record (14.2). Why: the owner's proposal; the methodology keeps getting new versions, and a project reading it from `main` would change its rules mid-work without a decision.
-5. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
+5. **Roadmap: content hierarchy, structure, changes and consistency check** (header, glossary, 2, 4.1, 4.2, 4.4, 4.5, new 4.6, 5.3, 5.4, 5.6, 6.1, 13.1, 13.2, 15, 16.1–16.3, 17.1, 17.2, 17.10, new 17.13 and 17.14): the hierarchy accepted ADR not yet incorporated → HLD → Plan → roadmap (the backlog outside it); the ADR status IMPLEMENTED, the Incorporated line and a register with one row per ADR; items `RM-NNN` (IDs assigned by the coordinator) with a source, an HLD/Plan link and a status within milestones by gate, horizons only in the nearest milestone, Now ≤ 5; the roadmap with its own ~8 KB budget and a journal outside it; change operations, who records them and whose approval is needed; the return of a dropped item to the backlog; the `consistency` check (K1–K5, K7–K11; only an implementation without a valid source blocks a release) and a monthly AI check of consistency with the HLD; a weekly check, a monthly review together with the backlog, a major review with an external review after a gate. The Plan keeps the "what we will not do" list; a copy in the roadmap is no longer required (a relaxation of 5.4). Why: the methodology named the roadmap as a source of truth but defined neither its contents, its changes nor its links; in the project it outgrew the active-memory cap, mixed rules, plan and history, kept the work status in four copies that drifted apart, and items were referenced by position. Introducing it needs an adoption record (14.1, 14.2): rebuilding the roadmap, the ADR register and the status sections.
+6. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
