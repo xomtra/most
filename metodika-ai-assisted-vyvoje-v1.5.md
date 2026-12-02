@@ -453,7 +453,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 - Změna jen README, `CHANGELOG.md`, licenčního souboru bez změny licence nebo struktury repozitáře verzi nemění (nejsou textem metodiky).
 - Odkazy („MOST X.Y“, „MOST 6.1“) stačí vést na MAJOR.MINOR; bez PATCH znamenají nejnovější PATCH řady X.Y, v projektu jeho připnutou verzi (14.2). „PRCAT 1.0–1.4“ označuje tytéž verze 1.0.0–1.4.0 pod dřívějším názvem a dál platí v adopčních záznamech i odkazech. **Adopční záznam uvádí plnou verzi X.Y.Z** (nebo tag), podle které vznikl.
 - Oponentura MINOR nebo MAJOR dostane i souhrnný diff od tagu `vX.Y.0` předchozí řady (všechny její PATCH), aby se odhalil posun významu po malých krocích.
-- Rozpracované znění nese příponu `-draft.N` (např. `1.5.0-draft.1`); N se zvyšuje s každým zněním předaným oponentuře nebo korektuře. Návrh se do `main` nemerguje, `main` obsahuje jen přijaté verze; po přijetí se přípona odstraní.
+- Rozpracované znění nese příponu `-draft.N` (např. `1.5.0-draft.1`); N se zvyšuje s každým zněním předaným oponentuře nebo korektuře. Návrh se do `main` nemerguje, `main` obsahuje jen přijaté verze; po přijetí se přípona odstraní. Pro veřejné připomínky smí vlastník návrh označit podepsaným tagem `vX.Y.Z-draft.N` na commitu větve návrhu (GitHub pre-release s lhůtou a místem pro připomínky); takový tag nikdy není verzí k připnutí.
 
 **Jak (MAJOR a MINOR):** krátký podklad (problém → navrhovaná změna → dopad na vlastníka → alternativy) → oponentura v novém chatu, ideálně v projektu oponenta → zavedení jen po výslovném „ano“ vlastníka → záznam do změnovníku (verze, datum, stav, změny) a archivace předchozí verze.
 
