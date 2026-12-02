@@ -4,6 +4,9 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
+## Version 1.5.2 (2026-12-02)
+PATCH: placeholders of the form `<…>` outside code blocks put in backticks; GitHub used to render them as HTML tags and hide them (e.g. `<list>` and `<language>` in 17.1). Text unchanged.
+
 ## Version 1.5.1 (2026-12-02)
 PATCH: illustrative example of the filled-in project instructions template in section 17.1; no rule changed. The owner set the level to PATCH (14.1).
 
