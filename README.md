@@ -1,6 +1,6 @@
 # MOST – Measured Oversight with Structured Traceability
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760662.svg)](https://doi.org/10.5281/zenodo.24760662)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760661.svg)](https://doi.org/10.5281/zenodo.24760661)
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
@@ -37,7 +37,7 @@ The scripts and checks the text names are not included; the text describes the b
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
 
 ## Citation
-Archived on Zenodo: [doi:10.5281/zenodo.24760662](https://doi.org/10.5281/zenodo.24760662) (the DOI for all versions; Zenodo also gives each version its own). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
+Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
 
 ---
 
