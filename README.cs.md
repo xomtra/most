@@ -13,7 +13,7 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 
 ## Jak začít
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
-2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
+2. Vložte text kap. 17.1 do instrukcí projektu (vyplněný příklad: `examples/instrukce-projektu-priklad.md`) a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
 3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“.
 4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
 
@@ -26,6 +26,7 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 | `ai-assisted-development-methodology-v1.5.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
 | `archive/` | předchozí verze beze změny |
+| `examples/` | ilustrační příklady vyplněných šablon (nejsou textem metodiky) |
 
 Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich požadované chování.
 
