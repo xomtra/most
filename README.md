@@ -2,7 +2,7 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 1.5.2, the 1.5 series **ACCEPTED** by the owner on 2026-12-02; SWOT updated on 2026-12-02 without a new methodology version. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+> Status of this README: version 1.6.0, **ACCEPTED** by the owner on 2026-12-02. The SWOT reflects the state as of 2026-12-02 and assesses the 1.5 series; the 1.6.0 changes (section 18) do not alter it, because there is no practice with them yet. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
 MOST is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
@@ -22,10 +22,12 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 ## Files
 | File | Contents |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.5.md` | Czech version (the text for AI context) |
-| `ai-assisted-development-methodology-v1.5.md` | English version with the same structure |
+| `metodika-ai-assisted-vyvoje-v1.6.md` | Czech version (the text for AI context) |
+| `ai-assisted-development-methodology-v1.6.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
 | `archive/` | earlier versions, unchanged |
+| `LICENSE` | CC BY 4.0 licence |
+| `CITATION.cff` | citation data for the methodology |
 
 The scripts and checks the text names are not included; the text describes the behaviour they must have.
 
