@@ -737,7 +737,7 @@ Posudek je důkaz, na kterém stojí rozhodnutí vlastníka, a uchovává se vž
 > - Čísla v dokumentech jen změřená, s commitem a během.
 > - Architekturu posuzovat z pohledu bezpečnosti, přenositelnosti a nároků na cílový HW.
 
-**Příklad vyplnění (ilustrační, nemění pravidla):** projekt „lumen“ (domácí meteostanice), repozitáře `github.com/example-org/lumen (produkt)`, `github.com/example-org/website (web)`, `github.com/xomtra/most (metodika, read only)`; metodika „MOST ve verzi 1.5.0 (připnutá, tag v1.5.0 v github.com/xomtra/most, commit c229ff20474567e2972f32ebc528651154474ba4; číst z tagu, ne z main)“; odchylky „podle adopčního záznamu schváleného vlastníkem (ADR 001)“; jazyk česky; obecné pojmy nahrazené konkrétními: bot `lumen-bot`, kontakty `dev@example.com` a `support@example.com`, registry `pamet/namety.md` a `pamet/rezervace.md`, hodnota pro Gate β „přesnost předpovědi a užitečnost upozornění“, cílový HW „Raspberry Pi 4, 4 GB RAM“. Cesty zdroje pravdy a věty o hierarchii, souhlasu a nevratných krocích se nemění. Jinak přebíraná pravidla patří do adopčního záznamu (14.1), ne do instrukcí.
+**Příklad vyplnění (ilustrační):** `<název>` = lumen; `<seznam>` = github.com/example-org/lumen (produkt), github.com/example-org/website (web), github.com/xomtra/most (metodika, read only); `<X.Y.Z>` = 1.5.0 (tag `v1.5.0`); `<jazyk>` = česky.
 
 ### 17.2 ADR
 ```

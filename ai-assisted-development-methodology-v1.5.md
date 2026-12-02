@@ -780,7 +780,7 @@ A review is the evidence the owner's decision rests on, and it is always kept. N
 > - Numbers in documents are measured, with a commit and a run.
 > - Assess architecture for security, portability and target hardware requirements.
 
-**Example of a filled-in template (illustrative, changes no rule):** project "lumen" (home weather station), repositories `github.com/example-org/lumen (product)`, `github.com/example-org/website (website)`, `github.com/xomtra/most (methodology, read only)`; methodology "MOST version 1.5.0 (pinned, tag v1.5.0 in github.com/xomtra/most, commit c229ff20474567e2972f32ebc528651154474ba4; read from the tag, not from main)"; deviations "according to the adoption record approved by the owner (ADR 001)"; language English; generic terms replaced with specific ones: bot `lumen-bot`, contacts `dev@example.com` and `support@example.com`, registers `memory/ideas.md` and `memory/reservations.md`, value for Gate β "forecast accuracy and usefulness of alerts", target hardware "Raspberry Pi 4, 4 GB RAM". The source-of-truth paths and the sentences on content hierarchy, approval and irreversible steps stay unchanged. Rules adopted differently go into the adoption record (14.1), not into the instructions.
+**Example of a filled-in template (illustrative):** `<name>` = lumen; `<list>` = github.com/example-org/lumen (product), github.com/example-org/website (website), github.com/xomtra/most (methodology, read only); `<X.Y.Z>` = 1.5.0 (tag `v1.5.0`); `<language>` = English.
 
 ### 17.2 ADR
 ```
