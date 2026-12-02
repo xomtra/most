@@ -4,6 +4,9 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
+## README (2026-12-02, no new version)
+The SWOT in the README (Czech and English) updated to the state as of 2026-12-02 and the 1.5 series: new counts from the GitHub API, W1 and W8 reassessed against the mechanisms running in CI, new S8 and W10, changes from 2026-12-01. Methodology text unchanged.
+
 ## Version 1.5.2 (2026-12-02)
 PATCH: placeholders of the form `<…>` outside code blocks put in backticks; GitHub used to render them as HTML tags and hide them (e.g. `<list>` and `<language>` in 17.1). Text unchanged.
 
