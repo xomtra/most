@@ -2,7 +2,7 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 1.5.0-draft.3 (**DRAFT**; version 1.4.0, accepted by the owner on 2026-12-01, applies until it is accepted). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+> Status of this README: version 1.5.0-draft.4 (**DRAFT**; version 1.4.0, accepted by the owner on 2026-12-01, applies until it is accepted). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
 MOST (called PRCAT up to version 1.4.0) is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
@@ -15,6 +15,9 @@ MOST (called PRCAT up to version 1.4.0) is a practical methodology for software 
 1. Read the introduction, the glossary, section 1 (principles) and 5.6 (minimal mode).
 2. Paste the text of section 17.1 into the project instructions and work through the Day 0 checklist (section 16.1, first part).
 3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date".
+4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). Take a newer version only after a gap analysis and with the owner's consent.
+
+**For existing users (up to 1.4, without a pin):** your pinned version is the last version you have an adoption record for. Record it in your instructions before you start reading the text from `main` (section 14.2). Every version can be found by its `vX.Y.Z` tag.
 
 ## Files
 | File | Contents |
