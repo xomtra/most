@@ -22,8 +22,8 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 ## Soubory
 | Soubor | Obsah |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.5.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v1.5.md` | anglická verze se stejnou strukturou |
+| `metodika-ai-assisted-vyvoje-v1.6.md` | česká verze (text pro AI kontext) |
+| `ai-assisted-development-methodology-v1.6.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
 | `archive/` | předchozí verze beze změny |
 
