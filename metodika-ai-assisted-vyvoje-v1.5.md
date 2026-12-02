@@ -172,6 +172,7 @@ Nový ──triáž──▶ Posouzeno ──revize vlastníka──▶ Vybráno
   - **Odloženo:** má datum nebo bránu revize. Patří sem i „čeká na data nebo experiment“ (s poznámkou, na co). Námět lze odložit nejvýš dvakrát; prodloužení po druhém odložení není. Při revizi po druhém odložení ho vlastník vybere nebo zamítne; když nerozhodne, přejde do Zamítnuto s důvodem „vypršelo bez výběru“; zapíše to koordinátor (bez něj vlákno při triáži) jako uplatnění pravidla, ne rozhodnutí.
   - **Zamítnuto:** s důvodem; zamítnutý námět (i vypršelý) se znovu otevírá jen s novým argumentem (jako zamítnuté ADR).
   - **Sloučeno:** duplicita, odkaz na hlavní záznam.
+  - **Přijatý dluh** (jen typ `dluh`): vědomě neřešit, s důvodem a podmínkou návratu; nahrazuje u dluhu Zamítnuto i vypršení (viz odrážka Údržbový dluh).
 - Vybrané, zamítnuté a sloučené záznamy se při revizi nebo měsíční kompresi (4.4) přesunou do `archiv/namety-<rok>.md`; v tabulce zůstane jeden řádek.
 - Kadence a rozhodování: kap. 5.3.
 

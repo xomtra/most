@@ -185,6 +185,7 @@ New ──triage──▶ Assessed ──owner review──▶ Selected → ADR 
   - **Deferred:** has a review date or gate. "Waiting for data or an experiment" belongs here too (with a note on what for). An idea can be deferred at most twice; there is no extension after the second deferral. At the review after the second deferral, the owner selects or rejects it; if the owner does not decide, it moves to Rejected with the reason "expired without selection"; the coordinator (without one, the thread at triage) records this as applying the rule, not as a decision.
   - **Rejected:** with a reason; a rejected idea (including an expired one) is reopened only with a new argument (as with rejected ADRs).
   - **Merged:** a duplicate, with a link to the main entry.
+  - **Accepted debt** (type `debt` only): consciously not addressed, with a reason and a return condition; for debt it replaces Rejected and expiry (see the Maintenance debt bullet).
 - Selected, rejected and merged entries move to `archive/ideas-<year>.md` at the review or the monthly compaction (4.4); one row stays in the table.
 - Cadence and decisions: section 5.3.
 
