@@ -13,7 +13,7 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 
 ## Getting started
 1. Read the introduction, the glossary, section 1 (principles) and 5.6 (minimal mode).
-2. Paste the text of section 17.1 into the project instructions (filled-in example: `examples/project-instructions-example.md`) and work through the Day 0 checklist (section 16.1, first part).
+2. Paste the text of section 17.1 into the project instructions and work through the Day 0 checklist (section 16.1, first part).
 3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date".
 4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). Take a newer version only after a gap analysis and with the owner's consent.
 
@@ -26,7 +26,6 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 | `ai-assisted-development-methodology-v1.5.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
 | `archive/` | earlier versions, unchanged |
-| `examples/` | illustrative examples of filled-in templates (not part of the methodology text) |
 
 The scripts and checks the text names are not included; the text describes the behaviour they must have.
 
