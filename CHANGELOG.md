@@ -2,8 +2,13 @@
 
 Historie verzí metodiky PRCAT (dříve „Metodika AI-assisted vývoje software“). Aktuální změny jsou v kap. 18 textu metodiky. Čísla v historii pocházejí z jednoho projektu, ze kterého metodika vznikla; nemají veřejný odkaz na běh nebo commit a slouží jen jako ilustrace důvodu změny. Odkazy na kapitoly se vztahují k dané verzi.
 
-## Verze 1.4 (2026-12-01)
-Viz kap. 18 textu verze 1.4.
+Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
+
+## Verze 1.5.0 (návrh, 2026-12-02)
+Viz kap. 18 textu verze 1.5.0.
+
+## Verze 1.4.0 (2026-12-01)
+Viz kap. 18 textu verze 1.4.0 (`archive/metodika-ai-assisted-vyvoje-v1.4.md`).
 
 ## Verze 1.3 (proti 1.2)
 Pět poučení z prvního dne zavádění 1.2 (účet bota, přísnější ruleset, AI revize jako povinný check):

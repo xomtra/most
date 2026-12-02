@@ -2,7 +2,7 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 1.4, **ACCEPTED** by the owner on 2026-12-01. Czech version: `README.cs.md`.
+> Status of this README: version 1.5.0-draft.1 (**DRAFT**; version 1.4.0, accepted by the owner on 2026-12-01, applies until it is accepted). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
 PRCAT is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
@@ -19,8 +19,8 @@ PRCAT is a practical methodology for software development in which AI (Claude) w
 ## Files
 | File | Contents |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.4.md` | Czech version (the text for AI context) |
-| `ai-assisted-development-methodology-v1.4.md` | English version with the same structure |
+| `metodika-ai-assisted-vyvoje-v1.5.md` | Czech version (the text for AI context) |
+| `ai-assisted-development-methodology-v1.5.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
 | `archive/` | earlier versions, unchanged |
 

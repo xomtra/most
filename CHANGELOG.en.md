@@ -2,8 +2,13 @@
 
 History of PRCAT methodology versions (formerly "AI-Assisted Software Development Methodology"). Current changes are in section 18 of the methodology. Numbers in this history come from the one project the methodology grew out of; they have no public link to a run or commit and serve only to illustrate why a change was made. Section references apply to the version concerned.
 
-## Version 1.4 (2026-12-01)
-See section 18 of version 1.4.
+From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
+
+## Version 1.5.0 (draft, 2026-12-02)
+See section 18 of version 1.5.0.
+
+## Version 1.4.0 (2026-12-01)
+See section 18 of version 1.4.0 (`archive/ai-assisted-development-methodology-v1.4.md`).
 
 ## Version 1.3 (since 1.2)
 Five lessons from the first day of adopting 1.2 (a bot account, a stricter ruleset, AI review as a required check):
