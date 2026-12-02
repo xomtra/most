@@ -4,6 +4,9 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
+## Version 1.6.0 (draft, 2026-12-02)
+See section 18 of the version 1.6.0 text: a "ready for approval" report tied to the head commit, check status in the report, a merge window, README review at every version.
+
 ## README (2026-12-02, no new version)
 The SWOT in the README (Czech and English) updated to the state as of 2026-12-02 and the 1.5 series: new counts from the GitHub API, W1 and W8 reassessed against the mechanisms running in CI, new S8 and W10, changes from 2026-12-01. Methodology text unchanged.
 

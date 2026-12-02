@@ -4,6 +4,9 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
+## Verze 1.6.0 (návrh, 2026-12-02)
+Viz kap. 18 textu verze 1.6.0: hlášení „připraveno ke schválení“ vázané na head commit, stav checků v hlášení, merge okno, revize README u každé verze.
+
 ## README (2026-12-02, bez nové verze)
 SWOT v README (CZ i EN) aktualizovaný ke stavu 2026-12-02 a řadě 1.5: nové počty z GitHub API, přehodnocené W1 a W8 podle mechanismů běžících v CI, nové S8 a W10, posun proti 2026-12-01. Text metodiky beze změny.
 

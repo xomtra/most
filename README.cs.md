@@ -2,7 +2,7 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 1.5.2, řada 1.5 **PŘIJATA** vlastníkem 2026-12-02; SWOT aktualizovaný 2026-12-02 bez nové verze metodiky. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 1.6.0-draft.2, **NÁVRH** (do přijetí platí 1.5.2, řada 1.5 **PŘIJATA** vlastníkem 2026-12-02). SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 (kap. 18) ho nemění, protože zatím nemají žádnou praxi. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 
 MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
