@@ -4,7 +4,7 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
-## Verze 1.5.0 (návrh, 2026-12-02)
+## Verze 1.5.0 (2026-12-02)
 Viz kap. 18 textu verze 1.5.0.
 
 ## Verze 1.4.0 (2026-12-01)

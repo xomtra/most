@@ -2,7 +2,7 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 1.5.0-draft.10 (**DRAFT**, external reviews and copy-editing done; version 1.4.0, accepted by the owner on 2026-12-01, applies until this version is accepted). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+> Status of this README: version 1.5.0, **ACCEPTED** by the owner on 2026-12-02. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
 MOST is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. It grew out of practice on one real open-source project and repeated independent review.
 
