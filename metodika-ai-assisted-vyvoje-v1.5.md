@@ -4,13 +4,13 @@
 
 Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: MOST (MOST Methodology); do verze 1.4.0 se metodika jmenovala PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
 
-Verze 1.5.0-draft.2, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
+Verze 1.5.0-draft.3, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
 
 **Změnovník**
 
 | Verze | Datum | Stav | Změny |
 |---|---|---|---|
-| 1.5.0-draft.2 | 2026-12-02 | NÁVRH po oponentuře číslování (upravit, zapracováno) | název MOST místo PRCAT; číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
+| 1.5.0-draft.3 | 2026-12-02 | NÁVRH; oponentura číslování (upravit) zapracována, připnutá verze čeká na oponenturu | název MOST místo PRCAT; připnutá verze a upgrade v projektu (princip 12, 14.2, jádro); číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
 | 1.4.0 | 2026-12-01 | PŘIJATO vlastníkem 2026-12-01 po oponentuře dvou AI oponentů a vlastníka (přijmout) a stylistické korektuře CZ i EN jinou relací; platná | název PRCAT a licence CC BY 4.0; adopce každé verze s nevypnutelným jádrem; rezervace čísel; markery xfail mezi relacemi; mechanická definice kola revize; důkaz u přijatého rizika; ověřená tvrzení o stavu; výjimka z velikosti PR; postup při selhání brány; registr námětů; veřejné AI kanály; pojmy. Detail v kap. 18 |
 | 1.3.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29; nahrazena 1.4.0 | jedna identita agenta, ruleset jako migrace, potvrzené riziko, vypnutí revize pro jeden PR, vzor nezávislého negativního testu, evaluace změn výpočtu, čísla migrací, rozpočet kol revize, koordinované zveřejnění |
 | 1.2.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29 | zdroj pravdy v souborech, revize z base větve, náklady revize, federace identit jako cíl, changelog po fragmentech, test upgradu od prvního vydání, posudek AI není souhlas, kap. 14.1 |
@@ -19,7 +19,7 @@ Verze 1.5.0-draft.2, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou 
 
 Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0. Předchozí verze jsou v `archive/`, podrobná historie změn starších verzí je v samostatném souboru `CHANGELOG.md` metodiky. Verze platí, až ji vlastník výslovně přijme; kladný posudek oponenta nestačí (princip 1).
 
-**Jak ji použít:** soubor uložte do sdílených souborů nového Claude projektu (např. `metodika/`), případně i do znalostí. Do instrukcí projektu vložte text z kap. 17.1. První vlákno projde kontrolní seznam „Den 0“ (kap. 16.1) a založí kostru dokumentů (kap. 4) **ve sdílených souborech**, ne v chatu.
+**Jak ji použít:** soubor uložte do sdílených souborů nového Claude projektu (např. `metodika/`), případně i do znalostí. Do instrukcí projektu vložte text z kap. 17.1 s číslem této verze; projekt se jí řídí, dokud vlastník neschválí přechod na novější (14.2). První vlákno projde kontrolní seznam „Den 0“ (kap. 16.1) a založí kostru dokumentů (kap. 4) **ve sdílených souborech**, ne v chatu.
 
 **Hlavní poučení, kvůli kterému metodika vznikla:** AI dokáže psát kód rychleji, než stíháte ověřit jeho hodnotu, bezpečnost a bezpečný upgrade. Chyby, které udělá model, mají tendenci udělat i jeho testy a revize. Metodika proto staví na čtyřech pojistkách: **čerstvý kontext** (každé vlákno začíná od aktuálního stavu, ne z paměti dlouhé konverzace), **disciplína priorit** (hodnota před infrastrukturou), **nezávislá kontrola** (jiná relace, jiný model, člověk u bezpečnosti) a **provozní připravenost od začátku** (migrace, upgrade, diagnostika).
 
@@ -30,6 +30,7 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 - **Projekt, sdílené soubory, znalosti:** Claude projekt se společnou složkou souborů (zdroj pravdy) a volitelnými znalostmi (jen kopie).
 - **Bot:** samostatný účet, pod kterým vlákna zapisují do GitHubu; **konektor** je napojení Claude na GitHub, přes které commituje.
 - **Vlastník:** člověk, který rozhoduje (product owner).
+- **Připnutá verze:** verze metodiky X.Y.Z, podle které se projekt řídí; mění se jen upgradem podle 14.2.
 - **Verze metodiky MAJOR.MINOR.PATCH:** MAJOR jen podle uzavřeného výčtu (obrácení, zrušení nebo sloučení pravidla, přečíslování kapitol, oslabení nevypnutelného jádra, změna znění principu, změna licence zveřejněné verze); MINOR každá jiná změna významu; PATCH význam pravidel nemění. Odkaz „MOST X.Y“ znamená nejnovější PATCH řady X.Y, adopční záznam uvádí plnou verzi (14.1); „PRCAT 1.0–1.4“ jsou tytéž verze pod dřívějším názvem. Nezaměňovat s verzemi produktu (kap. 10).
 - **XPASS(strict):** test označený jako striktní očekávané selhání (xfail), který prošel; CI pak selže.
 - **Štítky PR:** `hodnota` (value), `analyza` (analysis), `gate-beta`, `security`, `infra`, `docs`.
@@ -49,6 +50,7 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 9. **Jeden zdroj pravdy pro každou věc, od prvního dne v souborech.** Stav rozhodnutí v rejstříku ADR, plán v roadmapě, fakta v paměti projektu, architektura v HLD a Plánu. Všechno jsou soubory ve sdílené složce projektu (nebo v repu), nikdy jen obsah chatu nebo znalostí, které lze smazat. Co je hotové nebo překonané, jde do archivu.
 10. **Co nebudeme dělat** je stejně důležité jako co budeme. Seznam se vede explicitně a mění jen přes ADR.
 11. **Čerstvý kontext.** Každé vlákno začíná od zadání a aktuálního stavu (rejstřík ADR, roadmapa, paměť, HLD/Plán), ne od toho, co si „pamatuje“ dlouhá konverzace. Dlouhá vlákna se ukončují (kap. 2).
+12. **Projekt jede podle připnuté verze metodiky.** Každá verze metodiky zůstává trvale dohledatelná. Rozpracovaný projekt se řídí verzí, kterou má připnutou; novější verze pro něj platí až po analýze a vypořádání nesouladu mezi stavem projektu a novou verzí a po souhlasu vlastníka (14.2).
 
 ## 2. Role
 
@@ -413,6 +415,7 @@ Pravidla:
 | Zkopírovaný ruleset | nové repo vyžaduje checky, které v něm neexistují (blokuje vše), nebo povinný check z libovolného zdroje | ruleset podle workflow repa, zdroj Actions, zkušební PR (3.2) |
 | Nekonečná revize | každý push vyvolá kolo s novými drobnými nálezy; vlastník čte pět kol | rozpočet kol, vysoký nález blokuje vždy, ponechané nálezy se zdůvodněním (6.4) |
 | Zveřejněná mezera | strict xfail ve veřejném repu prozradí vysoký nález před opravou | koordinované zveřejnění (kap. 8) |
+| Plovoucí metodika | projekt čte metodiku z `main` nebo z nejnovější verze; pravidla se mu mění bez rozhodnutí a rozpracovaná práce se řídí pravidly, se kterými nezačala | připnutá verze, upgrade jen po analýze nesouladu a souhlasu vlastníka (14.2) |
 | Metodika bez adopce | nová verze metodiky zavede pravidla s vynucením, v projektu ale žádný mechanismus neběží a vlákna se na ně odvolávají jako na vynucená | adopční záznam pravidlo → stav ke každé verzi, metrika pravidel ve stavu „plán“ po termínu (14.1, 15) |
 | Marker xfail mezi relacemi | oprava předběhne merge testů, XPASS(strict) shodí CI testového PR, následují zprávy a další kola | pořadí a vlastnictví markeru (kap. 7) |
 | Absence důkazu jako důkaz | „cestu jsem nenašel“ jako důvod přijetí rizika nebo snížení závažnosti | důkaz u přijatého rizika podle třídy nálezu (kap. 8) |
@@ -460,12 +463,24 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 - obě jazykové verze projdou **stylistickou korekturou** (srozumitelnost, terminologie, jednotný styl, gramatika), ideálně jinou relací než autor změn; korektura nesmí změnit obsah ani rozsah sdělení a nesmí redukovat informace v textu (nic nepřidává ani neubírá); ve změnovníku se uvede jako hotová.
 
 **Povinný výstup pro projekt, který metodiku používá – adopční záznam:**
-- Výchozí stav každého pravidla je **platí**. Záznam (ADR) ke každé verzi MAJOR nebo MINOR uvádí plnou verzi X.Y.Z a jen **rozdíl proti předchozí verzi** (PATCH adopční záznam nevyžaduje); stavy se přenášejí. Pravidlem je každá položka změn verze (kap. 18) a každé pravidlo s „Vynucení“. Rozsah podle fáze: položky, které 5.6 řadí „až od Gate β“, mají stav „od Gate β“.
+- Výchozí stav každého pravidla je **platí**. Záznam (ADR) ke každé verzi MAJOR nebo MINOR, na kterou projekt přechází (14.2), uvádí plnou verzi X.Y.Z a jen **rozdíl proti dosud připnuté verzi** (PATCH adopční záznam nevyžaduje); stavy se přenášejí. Pravidlem je každá položka změn verze (kap. 18) a každé pravidlo s „Vynucení“. Rozsah podle fáze: položky, které 5.6 řadí „až od Gate β“, mají stav „od Gate β“.
 - Stavy: **zavedeno** (mechanismus běží) / **ručně** (platí, aplikují ho vlákna a vlastník) / **plán s termínem** (do termínu ručně) / **neadoptováno a proč**. „Neadoptováno“ smí rozhodnout jen vlastník (ADR nebo jeho zpráva), nikdy vlákno.
-- **Nevypnutelné jádro** nejde označit „neadoptováno“ ani vlastníkem, změní ho jen nová verze metodiky: principy 1, 3, 5 a 6; nevratné kroky jen na přímý pokyn vlastníka; jedna identita agenta; `security` PR se bez checklistu nemerguje; u `security` PR a změn CI revize při výpadku selže (fail-closed) a vypnout ji pro jeden PR smí jen vlastník s fallbackem (plný checklist, odklad 24 h, 6.4).
+- **Nevypnutelné jádro** nejde označit „neadoptováno“ ani vlastníkem, změní ho jen nová verze metodiky: principy 1, 3, 5, 6 a 12 (připnutá verze, upgrade jen po analýze nesouladu a se souhlasem vlastníka, 14.2); nevratné kroky jen na přímý pokyn vlastníka; jedna identita agenta; `security` PR se bez checklistu nemerguje; u `security` PR a změn CI revize při výpadku selže (fail-closed) a vypnout ji pro jeden PR smí jen vlastník s fallbackem (plný checklist, odklad 24 h, 6.4).
 - Vlákna se na pravidlo ve stavu „ručně“ nebo „plán“ odvolávají jako na platné, ne jako na vynucené mechanismem. Metodika stanoví jen povinnost a podobu záznamu; jeho obsah a mechanismy jsou projektová realizace.
 
 **Co ne:** neměnit metodiku kvůli jednorázovému problému, který jde vyřešit v projektu (ADR, checklist, jednorázový skript); neměnit ji „za pochodu“ v implementačním vlákně. Poučení z vlákna se zapíše do paměti projektu a navrhne se samostatně.
+
+### 14.2 Připnutá verze a upgrade metodiky v projektu
+Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale řídí jednou verzí, kterou si zvolil, dokud vlastník neschválí přechod.
+
+- **Dohledatelnost verzí (autor metodiky):** každá přijatá verze má podepsaný tag `vX.Y.Z` (14.1); tagy se nepřesouvají ani nemažou (ochrana tagů v repozitáři) a soubory verzí MAJOR a MINOR zůstávají v `archive/`. `main` nese nejnovější přijatou verzi, ne verzi konkrétního projektu.
+- **Připnutí (projekt):** projekt má právě jednu **připnutou verzi** X.Y.Z, zapsanou v instrukcích projektu (17.1) a v adopčním záznamu. Vlákna čtou metodiku z textu připnuté verze (tag, nebo jeho kopie ve sdílených souborech s ověřeným číslem v záhlaví), nikdy z `main` ani z novější verze. Pravidlo, které připnutá verze nemá, pro projekt neplatí; novější verze je pro něj jen podnět (registr námětů, typ `metodika`).
+- **Upgrade** (i přes více verzí najednou) jen v tomto pořadí:
+  1. **Analýza nesouladu** (vlákno): podkladem je rozdíl textů `vA..vB` a kap. 18 všech přeskočených verzí. U každé změněné položky: co nová verze požaduje → stav projektu ověřený v aktuálním zdroji (13.1) → soulad / nesoulad / nové, odhad nákladu a dopad na WIP. Zvlášť položky nevypnutelného jádra a změny MAJOR (převod stavů a odkazů).
+  2. **Vypořádání:** každý nesoulad dostane stav adopčního záznamu (zavedeno / ručně / plán s termínem / neadoptováno; položky jádra jen zavedeno nebo ručně) nebo samostatný úkol s termínem.
+  3. **Souhlas vlastníka** s analýzou a vypořádáním: adopční záznam (ADR) s plnou cílovou verzí. Teprve potom se změní připnutí v instrukcích projektu a v adopčním záznamu. Do té doby platí dosavadní verze celá.
+- Přechod na novější PATCH téže řady X.Y nevyžaduje analýzu (význam se nemění), jen souhlas vlastníka a nové číslo v instrukcích a adopčním záznamu.
+- Rozpracovaná úloha (vlákno, řada PR) se dokončí podle verze, se kterou začala; nová verze platí pro práci zahájenou po změně připnutí.
 
 ## 15. Metriky procesu
 
@@ -521,7 +536,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 - [ ] migrační mechanismus a tabulka verzí schématu ještě před první tabulkou; job testu upgradu připravený, povinný od prvního tagu
 - [ ] první ADR: cíl a pozice, licence, stack, bezpečnostní principy, co nebudeme dělat
 - [ ] registr námětů (4.5) a termín první měsíční revize; registr rezervací čísel migrací a stav REZERVOVÁNO v rejstříku ADR (kap. 9)
-- [ ] adopční záznam k použité verzi metodiky v rozsahu minimálního režimu (14.1, 5.6)
+- [ ] připnutá verze metodiky X.Y.Z v instrukcích projektu a adopční záznam k ní v rozsahu minimálního režimu (14.1, 14.2, 5.6)
 
 **Do Gate β (mechanismy; stav vede adopční záznam, do zavedení ručně):**
 - [ ] AI revize: potvrzení rizika a vypnutí pro jeden PR jen vlastníkem (ověřeno přes API), globální přepínač s upozorněním a lhůtou; rozpočet kol a jeho výpis v revizním skriptu
@@ -554,7 +569,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 ## 17. Šablony
 
 ### 17.1 Instrukce projektu (vložit do nového Claude projektu)
-> Projekt: <název>. Repozitáře: <seznam>. Zdroj pravdy: soubory ve sdílené složce projektu `hld/HLD.md` a `hld/plan.md`, rejstřík ADR `pamet/rozhodnuti.md`, roadmapa `pamet/roadmapa.md`; metodika MOST (sdílené soubory) platí celá; odchylky jen podle adopčního záznamu schváleného vlastníkem. Nic trvalého nesmí existovat jen v chatu.
+> Projekt: <název>. Repozitáře: <seznam>. Zdroj pravdy: soubory ve sdílené složce projektu `hld/HLD.md` a `hld/plan.md`, rejstřík ADR `pamet/rozhodnuti.md`, roadmapa `pamet/roadmapa.md`; metodika MOST ve verzi <X.Y.Z> (připnutá, tag `v<X.Y.Z>`, kopie ve sdílených souborech) platí celá; novější verze jen po analýze nesouladu a souhlasu vlastníka (14.2); odchylky jen podle adopčního záznamu schváleného vlastníkem. Nic trvalého nesmí existovat jen v chatu.
 > Pravidla:
 > - Komunikace <jazyk>, technicky a stručně.
 > - Nová rozhodnutí jako ADR (číslo z rejstříku, kontext, rozhodnutí, alternativy, důvod, důsledky, mění sekci HLD/Plánu). Po přijetí uprav HLD/Plán přímo. Bez přijatého ADR neměnit výchozí chování.
@@ -689,4 +704,5 @@ Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou
 1. **Číslování verzí MAJOR.MINOR.PATCH** (14.1, pojmy, změnovník). MAJOR uzavřeným výčtem, ostatní změny významu MINOR (zmírnění i zpřísnění, rozšíření jádra s povinnou poznámkou); zkrácený postup pro PATCH bez oponentury a adopčního záznamu, s kontrolou bez autorova zdůvodnění, bez normativních čísel a s omezenou opravou nesouladu CZ/EN; souhrnný diff PATCH k oponentuře další MINOR; název souboru jen MAJOR.MINOR; podepsaný tag `vX.Y.Z`; „MOST X.Y“ znamená nejnovější PATCH, adopční záznam uvádí plnou verzi; přípona `-draft.N`, návrh se nemerguje. Verze 1.0–1.4 převedeny na 1.0.0–1.4.0 (všechny byly MINOR; 1.4 jako první zveřejněná verze licenci stanovila poprvé, nezměnila ji). Důvod: dvě čísla nerozlišovala opravu překlepu od změny pravidla, takže každá oprava vyžadovala plný postup 14.1, nebo se dělala bez čísla; verze nešly dohledat v gitu.
 2. **Údržbový dluh v registru námětů** (4.5, 5.3, 15, 17.12): typ `dluh` s testem hranice (bezpečnost / chyba / námět / dluh), stav Přijatý dluh s podmínkou návratu místo vypršení do Zamítnuto, nejvýš 2 dluhy mezi kandidáty revize, rozpočet vlastníka pro malý dluh s pravidlem pořadí, přítok z ponechaných středních nálezů revize, metriky bez stáří záznamů. Důvod: dluh neměl sběrné ani rozhodovací místo a byl roztroušený v revizních dokumentech, plánu a tělech PR; vypršení u dluhu by riziko jen skrylo. Zavedeno na výslovné rozhodnutí vlastníka před projektovou zkušeností; účinek ověří metriky kap. 15. Bez nového štítku PR a bez vynucení v CI (registr je ve sdílených souborech).
 3. **Název MOST** (název, úvod, pojmy, 14.1, 17.1, README, CHANGELOG): metodika se od verze 1.5.0 jmenuje MOST – Measured Oversight with Structured Traceability; dřívější název PRCAT platí pro verze 1.0–1.4 a odkazy na ně se nemění. Pravidla se přejmenováním nemění. Důvod: rozhodnutí vlastníka; název vystihuje jádro metodiky (měřitelný dohled člověka a dohledatelnost rozhodnutí).
-4. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
+4. **Připnutá verze a upgrade metodiky v projektu** (nový princip 12, nová 14.2, nevypnutelné jádro, adopční záznam, pojmy, 13.2, 16.1, 17.1, „Jak ji použít“): každá verze trvale dohledatelná (podepsaný tag, archiv, tagy se nemažou); projekt má jednu připnutou verzi a čte metodiku z ní, ne z `main`; upgrade jen po analýze nesouladu, vypořádání a souhlasu vlastníka; rozpracovaná úloha se dokončí podle původní verze. **Rozšiřuje nevypnutelné jádro** (princip 12). Důvod: podnět vlastníka; metodika vychází v nových verzích a projekt, který ji čte z `main`, by změnil pravidla uprostřed práce bez rozhodnutí.
+5. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
