@@ -26,6 +26,8 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 | `ai-assisted-development-methodology-v1.6.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
 | `archive/` | earlier versions, unchanged |
+| `LICENSE` | CC BY 4.0 licence |
+| `CITATION.cff` | citation data for the methodology |
 
 The scripts and checks the text names are not included; the text describes the behaviour they must have.
 

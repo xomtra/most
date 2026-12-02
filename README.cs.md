@@ -26,6 +26,8 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 | `ai-assisted-development-methodology-v1.6.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
 | `archive/` | předchozí verze beze změny |
+| `LICENSE` | licence CC BY 4.0 |
+| `CITATION.cff` | údaje pro citaci metodiky |
 
 Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich požadované chování.
 
