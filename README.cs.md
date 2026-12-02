@@ -2,7 +2,7 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 1.5.0-draft.6 (**NÁVRH**; do přijetí platí verze 1.4.0, přijatá vlastníkem 2026-12-01). Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 1.5.0-draft.7 (**NÁVRH**; do přijetí platí verze 1.4.0, přijatá vlastníkem 2026-12-01). Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 
 MOST (do verze 1.4.0 PRCAT) je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
