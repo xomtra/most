@@ -10,7 +10,7 @@ Verze 1.5.0-draft.1, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou 
 
 | Verze | Datum | Stav | Změny |
 |---|---|---|---|
-| 1.5.0-draft.1 | 2026-12-02 | NÁVRH | číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
+| 1.5.0-draft.1 | 2026-12-02 | NÁVRH | číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
 | 1.4.0 | 2026-12-01 | PŘIJATO vlastníkem 2026-12-01 po oponentuře dvou AI oponentů a vlastníka (přijmout) a stylistické korektuře CZ i EN jinou relací; platná | název PRCAT a licence CC BY 4.0; adopce každé verze s nevypnutelným jádrem; rezervace čísel; markery xfail mezi relacemi; mechanická definice kola revize; důkaz u přijatého rizika; ověřená tvrzení o stavu; výjimka z velikosti PR; postup při selhání brány; registr námětů; veřejné AI kanály; pojmy. Detail v kap. 18 |
 | 1.3.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29; nahrazena 1.4.0 | jedna identita agenta, ruleset jako migrace, potvrzené riziko, vypnutí revize pro jeden PR, vzor nezávislého negativního testu, evaluace změn výpočtu, čísla migrací, rozpočet kol revize, koordinované zveřejnění |
 | 1.2.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29 | zdroj pravdy v souborech, revize z base větve, náklady revize, federace identit jako cíl, changelog po fragmentech, test upgradu od prvního vydání, posudek AI není souhlas, kap. 14.1 |
@@ -155,6 +155,8 @@ Registr námětů je jedno místo pro nezávazné nápady. Odděluje „napadlo 
 - **Co do registru patří:** každý nápad na změnu produktu, webu, procesu nebo metodiky, o kterém se ještě nerozhodlo a který nepatří do běžící úlohy. Zdroje: vlastník, vlákna (nápad mimo rozsah úlohy), oponentury (nepřijaté nebo odložené návrhy), později testeři bety (z veřejných diskusí jen odkazem).
 - **Pravidlo pro vlákna:** nápad mimo zadání vlákno neimplementuje, zapíše ho do registru (stav Nový) a pokračuje v úloze. Podněty ke změně metodiky (14.1) se vedou v registru s typem `metodika`, ne v samostatných souborech mimo registr.
 - **Co nepatří:** chyby (issue, PR), bezpečnostní nálezy (vlastní postup a závažnost), otevřené otázky k rozpracovanému ADR (4.3), úkoly už v roadmapě.
+- **Údržbový dluh (typ `dluh`):** práce, která stabilizuje nebo zjednodušuje existující funkci bez nové uživatelské hodnoty. Zařazuje se testem hranice v tomto pořadí: (1) bezpečnostní nález, i ponechaný nebo přijaté riziko → postup kap. 8, ne registr; (2) systém se chová špatně proti specifikaci, testu nebo dokumentaci a jde to reprodukovat → chyba (issue, PR); (3) mění se chování nebo hodnota pro uživatele → námět; (4) chování je správné, ale změna, provoz nebo upgrade jsou dražší či rizikovější, než musí (duplicita, dvě cesty k témuž, výzkumný kód v runtime, závislost přes výjimku verze, nestabilní test bez chyby v produktu, ponechaný střední nález revize) → `dluh`; (5) co už je v roadmapě, má v registru jen řádek s odkazem. U dluhu se hodnota čte jako **dopad** (V/S/N); záznam má navíc pole **Důkaz** (soubor a rozsah, PR, incident, měření; jak často se místo mění) a **Podmínka návratu**. Místo Zamítnuto má dluh stav **Přijatý dluh** (vědomě neřešit) s povinným důvodem a podmínkou návratu (brána, datum nebo spouštěč); vypršení po druhém odložení vede u dluhu do Přijatý dluh, ne do Zamítnuto. Přijatý dluh se nearchivuje; když podmínka návratu nastane, jde do nejbližší revize. Zamítnuto jen tehdy, když záznam podle testu hranice není dluh. **Přítok:** ponechaný střední nález revize bez navazujícího PR zapíše vlákno při merge jako dluh (stav Nový) s odkazem na PR; vědomou zkratku zapíše vlákno v PR, kde vznikla. Bezpečnostní nálezy ne.
+- Upozornění na pojem: údržbový dluh není **architektonická příprava** na budoucí produkty (5.3); ta má vlastní strop.
 - **Záznam** (šablona 17.12): souhrnná tabulka nahoře (ID, název, typ, stav, hodnota/náklad, revidovat do) a pod ní jeden oddíl na námět. ID se nepřečíslovávají a nemažou. Hodnota (V/S/N) a náklad (S ≤ 1 PR, M 2–4 PR, L > 4 PR nebo nové ADR s oponenturou) jsou hrubé třídy, ne skóre. **Hodnotu a náklad zapisuje vlastník při revizi**; v triáži se vyplňují jen fakta (problém, rozpory, dotčená ADR, nejdřív kdy), aby odhad AI vlastníka neukotvil. Odhad AI a doporučení patří jen do podkladu k revizi (5.3), odděleně a s označením „odhad AI, ne rozhodnutí“. ID má tvar `NM-NNN`.
 - **Stavy:**
 ```
@@ -192,9 +194,9 @@ Nový ──triáž──▶ Posouzeno ──revize vlastníka──▶ Vybráno
 - **Release train 1× týdně** (pevný den), patch jen pro bezpečnost a blokující chyby. Před betou i v betě. Rychlost generování kódu není důvod vydávat častěji.
 - **Registr námětů (4.5):**
   - **Triáž** (koordinátor, průběžně, nejpozději k týdennímu release trainu; bez koordinátora vlákno při zápisu): každý Nový → Posouzeno nebo Sloučeno, jen fakta. Koordinátor nerozhoduje o výběru ani zamítnutí a hodnotu s nákladem nezapisuje.
-  - **Revize registru** (vlastník, 1× měsíčně, cíl ≤ 15 min, spojená s měsíční kompresí 4.4): koordinátor připraví podklad (17.12) s nejvýš 5 kandidáty (nejdřív Odloženo s prošlým datem, pak nejstarší Posouzeno), u každého nejdřív fakta, pak odděleně označený odhad a doporučení vybrat / odložit / zamítnout s dopadem na WIP. Vlastník zapíše hodnotu a náklad a rozhodne; výsledek se zapíše do registru. Skutečný čas revize se zapisuje; trvá-li opakovaně déle než 30 min, sníží se počet kandidátů.
+  - **Revize registru** (vlastník, 1× měsíčně, cíl ≤ 15 min, spojená s měsíční kompresí 4.4): koordinátor připraví podklad (17.12) s nejvýš 5 kandidáty (nejdřív Odloženo s prošlým datem, pak nejstarší Posouzeno; z nich nejvýš 2 dluhy, v pořadí: nejdřív Přijatý dluh s nastalou podmínkou návratu, pak vyšší dopad při nižším nákladu, pak starší záznam), u každého nejdřív fakta, pak odděleně označený odhad a doporučení vybrat / odložit / zamítnout s dopadem na WIP. Vlastník zapíše hodnotu a náklad a rozhodne; výsledek se zapíše do registru. Skutečný čas revize se zapisuje; trvá-li opakovaně déle než 30 min, sníží se počet kandidátů.
   - **Mimořádná revize** při bráně (Gate β, Gate 1.0) a při uvolnění kapacity (WIP pod limitem, prázdná fronta práce na hodnotě).
-  - **Doporučený strop výběru:** nejvýš 2 Vybráno za jednu revizi, aby výběr nerozbil WIP pravidlo; je to doporučení koordinátora, ne tvrdé pravidlo. Námět v rozporu se seznamem „co nebudeme dělat“ (5.4) může být Vybráno jen spolu s ADR, které seznam mění.
+  - **Doporučený strop výběru:** nejvýš 2 Vybráno za jednu revizi, aby výběr nerozbil WIP pravidlo; je to doporučení koordinátora, ne tvrdé pravidlo. Z toho doporučeně nejvýš 1 dluh (uvnitř stropu, ne navíc). **Rozpočet pro malý dluh:** vlastník může při revizi schválit rozpočet (např. 1 PR za iteraci) pro dluhy s nákladem S, které nemění chování, výchozí hodnoty ani bezpečnost; v jeho rámci určuje pořadí pravidlo výše a vlastník jednotlivě rozhoduje jen o dluzích M a L. Do Gate β se dluh počítá do PR mimo ověření hodnoty a bere se jen ten, který blokuje bod brány, snižuje riziko upgradu nebo zrychluje práci na hodnotě (např. nestabilní test v CI). Námět v rozporu se seznamem „co nebudeme dělat“ (5.4) může být Vybráno jen spolu s ADR, které seznam mění.
   - **Rozhoduje jen vlastník.** Doporučení koordinátora ani oponenta není výběr (stejně jako u ADR).
 
 ### 5.4 Co nebudeme dělat
@@ -489,6 +491,9 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 | Náměty ve stavu Nový starší než 14 dní | 0 |
 | Skutečný čas měsíční revize registru | sledovat; cíl ≤ 15 min |
 | Odložené náměty s prošlým datem revize | 0 |
+| Dluh ve stavu Nový nebo Posouzeno, který prošel revizí bez rozhodnutí | 0 |
+| Přijatý dluh s nastalou podmínkou návratu mimo příští revizi | 0 |
+| Počet aktivních dluhů (stáří záznamů se u dluhu nesleduje: vědomé odklady ho drží trvale nenulové) | sledovat trend; růst ve 3 revizích po sobě = varování |
 | Poslední revize registru námětů | ≤ 35 dní (varování, ne cíl: víc než 25 aktivních námětů → agresivnější archivace nebo strop) |
 
 ## 16. Kontrolní seznamy
@@ -654,11 +659,13 @@ Záznam (pod souhrnnou tabulkou ID | název | typ | stav | hodnota/náklad | rev
 ```
 ## NM-NNN <krátký název> — <stav>
 - Autor a datum: vlastník / vlákno <odkaz> / oponent / tester · RRRR-MM-DD
-- Typ: produkt | web | proces | metodika
+- Typ: produkt | web | proces | metodika | dluh
 - Problém nebo příležitost (1–3 věty, ne řešení): …
 - Nápad řešení (volitelné): …
 - Dotčená ADR a oblast: …
-- Hodnota (vlastník): V / S / N – vazba na cíl nebo bránu, jedna věta
+- Hodnota (vlastník): V / S / N – vazba na cíl nebo bránu, jedna věta (u dluhu dopad V / S / N)
+- (jen dluh) Důkaz: soubor a rozsah, PR, incident, měření; jak často se místo mění
+- (jen dluh) Podmínka návratu: brána, datum nebo spouštěč (povinné u Přijatý dluh)
 - Náklad (vlastník): S (≤ 1 PR) / M (2–4 PR) / L (> 4 PR nebo nové ADR s oponenturou)
 - Odhad koordinátora (volitelné, vždy s označením „odhad AI, ne rozhodnutí“): interval, např. S–M
 - Rozpory a rizika: bezpečnost, „co nebudeme dělat“, WIP, nároky na HW
@@ -676,6 +683,7 @@ Rozhodnutí vlastníka: <zapíše vlastník> · hodnota, náklad, stav
 ```
 
 ## 18. Změny ve verzi 1.5.0 (proti 1.4.0)
-Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou v kap. 18 jejího textu (`archive/`). Zdroj: podnět vlastníka (2026-12-02).
+Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou v kap. 18 jejího textu (`archive/`). Zdroj: podněty vlastníka a registr námětů (2026-12-02); údržbový dluh po oponentuře (upravit, zapracováno).
 1. **Číslování verzí MAJOR.MINOR.PATCH** (14.1, pojmy, změnovník). Úroveň podle dopadu na projekt, který metodiku používá; zkrácený postup pro PATCH bez oponentury a adopčního záznamu; název souboru jen MAJOR.MINOR; tag `vX.Y.Z`; „PRCAT X.Y“ znamená nejnovější PATCH; přípona `-draft.N`. Verze 1.0–1.4 převedeny na 1.0.0–1.4.0 (všechny byly MINOR). Důvod: dvě čísla nerozlišovala opravu překlepu od změny pravidla, takže každá oprava vyžadovala plný postup 14.1, nebo se dělala bez čísla; verze nešly dohledat v gitu.
-2. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
+2. **Údržbový dluh v registru námětů** (4.5, 5.3, 15, 17.12): typ `dluh` s testem hranice (bezpečnost / chyba / námět / dluh), stav Přijatý dluh s podmínkou návratu místo vypršení do Zamítnuto, nejvýš 2 dluhy mezi kandidáty revize, rozpočet vlastníka pro malý dluh s pravidlem pořadí, přítok z ponechaných středních nálezů revize, metriky bez stáří záznamů. Důvod: dluh neměl sběrné ani rozhodovací místo a byl roztroušený v revizních dokumentech, plánu a tělech PR; vypršení u dluhu by riziko jen skrylo. Zavedeno na výslovné rozhodnutí vlastníka před projektovou zkušeností; účinek ověří metriky kap. 15. Bez nového štítku PR a bez vynucení v CI (registr je ve sdílených souborech).
+3. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).

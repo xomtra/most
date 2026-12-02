@@ -10,7 +10,7 @@ Version 1.5.0-draft.1, 2026-12-02 (**DRAFT**, awaiting external review, stylisti
 
 | Version | Date | Status | Changes |
 |---|---|---|---|
-| 1.5.0-draft.1 | 2026-12-02 | DRAFT | MAJOR.MINOR.PATCH version numbering (14.1, glossary); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |
+| 1.5.0-draft.1 | 2026-12-02 | DRAFT | MAJOR.MINOR.PATCH version numbering (14.1, glossary); maintenance debt in the idea backlog (4.5, 5.3, 15, 17.12); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |
 | 1.4.0 | 2026-12-01 | ACCEPTED by the owner on 2026-12-01 after review by two AI reviewers and by the owner (accept) and stylistic copy-editing of the Czech and English versions by another session; in force | the PRCAT name and the CC BY 4.0 licence; adoption of every version with a core that cannot be switched off; number reservations; xfail markers across sessions; a mechanical definition of a review round; evidence for an accepted risk; verified claims about state; a PR size exception; a procedure for a failed gate; the idea backlog; public AI channels; glossary. Details in section 18 |
 | 1.3.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29; replaced by 1.4.0 | one agent identity, ruleset as a migration, acknowledged risk, switching review off for a single PR, the independent negative test pattern, evaluation of calculation changes, migration numbers, a budget of review rounds, coordinated disclosure |
 | 1.2.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29 | source of truth in files, review from the base branch, review costs, identity federation as the target, changelog as fragments, upgrade test from the first release, an AI verdict is not approval, section 14.1 |
@@ -168,6 +168,8 @@ The idea backlog is the single place for non-binding ideas. It separates "we tho
 - **What belongs there:** every idea for a change to the product, website, process or methodology that has not yet been decided and does not belong to the task in progress. Sources: the owner, threads (an idea outside the task's scope), external reviews (proposals not accepted or deferred), later beta testers (from public discussions, by link only).
 - **Rule for threads:** a thread does not implement an idea outside its brief; it records it in the backlog (status New) and continues with its task. Proposals to change the methodology (14.1) are kept in the backlog with the type `methodology`, not in separate files outside it.
 - **What does not belong there:** bugs (issue, PR), security findings (their own procedure and severity), open questions on an ADR in progress (4.3), tasks already on the roadmap.
+- **Maintenance debt (type `debt`):** work that stabilises or simplifies an existing feature without adding new user value. It is classified with a boundary test, in this order: (1) a security finding, including a kept finding or an accepted risk → the procedure in section 8, not the backlog; (2) the system behaves wrongly against its specification, a test or the documentation, and this can be reproduced → a bug (issue, PR); (3) behaviour or user value changes → an idea; (4) behaviour is correct, but change, operation or upgrade cost more or carry more risk than they should (duplication, two paths to the same result, research code in the runtime, a dependency held by a version override, a flaky test with no product bug, a kept medium review finding) → `debt`; (5) anything already on the roadmap gets only a single row with a link. For debt, value is read as **impact** (H/M/L); the entry has two extra fields, **Evidence** (file and extent, PR, incident, measurement; how often the code changes) and **Return condition**. Instead of Rejected, debt has the status **Accepted debt** (consciously not addressed) with a mandatory reason and return condition (gate, date or trigger); after the second deferral, debt expires into Accepted debt, not into Rejected. Accepted debt is not archived; when its return condition occurs, it goes to the next review. Rejected only when the boundary test shows the entry is not debt. **Inflow:** a kept medium review finding with no follow-up PR is recorded by the thread at merge as debt (status New) with a link to the PR; a deliberate shortcut is recorded by the thread in the PR where it was taken. Security findings are not.
+- A note on terms: maintenance debt is not **architectural groundwork** for future products (5.3), which has its own ceiling.
 - **Entry** (template 17.12): a summary table at the top (ID, title, type, status, value/cost, review by) and one section per idea below it. IDs are never renumbered or deleted; they have the form `IDEA-NNN`. Value (H/M/L) and cost (S ≤ 1 PR, M 2–4 PRs, L > 4 PRs or a new ADR with external review) are rough classes, not scores. **The owner records value and cost at the review**; triage fills in only facts (problem, conflicts, affected ADRs, earliest time) so that an AI estimate does not anchor the owner. An AI estimate and a recommendation belong only in the review brief (5.3), kept separate and labelled "AI estimate, not a decision".
 - **Statuses:**
 ```
@@ -212,9 +214,9 @@ New ──triage──▶ Assessed ──owner review──▶ Selected → ADR 
 - **A weekly release train** on a fixed day, with patch releases only for security issues and blocking bugs, both before and during the beta. Fast code generation is no reason to release more often.
 - **Idea backlog (4.5):**
   - **Triage** (the coordinator, continuously, by the weekly release train at the latest; without a coordinator, the thread when recording): every New → Assessed or Merged, facts only. The coordinator neither selects nor rejects and does not record value or cost.
-  - **Backlog review** (the owner, once a month, target ≤ 15 min, combined with the monthly compaction 4.4): the coordinator prepares a brief (17.12) with at most 5 candidates (Deferred past their date first, then the oldest Assessed), for each first the facts, then a separately labelled estimate and a recommendation to select / defer / reject with the impact on WIP. The owner records value and cost and decides; the outcome is written to the backlog. The actual time of the review is recorded; if it repeatedly takes longer than 30 min, the number of candidates is reduced.
+  - **Backlog review** (the owner, once a month, target ≤ 15 min, combined with the monthly compaction 4.4): the coordinator prepares a brief (17.12) with at most 5 candidates (Deferred past their date first, then the oldest Assessed; at most 2 of them debt, in this order: first Accepted debt whose return condition has occurred, then higher impact at lower cost, then the older entry), for each first the facts, then a separately labelled estimate and a recommendation to select / defer / reject with the impact on WIP. The owner records value and cost and decides; the outcome is written to the backlog. The actual time of the review is recorded; if it repeatedly takes longer than 30 min, the number of candidates is reduced.
   - **An extraordinary review** at a gate (Gate β, Gate 1.0) and when capacity frees up (WIP below the limit, an empty queue of value work).
-  - **Recommended selection cap:** at most 2 Selected per review, so selection does not break the WIP rule; this is the coordinator's recommendation, not a hard rule. An idea that conflicts with the "what we will not do" list (5.4) can be Selected only together with an ADR that changes the list.
+  - **Recommended selection cap:** at most 2 Selected per review, so selection does not break the WIP rule; this is the coordinator's recommendation, not a hard rule. Of these, at most 1 debt is recommended (within the cap, not on top of it). **Budget for small debt:** at a review the owner may approve a budget (for example 1 PR per iteration) for debt with cost S that changes neither behaviour, defaults nor security; within it the order follows the rule above, and the owner decides individually only on M and L debt. Until Gate β, debt counts towards PRs outside value validation and is taken only if it blocks a gate item, lowers upgrade risk or speeds up work on value (for example a flaky test in CI). An idea that conflicts with the "what we will not do" list (5.4) can be Selected only together with an ADR that changes the list.
   - **Only the owner decides.** A recommendation from the coordinator or an external reviewer is not a selection (as with ADRs).
 
 ### 5.4 What we will not do
@@ -538,6 +540,9 @@ Proposals for change are kept in the idea backlog with the type `methodology` (4
 | Ideas in the New status older than 14 days | 0 |
 | Actual time of the monthly backlog review | watch; target ≤ 15 min |
 | Deferred ideas past their review date | 0 |
+| Debt in the New or Assessed status that went through a review without a decision | 0 |
+| Accepted debt whose return condition occurred, left out of the next review | 0 |
+| Number of active debt entries (entry age is not tracked for debt: conscious deferrals keep it permanently non-zero) | watch the trend; growth over 3 reviews in a row = warning |
 | Last backlog review | ≤ 35 days (a warning, not a target: more than 25 active ideas → more aggressive archiving or a cap) |
 
 ## 16. Checklists
@@ -703,11 +708,13 @@ Entry (below the summary table ID | title | type | status | value/cost | review 
 ```
 ## IDEA-NNN <short title> — <status>
 - Author and date: owner / thread <link> / external reviewer / tester · YYYY-MM-DD
-- Type: product | website | process | methodology
+- Type: product | website | process | methodology | debt
 - Problem or opportunity (1–3 sentences, not a solution): …
 - Possible solution (optional): …
 - Affected ADRs and area: …
-- Value (owner): H / M / L – link to the goal or gate, one sentence
+- Value (owner): H / M / L – link to the goal or gate, one sentence (for debt: impact H / M / L)
+- (debt only) Evidence: file and extent, PR, incident, measurement; how often the code changes
+- (debt only) Return condition: gate, date or trigger (required for Accepted debt)
 - Cost (owner): S (≤ 1 PR) / M (2–4 PRs) / L (> 4 PRs or a new ADR with external review)
 - Coordinator's estimate (optional, always labelled "AI estimate, not a decision"): a range, for example S–M
 - Conflicts and risks: security, "what we will not do", WIP, hardware requirements
@@ -725,6 +732,7 @@ Owner's decision: <recorded by the owner> · value, cost, status
 ```
 
 ## 18. Changes in version 1.5.0 (since 1.4.0)
-The history of earlier versions is in the methodology's `CHANGELOG.md`; the changes in version 1.4.0 are in section 18 of its text (`archive/`). Source: the owner's proposal (2026-12-02).
+The history of earlier versions is in the methodology's `CHANGELOG.md`; the changes in version 1.4.0 are in section 18 of its text (`archive/`). Source: the owner's proposals and the idea backlog (2026-12-02); maintenance debt after external review (revise, incorporated).
 1. **MAJOR.MINOR.PATCH version numbering** (14.1, glossary, change log). The level follows the impact on a project that uses the methodology; a shortened procedure for a PATCH without external review or an adoption record; the file name carries only MAJOR.MINOR; a `vX.Y.Z` tag; "PRCAT X.Y" means the latest PATCH; the `-draft.N` suffix. Versions 1.0–1.4 converted to 1.0.0–1.4.0 (all were MINOR). Why: two numbers did not distinguish a typo fix from a rule change, so every fix either needed the full 14.1 procedure or was made without a number; versions could not be found in git.
-2. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
+2. **Maintenance debt in the idea backlog** (4.5, 5.3, 15, 17.12): the type `debt` with a boundary test (security / bug / idea / debt), the status Accepted debt with a return condition instead of expiring into Rejected, at most 2 debt entries among the review candidates, an owner budget for small debt with an ordering rule, inflow from kept medium review findings, metrics without entry age. Why: debt had no place to be collected or decided and was scattered across review documents, the plan and PR bodies; letting debt expire would only hide the risk. Introduced on the owner's explicit decision before project experience; its effect will be checked by the metrics in section 15. No new PR label and no CI enforcement (the backlog lives in the shared files).
+3. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
