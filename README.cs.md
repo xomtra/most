@@ -1,5 +1,7 @@
 # MOST – Measured Oversight with Structured Traceability
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760662.svg)](https://doi.org/10.5281/zenodo.24760662)
+
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
 > Stav tohoto README: verze 1.6.0, **PŘIJATO** vlastníkem 2026-12-02. SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 (kap. 18) na něm nic nemění, protože s nimi zatím není praxe. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
@@ -33,6 +35,9 @@ Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich 
 
 ## Licence
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
+
+## Citace
+Archivováno na Zenodo: [doi:10.5281/zenodo.24760662](https://doi.org/10.5281/zenodo.24760662) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).
 
 ---
 

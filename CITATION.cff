@@ -13,7 +13,8 @@ authors:
   - family-names: "Dvořák"
     given-names: "Miroslav"
     orcid: "https://orcid.org/0009-0009-0207-5691"
-version: "1.5.2"
+version: "1.6.0"
+doi: "10.5281/zenodo.24760662"
 date-released: "2026-12-02"
 license: CC-BY-4.0
 repository-code: "https://github.com/xomtra/most"
