@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this methodology, please cite it as below."
+type: software
+title: "MOST – Measured Oversight with Structured Traceability"
+abstract: >-
+  MOST is a methodology for AI-assisted software development in which
+  AI writes most of the code, tests and documentation and a single
+  product owner or a small team makes the decisions. It covers roles,
+  GitHub and CI setup, the pull request cycle, independent review,
+  security, schema migrations, releases, templates and checklists.
+  The text is published in Czech and English.
+authors:
+  - family-names: "Dvořák"
+    given-names: "Miroslav"
+    orcid: "https://orcid.org/0009-0009-0207-5691"
+version: "1.5.2"
+date-released: "2026-12-02"
+license: CC-BY-4.0
+repository-code: "https://github.com/xomtra/most"
+keywords:
+  - AI-assisted development
+  - software development methodology
+  - code review
+  - software security
+  - large language models
