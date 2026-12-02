@@ -2,15 +2,15 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje** (Claude, GitHub, Cloudflare)
 
-Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: MOST (MOST Methodology); do verze 1.4.0 se metodika jmenovala PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
+Nejde o produkt ani doporučení jmenovaných firem; jde o postup ověřený s jejich nástroji. Krátký název: MOST (MOST Methodology). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs) (Creative Commons Uveďte původ 4.0 Mezinárodní): text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Zdroj a zpětná vazba: github.com/xomtra/prcat (Issues). Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit.
 
-Verze 1.5.0-draft.7, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
+Verze 1.5.0-draft.8, 2026-12-02 (**NÁVRH**, čeká na oponenturu, stylistickou korekturu a přijetí vlastníkem; platí verze 1.4.0). Obecná metodika pro nové projekty „na zelené louce“, kde kód, testy a dokumentaci píše převážně Claude a rozhoduje jeden vlastník produktu (případně malý tým). Vychází ze zkušeností z jednoho reálného projektu (open-source datová platforma, stovky PR v prvních týdnech) a z opakované nezávislé oponentury. Nic projektově specifického neobsahuje. Skripty a checky, které text jmenuje (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, revizní skript), nejsou součástí metodiky; text popisuje jejich požadované chování.
 
 **Změnovník**
 
 | Verze | Datum | Stav | Změny |
 |---|---|---|---|
-| 1.5.0-draft.7 | 2026-12-02 | NÁVRH; oponentury číslování, připnuté verze, údržbového dluhu a roadmapy zapracovány, vypořádání oponentury draft.3 (Z1–Z4); čeká na korekturu a přijetí | název MOST místo PRCAT; připnutá verze a upgrade v projektu (princip 12, 14.2, jádro); číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |; roadmapa: hierarchie obsahu, struktura, operace změn a kontrola provázanosti; stav ADR IMPLEMENTOVÁNO (4.1, 4.2, 4.6, 17.13, 17.14); zadání oponenta (14, 17.7)
+| 1.5.0-draft.8 | 2026-12-02 | NÁVRH; oponentury číslování, připnuté verze, údržbového dluhu, roadmapy a úrovní oponentury zapracovány, vypořádání oponentury draft.3 (Z1–Z4); čeká na oponenturu C nad celým draftem, korekturu a přijetí | název MOST místo PRCAT; připnutá verze a upgrade v projektu (princip 12, 14.2, jádro); číslování verzí MAJOR.MINOR.PATCH (14.1, pojmy); údržbový dluh v registru námětů (4.5, 5.3, 15, 17.12); roadmapa: hierarchie obsahu, struktura, operace změn a kontrola provázanosti; stav ADR IMPLEMENTOVÁNO (4.1, 4.2, 4.6, 17.13, 17.14); zadání oponenta (14, 17.7); úrovně oponentury A–D a uchování posudků (14.3, 14.4); převod 1.0–1.4 na 1.0.0–1.4.0. Detail v kap. 18 |
 | 1.4.0 | 2026-12-01 | PŘIJATO vlastníkem 2026-12-01 po oponentuře dvou AI oponentů a vlastníka (přijmout) a stylistické korektuře CZ i EN jinou relací; platná | název PRCAT a licence CC BY 4.0; adopce každé verze s nevypnutelným jádrem; rezervace čísel; markery xfail mezi relacemi; mechanická definice kola revize; důkaz u přijatého rizika; ověřená tvrzení o stavu; výjimka z velikosti PR; postup při selhání brány; registr námětů; veřejné AI kanály; pojmy. Detail v kap. 18 |
 | 1.3.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29; nahrazena 1.4.0 | jedna identita agenta, ruleset jako migrace, potvrzené riziko, vypnutí revize pro jeden PR, vzor nezávislého negativního testu, evaluace změn výpočtu, čísla migrací, rozpočet kol revize, koordinované zveřejnění |
 | 1.2.0 | 2026-11-29 | PŘIJATO vlastníkem 2026-11-29 | zdroj pravdy v souborech, revize z base větve, náklady revize, federace identit jako cíl, changelog po fragmentech, test upgradu od prvního vydání, posudek AI není souhlas, kap. 14.1 |
@@ -61,7 +61,7 @@ Verze se číslují MAJOR.MINOR.PATCH (14.1); verze 1.0–1.4 odpovídají 1.0.0
 | **Koordinátor** | Claude (projektový chat) | rozděluje práci do vláken, **přiděluje ID položek roadmapy, zapisuje změny roadmapy a spouští kontrolu provázanosti (4.6)**, hlídá WIP, shrnuje výsledky, udržuje paměť; vede registr rezervací čísel migrací, rezervuje čísla ADR v rejstříku a dělá triáž registru námětů |
 | **Vlákno (worker)** | Claude (relace na úlohu) | jedna úloha = jedno vlákno = jedna větev; kód, testy, docs, PR; na konci aktualizuje stav ADR a řádek své položky roadmapy (údržba, 4.6) |
 | **Revizor** | jiná Claude relace, ideálně jiný model | adversariální revize PR („najdi důvod, proč to nemergnout“), bezpečnostní checklist |
-| **Oponent** | jiný AI model (nebo člověk) | nezávislý posudek koncepce, roadmapy, metodiky a gate na samostatném podkladu |
+| **Oponent** | AI model podle úrovně A–C (14.3); vlastník jako úroveň D | nezávislý posudek rozhodnutí podle jeho kategorie (14.3) na samostatném podkladu |
 | **Beta testeři, hodnotitelé** | lidé | zpětná vazba, lidská hodnocení pro brány užitečnosti |
 
 Pravidla:
@@ -70,7 +70,7 @@ Pravidla:
 - Tagy vydání podepisuje a pushuje vlastník ze svého stroje. AI tag nepushuje.
 - **Délka vlákna:** jedna úloha, nejvýš jedna řada navazujících PR (A, B, C) a nejvýš ~2 pracovní dny. Po merge posledního PR se vlákno uzavře. Pokračování = nové vlákno se **předávací poznámkou** (cíl, stav, rozhodnutí, otevřené body, odkazy na PR a ADR). Totéž, když konverzace zjevně ztrácí přehled (opakuje chyby, odkazuje na neplatná rozhodnutí) nebo se blíží automatické kompresi kontextu.
 - Revizor PR je vždy jiná relace než autor; v režimu s druhým modelem primárně druhý model.
-- Oponentura koncepce, gate a metodiky se nedělá ve stejném Claude projektu ani ve stejném chatu jako předchozí posudky: samostatný podklad do nového chatu, ideálně jiného modelu.
+- Oponentura se dělá v nové relaci bez historie autora a bez předchozích posudků téhož předmětu. Úroveň B u R1 a R2 a úroveň C vždy mimo projekt autora; B u R3 smí v projektu autora za podmínek 14.3.
 
 ## 3. Nástroje a nastavení (Den 0)
 
@@ -135,6 +135,7 @@ Pravidla:
 ### 4.2 ADR
 - **Jedna číselná řada pro všechna repa projektu.** Stavy: NÁVRH → PŘIJATO → IMPLEMENTOVÁNO; dále ZAMÍTNUTO / ODLOŽENO / NAHRAZENO (odkaz na nové). IMPLEMENTOVÁNO = všechny položky roadmapy ze zdroje tohoto ADR jsou Hotovo; dílčí stav se zapíše „PŘIJATO, implementace RM-xxx“. ADR, které nic nestaví (procesní rozhodnutí, pozice, licence), nese u stavu PŘIJATO značku „bez implementace“. Implementace bez přijetí se neslučuje do výchozího chování.
 - Šablona v kap. 17.2: kontext, rozhodnutí, alternativy, důvod, důsledky, **mění sekce HLD/Plánu**. Po přijetí vlastníkem vlákno sekce v `hld/` upraví přímo a v ADR uvede, co změnilo. Po zapracování vlákno doplní do hlavičky ADR řádek **Zapracováno:** HLD <kap.>, Plán <kap.> · datum (u ADR bez změny HLD/Plánu „Mění: –“ a řádek se nevyplňuje).
+- Návrh ADR uvádí kategorii a požadované úrovně oponentury (14.3).
 - ADR je PŘIJATO jen výslovnou zprávou vlastníka. Kladný posudek oponenta se zapíše do ADR jako podklad („oponent: přijmout s úpravami“), stav se tím nemění.
 - Každý PR, který implementuje ADR, aktualizuje jeho stav v rejstříku (definice hotovo). Při vydání se stav rejstříku porovná s kódem.
 - Číslo se přidělí z rejstříku při založení návrhu (řádek NÁVRH), nebo dřív rezervací (řádek REZERVOVÁNO, kap. 9); rejstřík je jediný zdroj čísel ADR. Pracovní čísla při rozboru nepoužívat (vedou ke kolizím). Zamítnuté i propadlé číslo zůstává v rejstříku a znovu se nepoužije. Přepracovaný návrh je nová verze téhož čísla (v1, v2), ne nové číslo.
@@ -149,11 +150,12 @@ Každý dokument s návrhem končí očíslovanými otevřenými otázkami. Při
 hld/              HLD.md, plan.md (zdroj pravdy)
 pamet/            README (rozcestník), roadmapa.md, rozhodnuti.md, namety.md, rezervace.md, historie.md, oblasti/…
 <tema>/           ADR a podklady k tématu (měření, skripty, obrázky)
-roadmapa/         revize roadmapy, gate, oponentury
+roadmapa/         revize roadmapy, gate
+oponentury/       podklady, posudky a follow-upy po předmětech, rejstřík (14.4)
 archiv/           hotové a překonané soubory (README s důvodem), slepé cesty
 uploads/          soubory vlastníka (nesahat)
 ```
-Pravidla: aktivní paměť (index + oblasti) nejvýš ~15 KB, index do ~8 KB; **roadmapa má vlastní rozpočet ~8 KB mimo tento strop** (čte ji každé vlákno při startu, 4.6); registr námětů, registr rezervací a žurnál roadmapy se nepočítají, čtou se jen při triáži, revizi, přidělování a kontrole (pro větší projekty se stropy mění ADR); nové soubory do podsložek; screenshoty z review po merge smazat (dají se vygenerovat znovu); **komprese jednou měsíčně nebo na konci fáze** (překonané ADR a dokumenty do archivu, HLD jen aktuální stav, stavové hlavičky „Stav k …“). Vlastník smí kterýkoli dokument označit „zastaralé – nepoužívat“; vlákna ho pak nečtou.
+Pravidla: aktivní paměť (index + oblasti) nejvýš ~15 KB, index do ~8 KB; **roadmapa má vlastní rozpočet ~8 KB mimo tento strop** (čte ji každé vlákno při startu, 4.6); registr námětů, registr rezervací, žurnál roadmapy a `oponentury/` (14.4) se nepočítají, čtou se jen při triáži, revizi, přidělování a kontrole (pro větší projekty se stropy mění ADR); nové soubory do podsložek; screenshoty z review po merge smazat (dají se vygenerovat znovu); **komprese jednou měsíčně nebo na konci fáze** (překonané ADR a dokumenty do archivu, HLD jen aktuální stav, stavové hlavičky „Stav k …“). Vlastník smí kterýkoli dokument označit „zastaralé – nepoužívat“; vlákna ho pak nečtou.
 
 ### 4.5 Registr námětů (idea backlog)
 Registr námětů je jedno místo pro nezávazné nápady. Odděluje „napadlo nás“ od „rozhodli jsme“ (ADR) a „děláme“ (roadmapa). Vztah: registr námětů → (výběr vlastníka) → ADR → roadmapa. Námět není závazek, ADR je rozhodnutí, roadmapa je pořadí práce.
@@ -266,12 +268,12 @@ Aby proces nezahltil jednoho člověka, platí na začátku jen povinné jádro:
 
 | Povinné od Dne 0 | Až od Gate β (nebo prvního externího uživatele) |
 |---|---|
-| instrukce projektu, rejstřík ADR, roadmapa, paměť (index), registr námětů s měsíční revizí (4.5, 5.3), registr rezervací čísel migrací (kap. 9; bez koordinátora ho vede vlastník, nebo do něj vlákno zapíše číslo před prvním commitem), adopční záznam ke každé verzi metodiky v rozsahu této tabulky (14.1); roadmapa podle 4.6 (ID, zdroj, vazba, stav, rozpočet); zdroj se ověří při zařazení (K1, K2 ručně) | týdenní dogfooding report; kontrola `consistency` jako skript (nejpozději ke Gate β), měsíční AI kontrola souladu, velká revize roadmapy s oponenturou |
+| instrukce projektu, rejstřík ADR, roadmapa, paměť (index), registr námětů s měsíční revizí (4.5, 5.3), registr rezervací čísel migrací (kap. 9; bez koordinátora ho vede vlastník, nebo do něj vlákno zapíše číslo před prvním commitem), adopční záznam ke každé verzi metodiky v rozsahu této tabulky (14.1); roadmapa podle 4.6 (ID, zdroj, vazba, stav, rozpočet); zdroj se ověří při zařazení (K1, K2 ručně); kategorie a úrovně oponentury u ADR a PR (14.3) | týdenní dogfooding report; kontrola `consistency` jako skript (nejpozději ke Gate β), měsíční AI kontrola souladu, velká revize roadmapy s oponenturou |
 | ADR jen pro cíl, pozici, licenci, stack, bezpečnostní principy, schéma dat a výchozí chování (vždy včetně telemetrie, vzdáleného ovládání a výchozích rolí) | staging a canary, release train s kanálem `beta` |
 | PR šablona s DoD, AI revize, checklist u `security`; jedna identita agenta (3.1) | diagnostický balíček, podpora, runbook v plném rozsahu |
 | CI: lint, typy, testy, matice autorizace, sken; migrace s verzí schématu; test upgradu N-1 → N od druhého vydání | test obnovy, fuzz, benchmark na HW |
 | zdroj pravdy (HLD, Plán, rejstřík, roadmapa) ve sdílených souborech; AI revize s limitem nákladů | federace identit v CI místo klíčů (cíl po betě, nejpozději Gate 1.0; do té doby klíč v jednom jobu s limitem a rotací) |
-| HLD a Plán jako krátká kostra (1–3 strany) | oponentury mimo zásadní architekturu a gate |
+| HLD a Plán jako krátká kostra (1–3 strany) | úroveň C u R2 mimo architekturu, bezpečnost a oponenturu brány (do té doby B + D); B u rozhodnutí R3 (do té doby D a AI revize PR); u R1, u R2 architektura a bezpečnost a u oponentury brány platí C od Dne 0 |
 
 Vlastník rozhoduje jen o ADR, merge a 1× měsíčně o výběru z registru námětů; ostatní artefakty udržují vlákna. Rozšíření režimu je bod Gate β.
 
@@ -431,7 +433,7 @@ Pravidla:
 - **Tvrzení o stavu** (co obsahuje větev, tag nebo vydání, název souboru, konfigurace, co je nasazené) se uvádí jen po ověření v aktuálním zdroji a s odkazem (soubor:řádek, commit, tag, výstup příkazu). **Aktuální zdroj** je soubor, příkaz nebo API přečtené v této relaci; paměť, kontext konverzace ani zpráva jiného vlákna jím nejsou. Bez ověření se výslovně označí „odhad, neověřeno“: rychlá odpověď je tak dál možná, jen se nevydává za ověřenou. Platí i pro koordinátora a pro zápis do paměti: stav v paměti nese datum a zdroj.
 - Nápad mimo zadání vlákno neimplementuje, ale zapíše do registru námětů (4.5).
 - Kód nikdy nereviduje relace, která ho psala.
-- Před velkým rozhodnutím samostatný podklad a oponentura (kap. 14). Výsledek oponentury předložit vlastníkovi jako návrh; zavádět až po jeho výslovném „ano“.
+- Před každým rozhodnutím oponentura podle kategorie (14.3). Výsledek oponentury předložit vlastníkovi jako návrh; zavádět až po jeho výslovném „ano“.
 - Všechno trvalé (rozhodnutí, stav, HLD, Plán) zapsat do souborů v tom tahu, kdy vzniklo; nic nenechávat jen v chatu.
 - Pravidelně (1× za fázi) úklid souborů a paměti: překonané do archivu, stavové hlavičky.
 - Roadmapu měnit jen operacemi 4.6 se zdrojem; nápady do registru; na položky odkazovat ID, ne pozicí.
@@ -484,17 +486,17 @@ Pravidla:
 
 ## 14. Oponentury
 
-- **Kdy:** plná oponentura jiným modelem u zásadních architektonických rozhodnutí, koncepce a metodiky. **Minimální oponentura** před Gate β a 1.0: podklad podle 17.7 do nového chatu (jiný projekt nebo jiný model) + vlastní revize vlastníka.
-- **Kde:** vždy nový chat bez historie předchozích posudků (jinak oponent posuzuje vlastní závěry); projekt oponenta neobsahuje předchozí posudky téhož předmětu. **Pokračování nebo další kolo je opět nový chat; dostane podklad s předchozími nálezy a vypořádáním (follow-up), ne předchozí chat.**
+- **Kdy a jakou:** podle kategorie (14.3), s výjimkami minimálního režimu (5.6). Minimální oponentura před Gate β a 1.0 je kategorie R2 (B + C + D, podklad podle 17.7).
+- **Kde:** vždy nový chat bez historie předchozích posudků (jinak oponent posuzuje vlastní závěry); projekt oponenta neobsahuje předchozí posudky téhož předmětu (u úrovně B v projektu autora je nečte, 14.3). **Pokračování nebo další kolo je opět nový chat; dostane podklad s předchozími nálezy a vypořádáním (follow-up), ne předchozí chat.**
 - **Jak:** samostatný podklad a zadání podle 17.7, které uvádí, podle které verze metodiky na GitHubu oponent postupuje (soubor v tagu verze, podle které projekt jede – připnutá verze, 14.2 –, a commit); oponent pracuje s touto verzí na GitHubu, bez jejího ověření verdikt nevydá; oponent nemá přístup ke stavu projektu, kromě rozsahu, který mu zadání výslovně dá. Podklad obsahuje účel, cíle a omezení, architekturu, stav, rozhodnutí, gate, čísla, rizika, vlastní revizi a otázky, bez interních údajů. Staví-li předmět na jiném nepřijatém návrhu, podklad uvede závislost a dopad jeho zamítnutí a návrh přiloží jako kontext.
-- Oponentura vrací verdikt po bodech a celkový podle pravidla 17.7, nálezy se závažností a ID a odpovědi na otázky. Posudek uloží autor do sdílených souborů projektu. Autor pak napíše **follow-up**, který odkazuje na soubor posudku a ID nálezů:
+- Oponentura vrací verdikt po bodech a celkový podle pravidla 17.7, nálezy se závažností a ID a odpovědi na otázky. Posudek uloží autor do sdílených souborů projektu (14.4). Autor pak napíše **follow-up**, který odkazuje na soubor posudku a ID nálezů:
   - shody;
   - rozdíly se syntézou;
   - co už běží;
   - návrhy změn se závažností, nákladem a měřítkem.
 
   Vlastník rozhodne, výsledek se zapíše jako ADR. **Verdikt oponenta není schválení:** ani „přijmout“ nebo „můžeš zavést“ v posudku nenahrazuje výslovné „ano“ vlastníka; vlákno do té doby nic nemění.
-- Oponent je jiný model než autor; u zásadních věcí ideálně i člověk.
+- Oponent je jiná relace než autor, model podle úrovně a kategorie (14.3, 5.6).
 
 ### 14.1 Změny samotné metodiky
 Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); předložit je lze kdykoli, registr je jen eviduje.
@@ -520,7 +522,7 @@ Podněty ke změně se vedou v registru námětů s typem `metodika` (4.5); pře
 - Oponentura MINOR nebo MAJOR dostane i souhrnný diff od tagu `vX.Y.0` předchozí řady (všechny její PATCH), aby se odhalil posun významu po malých krocích.
 - Rozpracované znění nese příponu `-draft.N` (např. `1.5.0-draft.1`); N se zvyšuje s každým zněním předaným oponentuře nebo korektuře. Návrh se do `main` nemerguje, `main` obsahuje jen přijaté verze; po výslovném „ano“ vlastníka odstraní příponu (a změní stav v záhlaví a změnovníku) samostatný poslední commit PR, který nic jiného nemění; pak následuje merge a tag `vX.Y.Z` na merge commitu. Stylistická korektura musí být hotová před „ano“. Pro veřejné připomínky smí vlastník návrh označit podepsaným tagem `vX.Y.Z-draft.N` na commitu větve návrhu (GitHub pre-release s lhůtou a místem pro připomínky); takový tag nikdy není verzí k připnutí.
 
-**Jak (MAJOR a MINOR):** krátký podklad (problém → navrhovaná změna → dopad na vlastníka → alternativy) → oponentura v novém chatu, ideálně v projektu oponenta → zavedení jen po výslovném „ano“ vlastníka → záznam do změnovníku (verze, datum, stav, změny) a archivace předchozí verze.
+**Jak (MAJOR a MINOR):** krátký podklad (problém → navrhovaná změna → dopad na vlastníka → alternativy) → oponentura podle kategorie R1 (14.3: B mimo projekt ke každému dílčímu návrhu, C nad celým draftem verze) → zavedení jen po výslovném „ano“ vlastníka → záznam do změnovníku (verze, datum, stav, změny) a archivace předchozí verze.
 
 **Povinné výstupy každé nové verze MAJOR nebo MINOR pro autora metodiky:**
 - soubor s MAJOR.MINOR v názvu (např. `<název>-v<X.Y>.md`); předchozí verze do `archive/` beze změny; historie změn v `CHANGELOG.md` metodiky;
@@ -547,6 +549,77 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
   3. **Souhlas vlastníka** s analýzou a vypořádáním: adopční záznam (ADR) s plnou cílovou verzí a datem přepnutí mechanismů. Teprve potom se změní připnutí v instrukcích projektu a v adopčním záznamu. Do té doby platí dosavadní verze celá.
 - **PATCH téže řady X.Y:** zkrácená analýza: vlákno ověří, že každý přeskočený PATCH má v PR záznam kontroly „beze změny významu“ a změnovník nejmenuje opravu nesouladu CZ/EN v jazyce, který projekt používá (jinak plná analýza). Souhlas vlastníka zprávou, zápis jako řádek adopčního záznamu.
 - **Souběh verzí:** procesní pravidla rozpracované úlohy (vlákno, řada PR) se řídí verzí, se kterou začala, nejdéle do konce řady nebo do data v adopčním záznamu (výchozí 14 dní od změny připnutí). Mechanismy (checky CI, rulesety, šablony, revizní skript) se přepínají jednorázově k datu z adopčního záznamu pro všechny úlohy. Zadání vlákna a předávací poznámka (17.10) uvádějí připnutou verzi.
+
+### 14.3 Úrovně oponentury
+
+Každé rozhodnutí má **kategorii**, z níž plyne **požadovaná kombinace úrovní**. A splní i model třídy B. B a C se navzájem nenahrazují, protože jde o jiný druh nezávislosti. D nenahrazuje žádnou AI úroveň.
+
+| Úroveň | Kdo | Nezávislost |
+|---|---|---|
+| **A** | menší (levnější) model | nová relace bez kontextu autora; pro mechanické a opakovatelné kontroly |
+| **B** | model srovnatelné třídy téhož poskytovatele jako autor | Nová relace bez historie autora. **U R1 a R2 vždy mimo projekt autora** (samostatný chat nebo projekt bez paměti a bez sdílených souborů autora); u R3 smí běžet v projektu autora. Hlavička posudku (17.7) uvede veškerý kontext navíc oproti přílohám, včetně kontextu vloženého platformou automaticky (paměť projektu, výpis souborů). Kdo zakládá relaci (koordinátor nebo vlastník), zapíše při založení do rejstříku `oponentury/README.md` řádek „B: nová relace <odkaz>, zadání <soubor>, přílohy <výčet>, datum“ a po doručení posudku doplní „hlavička zkontrolována: kontext navíc <výčet / žádný>“. Výsledek: (a) řádek úplný a kontext navíc neobsahuje předchozí posudky ani shrnutí nálezů či verdiktů téhož předmětu ani autorovo zdůvodnění nebo doporučení = **B**; (b) řádek chybí nebo je neúplný = **B s výhradou**, vlastník ho smí uznat jen se záznamem důvodu; (c) kontext navíc obsahuje cokoli z výčtu v (a) = **B neplatí** a opakuje se mimo projekt. Do paměti projektu nikdo (autor, koordinátor, jiná vlákna) před rozhodnutím D o předmětu nezapisuje verdikty, počty ani shrnutí nálezů, jen stav, verzi a odkaz na podklad. |
+| **C** | model srovnatelné třídy **jiného poskytovatele** | vždy mimo projekt autora (posudek vloží vlastník nebo osoba, kterou určí); dostane jen zadání a podklad podle 17.7 |
+| **D** | vlastník | výslovné rozhodnutí ano / ne / upravit na konkrétní znění (princip 1); u PR je D merge vlastníkem (6.1), u ADR a metodiky zpráva nebo volba na kartě, zapsaná s datem a citací |
+
+„Srovnatelná třída“ = model, který projekt pro danou roli vede jako rovnocenný autorovi (zpravidla nejsilnější obecně dostupný model poskytovatele). Konkrétní modely jmenuje projekt, ne metodika.
+
+**Kategorie rozhodnutí** (ADR, změna metodiky, jiný návrh, o kterém rozhoduje vlastník):
+
+| Kategorie | Co do ní patří | Úrovně |
+|---|---|---|
+| **R1 Metodika** | MAJOR a MINOR změna metodiky (14.1); adopční záznam projektu | **B + C + D**; u adopčního záznamu C jen u položek nevypnutelného jádra a u MAJOR převodu (C nezná stav projektu) |
+| **R2 Klíčová oblast** | rozhodnutí v těchto oblastech: architektura; výpočetní model (algoritmy analýz, metriky, prahy a předregistrace bran); přidání, výměna nebo odebrání komponenty, modulu, služby či runtime závislosti; schéma perzistentních dat se změnou významu nebo retence; osobní údaje, GDPR a telemetrie; bezpečnost (autentizace, autorizace, role, tajemství, síťové cesty, model hrozeb); definice milníku nebo bodu brány, seznam „co nebudeme dělat“, velká revize roadmapy a změna roadmapy, která podle 4.6 vyžaduje ADR; oponentura brány (14) | **B + C + D** |
+| **R3 Ostatní** | jiný návrh změny chování, dokumentace, webu nebo procesu projektu | **B + D** |
+| **R0 Redakční** | beze změny významu: PATCH metodiky (14.1, vlastní postup), zapracování přijatého ADR do HLD a Plánu v jeho rozsahu (řádek Zapracováno, 4.2), redakce a komprese HLD a Plánu, operace roadmapy podle 4.6, které ADR nevyžadují (zařazení ze zdroje, údržba, přesun položky do jiného milníku, uzavření), údržba rejstříku a paměti, aktualizace verze stávající závislosti bez změny hlavní verze, licence a bez nové runtime závislosti | bez oponentury; platí kontroly, které už mají (PATCH 14.1, 4.6, kontrola provázanosti, AI revize PR 6.5) |
+
+**Hranice R2 – příklady** (rozhoduje vlastník, výčet není úplný):
+
+| Vždy R2 | Není R2 (R3 nebo R0) |
+|---|---|
+| nová komponenta, služba nebo runtime závislost; výměna databáze nebo formátu úložiště | aktualizace verze stávající závislosti (R0) |
+| změna schématu perzistentních dat, která mění význam nebo retenci dat | nová migrace, která jen implementuje přijaté ADR |
+| změna autentizace, autorizace, rolí, tajemství nebo síťových cest | nový text chybové hlášky, oprava překlepu v GUI |
+| nový zdroj nebo nové zpracování osobních údajů, změna telemetrie | nový dokumentační návod k existující funkci |
+| změna algoritmu, metriky, prahu nebo předregistrace brány | nový graf nad existující metrikou |
+| změna definice milníku nebo bodu brány, seznamu „co nebudeme dělat“; velká revize roadmapy | zařazení položky ze zdroje přijatého ADR; přesun položky do jiného milníku bez změny ADR, HLD, Plánu a bodu brány (R0) |
+
+**Kategorie PR** (revize PR podle 6.4 a 6.5; model AI revize určuje 6.5). AI revize PR posuzuje diff, ne rozhodnutí: za oponenturu rozhodnutí se nepočítá ani modelem třídy B.
+
+| PR | Úrovně |
+|---|---|
+| implementuje přijaté rozhodnutí v jeho rozsahu | AI revize podle 6.5 + D (merge); C jen u nové síťové cesty, nové role nebo nového zdroje tajemství, které rozhodnutí výslovně nepopisuje. Odchylka od rozhodnutí = nejdřív nová verze ADR, ne C na PR. |
+| bezpečnostní oprava nebo oprava chyby výpočtu bez rozhodnutí, bez nové síťové cesty, role a zdroje tajemství a bez změny metody nebo prahů | AI revize podle 6.5 + D; u `security` checklist 17.4 a nezávislý negativní test (6.4) |
+| PR v repozitáři, který přidává nebo mění jen bezpečnostní testy (negativní testy 17.11, testy autorizace, prompt injection apod.), ne kód produktu ani pravidla CI (**R4**) | A + D (merge), i se štítkem `security`; model AI revize podle 6.5 (u `security` silnější). Checklist 17.4 a pravidla kap. 8 o zveřejnění platí podle štítku beze změny. Testový PR do větve autora se nekategorizuje, posuzuje se s PR autora. |
+| aktualizace verze stávající závislosti bez změny hlavní verze, bez nové runtime závislosti a bez změny licence (R0) | AI revize podle 6.5 + D; kontroly dodavatelského řetězce kap. 8 |
+| jiný PR, který by sám tvořil rozhodnutí R2 (nová komponenta, nová síťová cesta, změna metody) | nejdřív rozhodnutí (ADR) podle tabulky výše |
+
+Pravidla:
+- **Kategorii navrhuje autor, rozhoduje vlastník:** u ADR v rozhodnutí, u PR mergem. Kdo pochybuje (autor, revizor, oponent, koordinátor), navrhne vyšší kategorii s důvodem a rozhodne vlastník. Snížit kategorii smí jen vlastník, se záznamem důvodu. Rozhodnutí, které spadá do více kategorií, má nejvyšší z nich.
+- **Každý návrh uvádí kategorii a úrovně** v řádku „Oponentura“ (ADR 17.2, PR 17.3, podklad změny metodiky 14.1): `R2 · požadováno B+C+D · B: <soubor, verdikt, V/S/N> · C: — · D: —`. Návrh bez tohoto řádku není kompletní a vlákno ho nepředkládá. Vlastník smí rozhodnout i bez něj, jen výslovnou výjimkou se záznamem. Při uzavření vlákna ověří koordinátor (ručně, nebo kontrolou provázanosti, pokud ji projekt rozšíří), že provedené úrovně pokrývají požadované.
+- **Pořadí u B + C + D:** (1) B a C posoudí **totéž znění nezávisle a souběžně**; žádný z nich nevidí posudek druhého. (2) Autor zapracuje oba posudky v jednom follow-upu (shody, rozdíly se syntézou, vypořádání po ID obou posudků). Další kolo B před krokem 3 je přípustné, když autor po syntéze mění význam bodu s vysokým nálezem. (3) **Závěrečný verdikt dá C** v novém chatu (další kolo podle 17.7) na upravené znění; podklad obsahuje předchozí nálezy všech oponentů doslova (ID, závažnost, problém, alternativa) a vypořádání. Závěrečné kolo C odpadá, když posudky v kroku 1 nemají vysoký ani střední nález; vlastník ho může přesto vyžádat. (4) D na konečné znění s odkazy na posudky a follow-upy. Úprava po závěrečné C, která mění význam bodu s vysokým nebo středním nálezem, jde znovu do kroku 3. U B + D platí B → vypořádání → D. **ID nálezů** nesou předponu úrovně (B-S1, C-S1) a číslují se přes kola téže úrovně.
+- **Rozhodnutí R3** (ADR, návrh) má B jako samostatné oponentní vlákno nad podkladem; AI revize PR ho nenahrazuje.
+- **Metodika:** každý dílčí návrh téže verze projde B mimo projekt autora a vypořádáním. C se dělá jednou nad celým draftem verze před korekturou (krok 1 pro C), s podkladem obsahujícím i nálezy B ke všem dílčím návrhům; zadání C výslovně žádá i kontrolu rozporů mezi dílčími změnami a úrovně MAJOR/MINOR celé verze. Závěrečné kolo C (krok 3) nad upraveným draftem podle obecného pravidla.
+- **Úroveň C** provádí vlastník (nebo jím určená osoba) ručně. Vlákno připraví jeden soubor k vložení (zadání + podklad + text metodiky z tagu, 17.7) a vrácený posudek uloží podle 14.4. Vlastník smí C trvale delegovat na jinou osobu (záznam v paměti projektu); posudek pak vkládá ona. Když C není hotová do 3 pracovních dnů od předání podkladu, vlákno nebo koordinátor to vlastníkovi připomene a on rozhodne: počkat s novým termínem, delegovat, nebo výslovně přijmout bez C se záznamem v návrhu a dodatečnou C do stanoveného data. Samo vlákno C nevynechá a čekání nikdy neznamená souhlas.
+- **Úrovně nic neoslabují:** fail-closed AI revize u `security` a změn CI, checklist 17.4, nezávislý negativní test (6.4) a pravidla 6.5 platí beze změny vedle úrovní.
+- **Nezveřejněná zranitelnost** (kap. 8): podklad s ní jde na C až po zveřejnění opravy, nebo dřív jen s výslovným souhlasem vlastníka se záznamem. Do té doby stačí B + D a checklist 17.4; řádek „Oponentura“ uvede „C: odloženo (embargo) do <zveřejnění + 14 dní>“ a kontrola pokrytí to přijme jako splněné s termínem. Dodatečná C je povinná; její vysoký nález otevře novou verzi ADR nebo opravu jako nové rozhodnutí.
+- **Oponentura brány** (Gate β, 1.0, kap. 14) je vždy R2 (B + C + D), i v minimálním režimu.
+
+### 14.4 Uchování posudků
+
+Posudek je důkaz, na kterém stojí rozhodnutí vlastníka, a uchovává se vždy. Chat ani vlákno nejsou úložiště (princip 9).
+
+- **Plný posudek beze změny** (i vložený výstup úrovně C): soubor ve sdílených souborech projektu. Hlavička obsahuje předmět a jeho verzi, kolo, úroveň, model (pokud je znám), kdo posudek vložil a datum. Autor posudek nezkracuje, neopravuje ani neformátuje; vlastní poznámky patří do follow-upu. **Výjimka:** tajemství a osobní údaje se z podkladu i posudku odstraní. Na místě zůstane poznámka „redigováno <datum>, důvod, rozhodl vlastník“; u tajemství následuje rotace podle kap. 8.
+- **Místo a název:** `oponentury/<předmět>/`. Předmět je `adr-NNN`, `metodika-X.Y.Z-<ID námětu>` (jeden dílčí návrh), `metodika-X.Y.Z` (C nad celým draftem), `gate-<název>` nebo `pr-<repo>-<číslo>`; poslední jen u oponentury nad rámec AI revize PR. Ve složce jsou soubory `podklad-v<verze>-k<kolo>.md`, `posudek-k<kolo>-<úroveň>[-<model>].md` a `followup-k<kolo>.md`. Rejstřík `oponentury/README.md` vede jeden řádek na předmět: kategorie, požadované a provedené úrovně, řádky nezávislosti B (14.3), verdikty, rozhodnutí D, stav a umístění. Odkazy ze zkráceného záznamu jsou relativní `<předmět>/<soubor>` a hledají se v `oponentury/` i `archiv/oponentury/`; při přesunu do archivu se aktualizuje umístění v rejstříku.
+- **Zkrácený záznam v návrhu** (povinný, nejvýš ~10 řádků): sekce „Oponentura“ v ADR (17.2) nebo v PR (17.3).
+  - Obsah: kategorie a úrovně; ke každé provedené úrovni model, datum, verdikt, počet nálezů V/S/N a odkaz na soubor s commitem nebo otiskem (hash); vypořádání vysokých a středních nálezů po ID (opraveno kde / ponecháno vlastníkem s odkazem); rozhodnutí D s datem a citací.
+  - Verdikt, počty a ID se přebírají z posudku doslova.
+  - Zkrácený záznam čtou další vlákna. Plný posudek se čte jen při sporu, v dalším kole nebo při revizi.
+- **Úrovně bez samostatného posudku:** AI revize PR (A nebo B) zanechává výstup v PR (komentář, status check) a zkrácený záznam je řádek v PR. D je zpráva vlastníka; citace a datum jdou do ADR, PR nebo follow-upu.
+- **Doba uchování:**
+  - Do rozhodnutí D zůstává posudek v `oponentury/`. Po rozhodnutí (přijato, zamítnuto, odloženo) se složka předmětu při nejbližší měsíční kompresi (4.4) přesune do `archiv/oponentury/`.
+  - Posudky se nemažou (kromě redakce výše) a do aktivní paměti se nepočítají.
+  - Posudky ani podklady se nezveřejňují bez rozhodnutí vlastníka.
+- Do veřejného repozitáře jde jen zkrácený záznam bez interních údajů (veřejné ADR 4.2, popis PR).
 
 ## 15. Metriky procesu
 
@@ -673,7 +746,8 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 ## Důvod
 ## Důsledky
 ## Změny v HLD / Plánu (vlákno provede po přijetí)
-## Oponentura (podklad, ne schválení)
+## Oponentura (14.3, 14.4; podklad, ne schválení)
+R<n> · požadováno <úrovně> · <úroveň>: <soubor, verdikt, V/S/N> · D: <datum, citace>
 ## Otevřené otázky
 ```
 
@@ -682,6 +756,7 @@ Metodika je živá a vychází v nových verzích; rozpracovaný projekt se ale 
 ## Co a proč
 ## ADR
 - [ ] ADR NNN, stav v rejstříku i v souboru aktualizován (nebo: bez ADR, protože …)
+## Oponentura: <řádek tabulky PR 14.3> · požadováno <úrovně> · provedeno <úrovně s odkazy>
 ## Definice hotovo
 - [ ] fragment v changelog.d/ (+ fragment upgrade, pokud mění chování nebo schéma)
 - [ ] testy pozitivní i negativní; u schématu migrace + test upgradu
@@ -728,6 +803,7 @@ Zadání se vkládá jako první zpráva nového chatu (nebo do instrukcí proje
 | `{PROJEKT}` | jedna věta o projektu bez interních údajů; u změny metodiky „—“ |
 | `{PŘEDMĚT}` | typ a název (ADR NNN, architektura, bezpečnost, brána, PR, roadmapa, změna metodiky) a verze nebo commit podkladu |
 | `{KOLO}` | 1, 2, … |
+| `{ÚROVEŇ}` | úroveň oponentury A–D (14.3) |
 | `{METODIKA}` | název, plná verze X.Y.Z, odkaz na soubor na GitHubu v tagu (`https://github.com/<vlastník>/<repo>/blob/vX.Y.Z/<soubor>.md`) a commit SHA: připnutá verze projektu; u změny metodiky poslední přijatá verze. Povinné, bez něj se zadání nepoužije |
 | `{PŘÍLOHY}` | seznam příloh s rolí: předmět, kopie rámce (volitelně), kontext (jiný nepřijatý návrh, na kterém předmět staví), nahrazovaný text |
 | `{PŘÍSTUP}` | „jen přílohy“ (výchozí), nebo „přílohy a čtení repozitáře <url> na commitu <sha>“ |
@@ -735,7 +811,7 @@ Zadání se vkládá jako první zpráva nového chatu (nebo do instrukcí proje
 | `{JAZYK}` | jazyk posudku |
 
 ```
-Jsi nezávislý oponent. Posuzuješ {PŘEDMĚT} projektu {PROJEKT}, kolo oponentury {KOLO}. Posudek je podklad pro vlastníka, ne schválení: rozhoduje jen vlastník výslovným „ano“; věta „přijímám“ nebo „můžeš zavést“ v posudku nic neschvaluje.
+Jsi nezávislý oponent. Posuzuješ {PŘEDMĚT} projektu {PROJEKT}, kolo oponentury {KOLO}, úroveň {ÚROVEŇ}. Posudek je podklad pro vlastníka, ne schválení: rozhoduje jen vlastník výslovným „ano“; věta „přijímám“ nebo „můžeš zavést“ v posudku nic neschvaluje.
 
 Máš k dispozici: {PŘÍSTUP}. Přílohy: {PŘÍLOHY}.
 
@@ -761,7 +837,7 @@ Nálezy: každý má ID, závažnost, bod podkladu, kterého se týká (může j
 - střední (S1, …): nutno vypořádat před přijetím (opravit, nebo vlastník výslovně ponechá s důvodem) – mezera, nepokrytý případ, chybějící alternativa nebo měřítko, rozpor; vždy jen tehdy, když mění význam nebo proveditelnost předmětu. Formální rozpor bez takového dopadu je nízký;
 - nízká (N1, …): zlepšení, přijetí nebrání.
 U nálezu, který se týká bezpečnosti, uveď třídu jako u AI revize (důvěrnost, integrita, autorizace, tajemství, dostupnost, ostatní). Při pochybnosti mezi dvěma závažnostmi zvol vyšší a napiš proč.
-V kole 2 a dalším číslování pokračuje: nové nálezy navazují na nejvyšší číslo předchozích kol (po S3 je nový střední S4).
+V kole 2 a dalším číslování pokračuje: nové nálezy navazují na nejvyšší číslo předchozích kol (po S3 je nový střední S4). V kole 2 a dalším nesou ID nálezů předponu úrovně (B-S1, C-S1).
 
 Verdikt se určí pro každý bod podkladu z nálezů u něj:
 - zamítnout: cíl nebo premisa bodu jsou chybné a úprava nepomůže;
@@ -772,7 +848,7 @@ Celkový verdikt je nejhorší z bodů. Když podklad body nejmenuje, je celý p
 Metodika: když narazíš na mezeru nebo chybu v samotné metodice, navrhni změnu podle její kap. 14.1: situace, problém, navrhovaná změna, dopad na vlastníka, alternativa, navržená úroveň (MAJOR / MINOR / PATCH). Návrhy změn metodiky verdikt o předmětu neovlivňují. Jednorázový problém projektu není důvod měnit metodiku.
 
 Struktura posudku:
-0. Hlavička: předmět, kolo, metodika (výsledek ověření), nezávislost (model, pokud ho znáš; zda máš něco navíc oproti přílohám, např. předchozí posudky nebo stav projektu), datum.
+0. Hlavička: předmět, kolo, úroveň, metodika (výsledek ověření), nezávislost: model, pokud ho znáš, a **úplný výčet kontextu navíc oproti přílohám, včetně kontextu vloženého platformou automaticky** (paměť, stav projektu, výpis souborů, předchozí posudky), nebo „žádný“; datum.
 1. Verdikt celkový a po bodech, odůvodnění v 1–3 větách.
 2. Silné stránky (nejvýš 5).
 3. Nálezy seřazené podle závažnosti. V kole 2 a dalším nejdřív stav každého předchozího nálezu: vyřešeno / částečně / nevyřešeno / ponecháno vlastníkem (s odkazem na jeho rozhodnutí).
@@ -884,4 +960,5 @@ Historie starších verzí je v `CHANGELOG.md` metodiky, změny verze 1.4.0 jsou
 4. **Připnutá verze a upgrade metodiky v projektu** (nový princip 12, nová 14.2, nevypnutelné jádro, adopční záznam, pojmy, 13.2, 16.1, 17.1, „Jak ji použít“, metrika času vlastníka na upgrade (15)): každá verze trvale dohledatelná (podepsaný tag, archiv, tagy se nemažou); projekt má jednu připnutou verzi a čte metodiku z ní, ne z `main`; upgrade jen po analýze nesouladu, vypořádání a souhlasu vlastníka; rozpracovaná úloha se dokončí podle původní verze. **Rozšiřuje nevypnutelné jádro** (princip 12). Přechod pro projekty bez připnutí: za připnutou se považuje poslední verze s adopčním záznamem (14.2). Důvod: podnět vlastníka; metodika vychází v nových verzích a projekt, který ji čte z `main`, by změnil pravidla uprostřed práce bez rozhodnutí.
 5. **Roadmapa: hierarchie obsahu, struktura, změny a kontrola provázanosti** (záhlaví, pojmy, 2, 4.1, 4.2, 4.4, 4.5, nová 4.6, 5.3, 5.4, 5.6, 6.1, 13.1, 13.2, 15, 16.1–16.3, 17.1, 17.2, 17.10, nové 17.13 a 17.14): hierarchie přijaté nezapracované ADR → HLD → Plán → roadmapa (registr mimo ni); stav ADR IMPLEMENTOVÁNO, řádek Zapracováno a rejstřík po řádcích; položky `RM-NNN` (ID přiděluje koordinátor) se zdrojem, vazbou na HLD/Plán a stavem v milnících podle bran, horizonty jen v nejbližším milníku, Teď ≤ 5; roadmapa s vlastním rozpočtem ~8 KB a žurnálem mimo ni; operace změn, kdo je zapisuje a čí souhlas je třeba; návrat vyřazené položky do registru; kontrola `consistency` (K1–K5, K7–K11, release blokuje jen implementace bez platného zdroje) a měsíční AI kontrola souladu s HLD; týdenní kontrola, měsíční revize s registrem, velká revize s oponenturou po bráně. Seznam „co nebudeme dělat“ vede Plán, opis v roadmapě se nevyžaduje (zmírnění 5.4). Důvod: metodika roadmapu jmenovala jako zdroj pravdy, ale nedefinovala její obsah, změny ani vazby; v projektu přerostla strop aktivní paměti, mísila pravidla, plán a historii, stav práce se vedl ve čtyřech kopiích, které se rozešly, a odkazy na položky byly podle pozice. Zavedení vyžaduje adopční záznam (14.1, 14.2): přestavba roadmapy, rejstříku ADR a kapitol stavu.
 6. **Standardní zadání oponenta** (17.7, 14): parametrizované zadání (projekt, předmět, kolo, verze metodiky, přílohy s rolí, přístup, vnější srovnání, jazyk) s povinným odkazem na verzi metodiky na GitHubu (soubor v tagu a commit) jako jediný rámec a nutnou podmínku verdiktu (bez ověření na GitHubu oponent verdikt nevydá), podkladem jako daty, pravidlem pro předmět stavějící na jiném nepřijatém návrhu, závažnostmi V/S/N s ID číslovanými přes kola (střední jen s dopadem na význam nebo proveditelnost), verdiktem po bodech vázaným na nálezy, sekcí „K ověření“, hlavičkou nezávislosti, odpověďmi na otázky a stavy předchozích nálezů v kole 2 a dalším; kap. 14 upřesněna (zadání a text z tagu, přístup jen v rozsahu zadání, závislé návrhy, uložení posudku, follow-up po ID, další kolo jako nový chat). Důvod: projekty používaly vlastní zadání, které odkazovalo na metodiku „ve znalostech projektu“ bez verze, nemělo závažnosti ani pravidlo verdiktu a mísilo pokyny pro oponenta s pokyny pro obsluhu.
-7. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).
+7. **Úrovně oponentury a uchování posudků** (2, 4.2, 4.4, 5.6, 13.1, 14, 14.1, nové 14.3 a 14.4, 17.2, 17.3, 17.7): úrovně A (menší model), B (srovnatelný model téhož poskytovatele v nezávislé relaci s ověřitelnou hlavičkou kontextu), C (srovnatelný model jiného poskytovatele, ručně přes vlastníka), D (vlastník); kategorie rozhodnutí R0–R3 s povinnou kombinací úrovní (metodika a klíčová oblast B+C+D, ostatní B+D, redakční bez oponentury), kategorie PR (implementace rozhodnutí a opravy bez rozhodnutí bez C, bezpečnostní testy R4 = A); každý návrh uvádí kategorii a úrovně; pořadí B ∥ C → syntéza → závěrečná C → D; u metodiky B ke každému dílčímu návrhu a C nad celým draftem; B u R1 a R2 mimo projekt autora; nezveřejněná zranitelnost na C až po zveřejnění opravy, s povinnou dodatečnou C; plný posudek v `oponentury/<předmět>/` s redakcí jen tajemství a osobních údajů, doslovný zkrácený záznam v ADR a PR, archivace bez mazání. Povaha změny: zpřísnění (kdy je oponentura nutná) i zmírnění (B u R3 smí v projektu autora za ověřitelné podmínky). Důvod: „zásadní“ nebylo definováno, úroveň volil autor a posudky se ukládaly v nejednotné podobě bez úrovně a modelu.
+8. **Redakčně:** adresář předchozích verzí je `archive/` (dříve v textu `archiv/`).

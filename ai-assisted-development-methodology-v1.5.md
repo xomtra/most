@@ -2,15 +2,15 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares** (Claude, GitHub, Cloudflare)
 
-This is neither a product nor an endorsement of the companies named; it is a process tested with their tools. Short name: MOST (MOST Methodology); up to version 1.4.0 the methodology was called PRCAT (Process with Review, Controls, Adoption and Traceability). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Creative Commons Attribution 4.0 International): you may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. Source and feedback: github.com/xomtra/prcat (Issues). The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit.
+This is neither a product nor an endorsement of the companies named; it is a process tested with their tools. Short name: MOST (MOST Methodology). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Creative Commons Attribution 4.0 International): you may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. Source and feedback: github.com/xomtra/prcat (Issues). The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit.
 
-Version 1.5.0-draft.7, 2026-12-02 (**DRAFT**, awaiting external review, stylistic copy-editing and acceptance by the owner; version 1.4.0 applies). This is a general methodology for new greenfield projects in which Claude writes most of the code, tests and documentation, and a single product owner (or a small team) makes the decisions. It draws on one real project (an open-source data platform, hundreds of PRs in its first weeks) and on repeated independent review. It contains nothing project-specific. The scripts and checks the text names (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, the review script) are not part of the methodology; the text describes the behaviour they must have.
+Version 1.5.0-draft.8, 2026-12-02 (**DRAFT**, awaiting external review, stylistic copy-editing and acceptance by the owner; version 1.4.0 applies). This is a general methodology for new greenfield projects in which Claude writes most of the code, tests and documentation, and a single product owner (or a small team) makes the decisions. It draws on one real project (an open-source data platform, hundreds of PRs in its first weeks) and on repeated independent review. It contains nothing project-specific. The scripts and checks the text names (`release prepare`, `migrations`, `last-pusher`, `evaluation`, `consistency`, the review script) are not part of the methodology; the text describes the behaviour they must have.
 
 **Change log**
 
 | Version | Date | Status | Changes |
 |---|---|---|---|
-| 1.5.0-draft.7 | 2026-12-02 | DRAFT; reviews of the numbering, the pinned version, maintenance debt and the roadmap incorporated, settlement of the draft.3 review (Z1–Z4); awaiting copy-editing and acceptance | the name MOST instead of PRCAT; pinned version and upgrade in a project (principle 12, 14.2, core); MAJOR.MINOR.PATCH version numbering (14.1, glossary); maintenance debt in the idea backlog (4.5, 5.3, 15, 17.12); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |; roadmap: content hierarchy, structure, change operations and consistency check; ADR status IMPLEMENTED (4.1, 4.2, 4.6, 17.13, 17.14); reviewer brief (14, 17.7)
+| 1.5.0-draft.8 | 2026-12-02 | DRAFT; reviews of the numbering, the pinned version, maintenance debt, the roadmap and review levels incorporated, settlement of the draft.3 review (Z1–Z4); awaiting level C review of the whole draft, copy-editing and acceptance | the name MOST instead of PRCAT; pinned version and upgrade in a project (principle 12, 14.2, core); MAJOR.MINOR.PATCH version numbering (14.1, glossary); maintenance debt in the idea backlog (4.5, 5.3, 15, 17.12); roadmap: content hierarchy, structure, change operations and consistency check; ADR status IMPLEMENTED (4.1, 4.2, 4.6, 17.13, 17.14); reviewer brief (14, 17.7); review levels A–D and keeping reviews (14.3, 14.4); 1.0–1.4 converted to 1.0.0–1.4.0. Details in section 18 |
 | 1.4.0 | 2026-12-01 | ACCEPTED by the owner on 2026-12-01 after review by two AI reviewers and by the owner (accept) and stylistic copy-editing of the Czech and English versions by another session; in force | the PRCAT name and the CC BY 4.0 licence; adoption of every version with a core that cannot be switched off; number reservations; xfail markers across sessions; a mechanical definition of a review round; evidence for an accepted risk; verified claims about state; a PR size exception; a procedure for a failed gate; the idea backlog; public AI channels; glossary. Details in section 18 |
 | 1.3.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29; replaced by 1.4.0 | one agent identity, ruleset as a migration, acknowledged risk, switching review off for a single PR, the independent negative test pattern, evaluation of calculation changes, migration numbers, a budget of review rounds, coordinated disclosure |
 | 1.2.0 | 2026-11-29 | ACCEPTED by the owner on 2026-11-29 | source of truth in files, review from the base branch, review costs, identity federation as the target, changelog as fragments, upgrade test from the first release, an AI verdict is not approval, section 14.1 |
@@ -65,7 +65,7 @@ Versions are numbered MAJOR.MINOR.PATCH (14.1); versions 1.0–1.4 correspond to
 | **Coordinator** | Claude (project chat) | splits work into threads, **assigns roadmap item IDs, records roadmap changes and runs the consistency check (4.6)**, watches WIP, summarises results, maintains memory; keeps the register of migration number reservations, reserves ADR numbers in the register and triages the idea backlog |
 | **Thread (worker)** | Claude (one session per task) | one task = one thread = one branch; code, tests, docs, PR; at the end updates ADR status and the row of its own roadmap item (maintenance, 4.6) |
 | **Reviewer** | a different Claude session, ideally a different model | adversarial PR review ("find a reason not to merge this"), security checklist |
-| **External reviewer** | a different AI model (or a person) | independent assessment of the concept, roadmap, methodology and gates, based on a self-contained brief |
+| **External reviewer** | an AI model at level A–C (14.3); the owner as level D | an independent review of a decision by its category (14.3) on a self-contained background |
 | **Beta testers, raters** | people | feedback and human ratings for the usefulness gates |
 
 Rules:
@@ -74,7 +74,7 @@ Rules:
 - The owner signs and pushes release tags from their own machine. AI never pushes a tag.
 - **Thread length:** one task, at most one series of dependent PRs (A, B, C), and at most about two working days. The thread closes once its last PR is merged. Further work starts in a new thread with a **handoff note** (goal, status, decisions, open items, links to PRs and ADRs). Do the same when a conversation is visibly losing track (repeating mistakes, citing superseded decisions) or is nearing automatic context compaction.
 - A PR is always reviewed by a session other than its author; in two-model mode, primarily by the second model.
-- Reviews of the concept, gates and methodology never take place in the same Claude project or in the same chat as earlier reviews. Send a self-contained brief to a new chat, ideally with a different model.
+- An external review is done in a new session without the author's history and without earlier reviews of the same subject. Level B for R1 and R2 and level C always outside the author's project; B for R3 may run in the author's project under the conditions of 14.3.
 
 ## 3. Tools and setup (Day 0)
 
@@ -143,6 +143,7 @@ Rules:
 ### 4.2 ADRs
 - **One number sequence across all of the project's repositories.** Statuses: PROPOSED → ACCEPTED → IMPLEMENTED; also REJECTED / DEFERRED / SUPERSEDED (with a link to the replacement). IMPLEMENTED = every roadmap item sourced from this ADR is Done; a partial state is written "ACCEPTED, implementation RM-xxx". An ADR that builds nothing (a process decision, positioning, licence) carries the mark "no implementation" next to ACCEPTED. An implementation without an accepted ADR does not become default behaviour.
 - Template in section 17.2: context, decision, alternatives, rationale, consequences, **HLD/Plan sections changed**. Once the owner accepts it, the thread edits those sections in `hld/` directly and notes in the ADR what it changed. After incorporating it, the thread adds an **Incorporated:** line to the ADR header: HLD <section>, Plan <section> · date (for an ADR with "Changes: –" the line is left empty).
+- A draft ADR states its category and required review levels (14.3).
 - An ADR becomes ACCEPTED only through an explicit message from the owner. A positive verdict from the external reviewer is recorded in the ADR as input ("reviewer: accept with changes"); it does not change the status.
 - Every PR that implements an ADR updates its status in the register (definition of done). At release time the register is checked against the code.
 - The number is assigned from the register when the proposal is created (a PROPOSED row), or earlier through a reservation (a RESERVED row, section 9); the register is the only source of ADR numbers. Do not use provisional numbers while drafting, as they collide. A rejected or lapsed number stays in the register and is never reused. A reworked proposal is a new version of the same number (v1, v2), not a new number.
@@ -157,12 +158,13 @@ Every proposal document ends with numbered open questions. When a decision is ma
 hld/              HLD.md, plan.md (the source of truth)
 memory/           README (index), roadmap.md, decisions.md, ideas.md, reservations.md, history.md, areas/…
 <topic>/          ADRs and supporting material for the topic (measurements, scripts, images)
-roadmap/          roadmap revisions, gates, reviews
+roadmap/          roadmap revisions, gates
+reviews/          backgrounds, reviews and follow-ups by subject, register (14.4)
 archive/          finished and superseded files (README with reasons), dead ends
 uploads/          the owner's files (do not touch)
 ```
 Rules:
-- Active memory (index plus area files) stays under ~15 KB, with the index under ~8 KB; **the roadmap has its own budget of ~8 KB outside this cap** (every thread reads it at start, 4.6); the idea backlog, the reservation register and the roadmap journal do not count and are read only at triage, review, allocation and checks. Larger projects change the caps through an ADR.
+- Active memory (index plus area files) stays under ~15 KB, with the index under ~8 KB; **the roadmap has its own budget of ~8 KB outside this cap** (every thread reads it at start, 4.6); the idea backlog, the reservation register, the roadmap journal and `reviews/` (14.4) do not count and are read only at triage, review, allocation and checks. Larger projects change the caps through an ADR.
 - New files go into subfolders.
 - Delete review screenshots after the merge, since they can be regenerated.
 - **Compact once a month or at the end of each phase:** superseded ADRs and documents move to the archive, the HLD keeps only the current state, and long-lived documents get "Status as of …" headers.
@@ -293,12 +295,12 @@ To keep the process from overwhelming a single person, only a mandatory core app
 
 | Required from Day 0 | Deferred until Gate β (or the first external user) |
 |---|---|
-| project instructions, ADR register, roadmap, memory (index), idea backlog with a monthly review (4.5, 5.3), reservation register for migration numbers (section 9; without a coordinator the owner keeps it, or the thread records the number before its first commit), an adoption record for every methodology version within the scope of this table (14.1); a roadmap as in 4.6 (ID, source, link, status, budget); the source is verified when an item is added (K1, K2 by hand) | weekly dogfooding report; the `consistency` check as a script (by Gate β at the latest), the monthly AI consistency check, a major roadmap review with an external review |
+| project instructions, ADR register, roadmap, memory (index), idea backlog with a monthly review (4.5, 5.3), reservation register for migration numbers (section 9; without a coordinator the owner keeps it, or the thread records the number before its first commit), an adoption record for every methodology version within the scope of this table (14.1); a roadmap as in 4.6 (ID, source, link, status, budget); the source is verified when an item is added (K1, K2 by hand); review category and levels for ADRs and PRs (14.3) | weekly dogfooding report; the `consistency` check as a script (by Gate β at the latest), the monthly AI consistency check, a major roadmap review with an external review |
 | ADRs only for goal, positioning, licence, stack, security principles, data schema and default behaviour (always covering telemetry, remote control and default roles) | staging and canary, a release train with a `beta` channel |
 | PR template with DoD, AI review, checklist on `security` PRs; one agent identity (3.1) | diagnostic bundle, support, the full runbook |
 | CI: lint, types, tests, authorisation matrix, scan; migrations with schema versioning; N-1 → N upgrade test from the second release | restore test, fuzzing, benchmarks on hardware |
 | source of truth (HLD, Plan, register, roadmap) in shared files; AI review with a cost limit | identity federation in CI instead of keys (a target after the beta, by Gate 1.0 at the latest; until then a key in one job with a limit and rotation) |
-| HLD and Plan as a short skeleton (1–3 pages) | reviews other than for major architecture and gates |
+| HLD and Plan as a short skeleton (1–3 pages) | level C for R2 outside architecture, security and the gate review (until then B + D); B for R3 decisions (until then D and the AI review of the PR); for R1, for R2 architecture and security and for the gate review, C applies from Day 0 |
 
 The owner decides only on ADRs, merges and, once a month, the selection from the idea backlog; threads maintain everything else. Moving beyond minimal mode is a Gate β item.
 
@@ -474,7 +476,7 @@ Rules:
 - **Claims about state** (what a branch, tag or release contains, a file name, a configuration, what is deployed) are made only after checking the current source, with a link (file:line, commit, tag, command output). **The current source** is a file, command or API read in this session; memory, the conversation context and a message from another thread are not. Without a check, the claim is labelled "estimate, unverified": a quick answer is still possible, it just does not pass for a verified one. This applies to the coordinator and to memory entries too: state in memory carries a date and a source.
 - A thread does not implement an idea outside its brief, but records it in the idea backlog (4.5).
 - Code is never reviewed by the session that wrote it.
-- Before a major decision, prepare a self-contained brief and get an external review (section 14). Present the outcome to the owner as a proposal, and adopt it only after their explicit "yes".
+- Before every decision, get an external review by category (14.3). Present the outcome to the owner as a proposal, and adopt it only after their explicit "yes".
 - Write everything lasting (decisions, status, HLD, Plan) to files in the turn it emerges; leave nothing only in the chat.
 - Clean up files and memory regularly (once per phase): move superseded items to the archive and add status headers.
 - Change the roadmap only through the operations in 4.6, with a source; ideas go to the backlog; refer to items by ID, not by position.
@@ -527,17 +529,17 @@ Rules:
 
 ## 14. External reviews
 
-- **When:** a full review by a different model for major architectural decisions, the concept and the methodology. A **minimal review** before Gate β and Gate 1.0: a brief following 17.7, sent to a new chat (a different project or a different model), plus the owner's own review.
-- **Where:** always a new chat with no history of earlier reviews; otherwise the reviewer ends up judging its own conclusions. The reviewer's project holds no earlier reviews of the same subject. **A follow-up or a further round is again a new chat; it receives the background with the earlier findings and responses (follow-up), not the earlier chat.**
+- **When and which:** by category (14.3), with the exceptions of minimal mode (5.6). The minimal review before Gate β and 1.0 is category R2 (B + C + D, background under 17.7).
+- **Where:** always a new chat with no history of earlier reviews; otherwise the reviewer ends up judging its own conclusions. The reviewer's project holds no earlier reviews of the same subject (at level B in the author's project, the reviewer does not read them, 14.3). **A follow-up or a further round is again a new chat; it receives the background with the earlier findings and responses (follow-up), not the earlier chat.**
 - **How:** a self-contained background and the brief under 17.7, which states which version of the methodology on GitHub the reviewer follows (the file at the tag of the version the project follows – pinned version, 14.2 – and the commit); the reviewer works with that version on GitHub and gives no verdict without verifying it; the reviewer has no access to the project's state beyond what the brief explicitly grants. The background covers the purpose, goals and constraints, architecture, current state, decisions, gates, numbers, risks, the author's own review and questions, and leaves out internal details. If the subject builds on another unaccepted proposal, the background states the dependency and the impact of its rejection and attaches the proposal as context.
-- The reviewer returns a per-point and an overall verdict under the rule in 17.7, findings with severity and ID, and answers to the questions. The author saves the review in the project's shared files and then writes a **follow-up** that refers to the review file and finding IDs:
+- The reviewer returns a per-point and an overall verdict under the rule in 17.7, findings with severity and ID, and answers to the questions. The author saves the review in the project's shared files (14.4) and then writes a **follow-up** that refers to the review file and finding IDs:
   - where the two agree;
   - where they differ, with a synthesis;
   - what is already in progress;
   - proposed changes, each with severity, cost and a measure.
 
   The owner decides, and the outcome is recorded as an ADR. **The reviewer's verdict is not approval:** not even "accept" or "you can adopt this" in a review replaces the owner's explicit "yes", and until then the thread changes nothing.
-- The reviewer is a different model from the author, and for major matters ideally also a person.
+- The reviewer is a different session from the author, with a model by level and category (14.3, 5.6).
 
 ### 14.1 Changes to the methodology itself
 Proposals for change are kept in the idea backlog with the type `methodology` (4.5); they can be submitted at any time, the backlog only records them.
@@ -563,7 +565,7 @@ Proposals for change are kept in the idea backlog with the type `methodology` (4
 - The external review of a MINOR or MAJOR also receives the cumulative diff since the `vX.Y.0` tag of the previous line (all its PATCHes), to catch meaning that drifted in small steps.
 - Draft wording carries the suffix `-draft.N` (for example `1.5.0-draft.1`); N increases with each wording handed to external review or copy-editing. A draft is not merged into `main`, which holds accepted versions only; after the owner's explicit "yes", a separate last commit of the PR removes the suffix (and updates the status in the header and the change log) and changes nothing else; the merge and the `vX.Y.Z` tag on the merge commit follow. Copy-editing must be finished before the "yes". For public comments, the owner may mark a draft with a signed tag `vX.Y.Z-draft.N` on a commit of the draft branch (a GitHub pre-release stating the deadline and where to comment); such a tag is never a version to pin.
 
-**How (MAJOR and MINOR):** a short brief (problem → proposed change → impact on the owner → alternatives) → an external review in a new chat, ideally in the reviewer's own project → adoption only after the owner's explicit "yes" → an entry in the change log (version, date, status, changes) and the previous version archived.
+**How (MAJOR and MINOR):** a short brief (problem → proposed change → impact on the owner → alternatives) → an external review by category R1 (14.3: B outside the project for each partial proposal, C on the whole draft of the version) → adoption only after the owner's explicit "yes" → an entry in the change log (version, date, status, changes) and the previous version archived.
 
 **Required outputs of every new MAJOR or MINOR version for the methodology's author:**
 - a file with MAJOR.MINOR in its name (for example `<name>-v<X.Y>.md`); the previous version moves to `archive/` unchanged; the history of changes in the methodology's `CHANGELOG.md`;
@@ -590,6 +592,77 @@ The methodology is alive and keeps getting new versions, but a project in progre
   3. **The owner's consent** to the analysis and the resolution: an adoption record (ADR) with the full target version and the date on which mechanisms switch over. Only then does the pin change in the project instructions and the adoption record. Until then, the previous version applies in full.
 - **PATCH of the same X.Y line:** a shortened analysis: the thread checks that every skipped PATCH has a recorded "no change in meaning" check in its PR and that the change log names no fix of a Czech/English mismatch in the language the project uses (otherwise a full analysis). The owner consents by a message, recorded as a line in the adoption record.
 - **Two versions at once:** the process rules of a task in progress (a thread, a series of PRs) follow the version it started with, until the end of the series or the date in the adoption record at the latest (by default 14 days after the pin changes). Mechanisms (CI checks, rulesets, templates, the review script) switch over once, on the date in the adoption record, for all tasks. The thread brief and the handover note (17.10) state the pinned version.
+
+### 14.3 Review levels
+
+Every decision has a **category**, and the category sets the **required combination of levels**. Level A is also met by a class B model. B and C do not replace each other, because they give a different kind of independence. D replaces no AI level.
+
+| Level | Who | Independence |
+|---|---|---|
+| **A** | a smaller (cheaper) model | a new session without the author's context; for mechanical, repeatable checks |
+| **B** | a model of comparable class from the same provider as the author | A new session without the author's history. **For R1 and R2 always outside the author's project** (a separate chat, or a project without memory and without the author's shared files); for R3 it may run in the author's project. The review header (17.7) lists all context beyond the attachments, including context the platform inserted automatically (project memory, file listing). Whoever starts the session (the coordinator or the owner) writes a line to the register `reviews/README.md` when starting it: "B: new session <link>, brief <file>, attachments <list>, date", and after the review arrives adds "header checked: extra context <list / none>". Outcome: (a) the line is complete and the extra context contains no earlier reviews, no summary of findings or verdicts on the same subject and no reasoning or recommendation of the author = **B**; (b) the line is missing or incomplete = **B with reservation**, which the owner may accept only with a recorded reason; (c) the extra context contains anything listed in (a) = **B is not valid** and is repeated outside the project. Until the owner's decision D on the subject, nobody (the author, the coordinator, other threads) writes verdicts, counts or summaries of findings to project memory; only the status, the version and a link to the background. |
+| **C** | a model of comparable class from **a different provider** | always outside the author's project (the review is pasted in by the owner or a person the owner names); it receives only the brief and background under 17.7 |
+| **D** | the owner | an explicit decision yes / no / change on a specific text (principle 1); for a PR, D is the owner's merge (6.1); for an ADR and the methodology, a message or a choice on a card, recorded with date and quote |
+
+"Comparable class" = the model the project keeps as equivalent to the author for that role (usually the provider's strongest generally available model). Specific models are named by the project, not by the methodology.
+
+**Decision categories** (ADR, methodology change, other proposal the owner decides):
+
+| Category | What belongs here | Levels |
+|---|---|---|
+| **R1 Methodology** | a MAJOR or MINOR methodology change (14.1); the project's adoption record | **B + C + D**; for an adoption record, C only for items of the core that cannot be switched off and for a MAJOR transition (C does not know the project's state) |
+| **R2 Key area** | decisions in these areas: architecture; the computational model (analysis algorithms, metrics, thresholds and gate preregistration); adding, replacing or removing a component, module, service or runtime dependency; a persistent data schema with a change in meaning or retention; personal data, GDPR and telemetry; security (authentication, authorization, roles, secrets, network paths, threat model); the definition of a milestone or gate criterion, the "what we will not do" list, a major roadmap review and a roadmap change that requires an ADR under 4.6; the gate review (14) | **B + C + D** |
+| **R3 Other** | any other proposal changing behaviour, documentation, the website or the project's process | **B + D** |
+| **R0 Editorial** | no change in meaning: a methodology PATCH (14.1, own procedure), incorporating an accepted ADR into the HLD and Plan within its scope (Incorporated line, 4.2), editing and compressing the HLD and Plan, roadmap operations under 4.6 that need no ADR (adding from a source, maintenance, moving an item to another milestone, closing), maintaining the register and memory, updating the version of an existing dependency without a major version change, licence change or new runtime dependency | no review; the checks these already have apply (PATCH 14.1, 4.6, consistency check, AI review of the PR 6.5) |
+
+**R2 boundary – examples** (the owner decides; the list is not exhaustive):
+
+| Always R2 | Not R2 (R3 or R0) |
+|---|---|
+| a new component, service or runtime dependency; replacing a database or storage format | updating the version of an existing dependency (R0) |
+| a persistent data schema change that alters the meaning or retention of data | a new migration that only implements an accepted ADR |
+| a change to authentication, authorization, roles, secrets or network paths | a new error message text, a typo fix in the GUI |
+| a new source or new processing of personal data, a telemetry change | a new documentation guide for an existing feature |
+| a change to an algorithm, metric, threshold or gate preregistration | a new chart over an existing metric |
+| a change to the definition of a milestone or gate criterion, to the "what we will not do" list; a major roadmap review | adding an item from the source of an accepted ADR; moving an item to another milestone without changing an ADR, the HLD, the Plan or a gate criterion (R0) |
+
+**PR categories** (PR review under 6.4 and 6.5; 6.5 sets the AI review model). The AI review of a PR judges the diff, not the decision: it does not count as a review of the decision, not even with a class B model.
+
+| PR | Levels |
+|---|---|
+| implements an accepted decision within its scope | AI review under 6.5 + D (merge); C only for a new network path, new role or new source of secrets that the decision does not describe explicitly. A deviation from the decision = first a new version of the ADR, not C on the PR. |
+| a security fix or a fix of a calculation error without a decision, with no new network path, role or source of secrets and no change of method or thresholds | AI review under 6.5 + D; for `security`, checklist 17.4 and an independent negative test (6.4) |
+| a PR in the repository that adds or changes only security tests (negative tests 17.11, authorization tests, prompt injection and similar), not product code or CI rules (**R4**) | A + D (merge), also with the `security` label; AI review model under 6.5 (stronger for `security`). Checklist 17.4 and the disclosure rules of section 8 apply by label, unchanged. A test PR into the author's branch is not categorised; it is assessed with the author's PR. |
+| updating the version of an existing dependency without a major version change, new runtime dependency or licence change (R0) | AI review under 6.5 + D; supply-chain checks of section 8 |
+| any other PR that would itself be an R2 decision (new component, new network path, change of method) | first a decision (ADR) under the table above |
+
+Rules:
+- **The author proposes the category, the owner decides it:** for an ADR in the decision, for a PR by merging. Anyone in doubt (author, reviewer, external reviewer, coordinator) proposes a higher category with a reason, and the owner decides. Only the owner may lower a category, with the reason recorded. A decision that falls into several categories takes the highest.
+- **Every proposal states its category and levels** in an "External review" line (ADR 17.2, PR 17.3, methodology change background 14.1): `R2 · required B+C+D · B: <file, verdict, H/M/L> · C: — · D: —`. A proposal without this line is incomplete and the thread does not submit it. The owner may decide without it only by an explicit, recorded exception. When the thread closes, the coordinator checks (manually, or with the consistency check if the project extends it) that the levels done cover the levels required.
+- **Order for B + C + D:** (1) B and C review **the same text independently and in parallel**; neither sees the other's review. (2) The author handles both reviews in one follow-up (agreement, differences with a synthesis, responses by the IDs of both reviews). A further B round before step 3 is allowed when the author changes the meaning of a point with a high finding after the synthesis. (3) **C gives the final verdict** in a new chat (a further round under 17.7) on the revised text; the background contains all reviewers' earlier findings verbatim (ID, severity, problem, alternative) and the responses. The final C round is skipped when the reviews in step 1 have no high or medium finding; the owner may still ask for it. (4) D on the final text with links to the reviews and follow-ups. A revision after the final C that changes the meaning of a point with a high or medium finding goes back to step 3. For B + D: B → responses → D. **Finding IDs** carry the level as a prefix (B-M1, C-M1) and are numbered across rounds of the same level.
+- **An R3 decision** (ADR, proposal) gets B as a separate review thread on the background; the AI review of a PR does not replace it.
+- **Methodology:** each partial proposal for the same version goes through B outside the author's project and the responses. C runs once on the whole draft of the version before copy-editing (step 1 for C), with a background that also contains the B findings on all partial proposals; the brief for C explicitly asks for a check of conflicts between the partial changes and of the MAJOR/MINOR level of the whole version. The final C round (step 3) on the revised draft follows the general rule.
+- **Level C** is done manually by the owner (or a person the owner names). The thread prepares one file to paste (brief + background + methodology text from the tag, 17.7) and saves the returned review under 14.4. The owner may delegate C permanently to another person (recorded in project memory); that person then pastes the review. If C is not done within 3 working days of handing over the background, the thread or the coordinator reminds the owner, who decides: wait with a new date, delegate, or explicitly accept without C, recorded in the proposal, with a later C by a set date. The thread never skips C on its own, and waiting never means consent.
+- **Levels weaken nothing:** fail-closed AI review for `security` and CI changes, checklist 17.4, the independent negative test (6.4) and the rules of 6.5 apply unchanged alongside the levels.
+- **Undisclosed vulnerability** (section 8): a background containing it goes to C only after the fix is disclosed, or earlier only with the owner's explicit, recorded consent. Until then B + D and checklist 17.4 are enough; the "External review" line states "C: deferred (embargo) until <disclosure + 14 days>" and the coverage check accepts it as met with a date. The later C is mandatory; a high finding from it opens a new version of the ADR or a fix as a new decision.
+- **The gate review** (Gate β, 1.0, section 14) is always R2 (B + C + D), also in minimal mode.
+
+### 14.4 Keeping reviews
+
+A review is the evidence the owner's decision rests on, and it is always kept. Neither a chat nor a thread is storage (principle 9).
+
+- **The full review, unchanged** (including a pasted level C output): a file in the project's shared files. The header gives the subject and its version, the round, the level, the model (if known), who pasted the review and the date. The author does not shorten, correct or reformat the review; the author's own notes belong in the follow-up. **Exception:** secrets and personal data are removed from the background and the review. A note stays in their place: "redacted <date>, reason, decided by the owner"; for secrets, rotation follows under section 8.
+- **Location and name:** `reviews/<subject>/`. The subject is `adr-NNN`, `methodology-X.Y.Z-<backlog ID>` (one partial proposal), `methodology-X.Y.Z` (C on the whole draft), `gate-<name>` or `pr-<repo>-<number>`; the last only for a review beyond the AI review of a PR. The folder holds `background-v<version>-r<round>.md`, `review-r<round>-<level>[-<model>].md` and `followup-r<round>.md`. The register `reviews/README.md` keeps one line per subject: category, required and done levels, B independence lines (14.3), verdicts, decision D, status and location. Links from the short record are relative, `<subject>/<file>`, and are looked up in both `reviews/` and `archive/reviews/`; when moving to the archive, the location in the register is updated.
+- **Short record in the proposal** (mandatory, at most ~10 lines): the "External review" section in the ADR (17.2) or in the PR (17.3).
+  - Content: category and levels; for each level done, the model, date, verdict, number of H/M/L findings and a link to the file with a commit or fingerprint (hash); responses to high and medium findings by ID (fixed where / kept by the owner with a link); decision D with date and quote.
+  - Verdict, counts and IDs are copied from the review verbatim.
+  - Other threads read the short record. The full review is read only in a dispute, in a further round or at a review.
+- **Levels without a separate review:** the AI review of a PR (A or B) leaves its output in the PR (comment, status check), and the short record is a line in the PR. D is the owner's message; the quote and date go to the ADR, PR or follow-up.
+- **How long:**
+  - Until decision D the review stays in `reviews/`. After the decision (accepted, rejected, deferred) the subject's folder moves to `archive/reviews/` at the next monthly compression (4.4).
+  - Reviews are not deleted (except for the redaction above) and do not count towards active memory.
+  - Reviews and backgrounds are not published without the owner's decision.
+- Only the short record without internal details goes to a public repository (public ADRs 4.2, PR description).
 
 ## 15. Process metrics
 
@@ -716,7 +789,8 @@ The methodology is alive and keeps getting new versions, but a project in progre
 ## Rationale
 ## Consequences
 ## Changes to the HLD / Plan (made by the thread after acceptance)
-## External review (input, not approval)
+## External review (14.3, 14.4; input, not approval)
+R<n> · required <levels> · <level>: <file, verdict, H/M/L> · D: <date, quote>
 ## Open questions
 ```
 
@@ -725,6 +799,7 @@ The methodology is alive and keeps getting new versions, but a project in progre
 ## What and why
 ## ADR
 - [ ] ADR NNN, status updated in the register and the file (or: no ADR, because …)
+## External review: <PR table row 14.3> · required <levels> · done <levels with links>
 ## Definition of done
 - [ ] fragment in changelog.d/ (+ an upgrade fragment if behaviour or schema changes)
 - [ ] positive and negative tests; for schema changes, migration + upgrade test
@@ -771,6 +846,7 @@ The brief goes in as the first message of a new chat (or into the instructions o
 | `{PROJECT}` | one sentence about the project, with no internal details; "—" for a methodology change |
 | `{SUBJECT}` | type and name (ADR NNN, architecture, security, gate, PR, roadmap, methodology change) and the version or commit of the background |
 | `{ROUND}` | 1, 2, … |
+| `{LEVEL}` | review level A–D (14.3) |
 | `{METHODOLOGY}` | name, full version X.Y.Z, a link to the file on GitHub at the tag (`https://github.com/<owner>/<repo>/blob/vX.Y.Z/<file>.md`) and the commit SHA: the project's pinned version; for a methodology change, the latest accepted version. Mandatory; without it the brief is not used |
 | `{ATTACHMENTS}` | list of attachments with their role: subject, framework copy (optional), context (another unaccepted proposal the subject builds on), replaced text |
 | `{ACCESS}` | "attachments only" (default), or "attachments plus read access to repository <url> at commit <sha>" |
@@ -778,7 +854,7 @@ The brief goes in as the first message of a new chat (or into the instructions o
 | `{LANGUAGE}` | language of the review |
 
 ```
-You are an independent reviewer. You are reviewing {SUBJECT} of project {PROJECT}, review round {ROUND}. Your review is input for the owner, not approval: only the owner decides, with an explicit "yes"; a sentence such as "I accept this" or "you can adopt this" in your review approves nothing.
+You are an independent reviewer. You are reviewing {SUBJECT} of project {PROJECT}, review round {ROUND}, level {LEVEL}. Your review is input for the owner, not approval: only the owner decides, with an explicit "yes"; a sentence such as "I accept this" or "you can adopt this" in your review approves nothing.
 
 You have: {ACCESS}. Attachments: {ATTACHMENTS}.
 
@@ -804,7 +880,7 @@ Findings: each has an ID, severity, the point(s) of the background it concerns, 
 - medium (M1, …): must be dealt with before acceptance (fixed, or explicitly kept by the owner with a reason) – a gap, an uncovered case, a missing alternative or measure, a contradiction; only when it changes the meaning or feasibility of the subject. A formal contradiction without such impact is low;
 - low (L1, …): an improvement; does not prevent acceptance.
 For a finding that concerns security, give its class as in the AI review (confidentiality, integrity, authorisation, secrets, availability, other). If in doubt between two severities, choose the higher and say why.
-In round 2 and later, numbering continues: new findings follow the highest number of earlier rounds (after M3, a new medium finding is M4).
+In round 2 and later, numbering continues: new findings follow the highest number of earlier rounds (after M3, a new medium finding is M4). From round 2 on, finding IDs carry the level as a prefix (B-M1, C-M1).
 
 The verdict is set for each point of the background from the findings attached to it:
 - reject: the goal or premise of the point is wrong and revision will not help;
@@ -815,7 +891,7 @@ The overall verdict is the worst of the points. If the background names no point
 Methodology: if you find a gap or error in the methodology itself, propose a change under its section 14.1: situation, problem, proposed change, impact on the owner, alternative, proposed level (MAJOR / MINOR / PATCH). Proposals to change the methodology do not affect the verdict on the subject. A one-off project problem is not a reason to change the methodology.
 
 Review structure:
-0. Header: subject, round, methodology (result of the check), independence (model, if you know it; whether you have anything beyond the attachments, such as earlier reviews or project state), date.
+0. Header: subject, round, level, methodology (result of the check), independence: the model, if you know it, and a **complete list of context beyond the attachments, including context the platform inserted automatically** (memory, project state, file listing, earlier reviews), or "none"; date.
 1. Overall and per-point verdict, with reasons in 1–3 sentences.
 2. Strengths (at most 5).
 3. Findings ordered by severity. In round 2 and later, first the status of each earlier finding: resolved / partly / not resolved / kept by the owner (with a reference to the owner's decision).
@@ -927,4 +1003,5 @@ The history of earlier versions is in the methodology's `CHANGELOG.md`; the chan
 4. **Pinned version and upgrading the methodology in a project** (new principle 12, new 14.2, the core that cannot be switched off, adoption record, glossary, 13.2, 16.1, 17.1, "How to use it", the metric of the owner's time for an upgrade (15)): every version stays traceable for good (signed tag, archive, tags are never deleted); a project has one pinned version and reads the methodology from it, not from `main`; upgrade only after a gap analysis, resolution and the owner's consent; a task in progress is finished under its original version. **Extends the core that cannot be switched off** (principle 12). Transition for projects not yet pinned: the pinned version is the last version with an adoption record (14.2). Why: the owner's proposal; the methodology keeps getting new versions, and a project reading it from `main` would change its rules mid-work without a decision.
 5. **Roadmap: content hierarchy, structure, changes and consistency check** (header, glossary, 2, 4.1, 4.2, 4.4, 4.5, new 4.6, 5.3, 5.4, 5.6, 6.1, 13.1, 13.2, 15, 16.1–16.3, 17.1, 17.2, 17.10, new 17.13 and 17.14): the hierarchy accepted ADR not yet incorporated → HLD → Plan → roadmap (the backlog outside it); the ADR status IMPLEMENTED, the Incorporated line and a register with one row per ADR; items `RM-NNN` (IDs assigned by the coordinator) with a source, an HLD/Plan link and a status within milestones by gate, horizons only in the nearest milestone, Now ≤ 5; the roadmap with its own ~8 KB budget and a journal outside it; change operations, who records them and whose approval is needed; the return of a dropped item to the backlog; the `consistency` check (K1–K5, K7–K11; only an implementation without a valid source blocks a release) and a monthly AI check of consistency with the HLD; a weekly check, a monthly review together with the backlog, a major review with an external review after a gate. The Plan keeps the "what we will not do" list; a copy in the roadmap is no longer required (a relaxation of 5.4). Why: the methodology named the roadmap as a source of truth but defined neither its contents, its changes nor its links; in the project it outgrew the active-memory cap, mixed rules, plan and history, kept the work status in four copies that drifted apart, and items were referenced by position. Introducing it needs an adoption record (14.1, 14.2): rebuilding the roadmap, the ADR register and the status sections.
 6. **Standard reviewer brief** (17.7, 14): a parameterised brief (project, subject, round, methodology version, attachments with roles, access, external comparison, language) with a mandatory link to the methodology version on GitHub (file at the tag and commit) as the only framework and a necessary condition of the verdict (without verification on GitHub the reviewer gives no verdict), the background treated as data, a rule for a subject that builds on another unaccepted proposal, severities H/M/L with IDs numbered across rounds (medium only with impact on meaning or feasibility), a per-point verdict tied to findings, a "To verify" section, an independence header, answers to questions and the status of earlier findings in round 2 and later; section 14 clarified (brief and text from the tag, access only as granted by the brief, dependent proposals, saving the review, follow-up by finding ID, further round as a new chat). Reason: projects used their own brief, which pointed to the methodology "in the project knowledge" with no version, had no severities or verdict rule, and mixed instructions for the reviewer with instructions for the operator.
-7. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
+7. **Review levels and keeping reviews** (2, 4.2, 4.4, 5.6, 13.1, 14, 14.1, new 14.3 and 14.4, 17.2, 17.3, 17.7): levels A (smaller model), B (comparable model from the same provider in an independent session with a verifiable context header), C (comparable model from a different provider, manually through the owner), D (owner); decision categories R0–R3 with a mandatory combination of levels (methodology and key area B+C+D, other B+D, editorial without review), PR categories (implementing a decision and fixes without a decision without C, security tests R4 = A); every proposal states its category and levels; order B ∥ C → synthesis → final C → D; for the methodology B for each partial proposal and C on the whole draft; B for R1 and R2 outside the author's project; an undisclosed vulnerability goes to C only after the fix is disclosed, with a mandatory later C; the full review in `reviews/<subject>/`, redacting only secrets and personal data, a verbatim short record in the ADR and PR, archiving without deletion. Nature of the change: tightening (when a review is required) and relaxation (B for R3 may run in the author's project under a verifiable condition). Reason: "major" was not defined, the author chose the level and reviews were stored in inconsistent forms without level and model.
+8. **Editorial:** the Czech text now names the directory of earlier versions `archive/` (previously `archiv/`).
