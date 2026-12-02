@@ -30,7 +30,7 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 The scripts and checks the text names are not included; the text describes the behaviour they must have.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/prcat](https://github.com/xomtra/prcat) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
 
 ---
 
