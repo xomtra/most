@@ -1,11 +1,16 @@
-# PRCAT – change history
+# MOST – change history
 
-History of PRCAT methodology versions (formerly "AI-Assisted Software Development Methodology"). Current changes are in section 18 of the methodology. Numbers in this history come from the one project the methodology grew out of; they have no public link to a run or commit and serve only to illustrate why a change was made. Section references apply to the version concerned.
+History of MOST methodology versions (called PRCAT up to version 1.4.0, before that "AI-Assisted Software Development Methodology"). Current changes are in section 18 of the methodology. Numbers in this history come from the one project the methodology grew out of; they have no public link to a run or commit and serve only to illustrate why a change was made. Section references apply to the version concerned.
 
-## Version 1.4 (2026-12-01)
-See section 18 of version 1.4.
+From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
-## Version 1.3 (since 1.2)
+## Version 1.5.0 (2026-12-02)
+See section 18 of version 1.5.0.
+
+## Version 1.4.0 (2026-12-01)
+See section 18 of version 1.4.0 (`archive/ai-assisted-development-methodology-v1.4.md`).
+
+## Version 1.3.0 (since 1.2.0)
 Five lessons from the first day of adopting 1.2 (a bot account, a stricter ruleset, AI review as a required check):
 1. **One agent identity** (3.1, 6.3, 5.6, 16.1, 17.1). Why: the bot account opened the PR through the connector, but git pushes from the container went under the owner's credentials. The commits were not signed with a key the ruleset accepts, the owner was the last pusher (and so could not approve the PR), and the merge went through only with the rule temporarily switched off.
 2. **Introducing or tightening a ruleset is a migration** (3.2, 6.3, 16.1). Why: open PRs opened by the owner's account could not be approved once required approval and Code Owners were switched on, and had to be reopened under the bot account.
@@ -30,7 +35,7 @@ Stylistic copy-editing of the Czech and English versions (2026-11-29, by a sessi
 
 New anti-patterns: two agent identities, ruleset without a migration, review overrules the owner, global kill switch, a test that cannot fail; calculation change without evaluation, the owner as last pusher, colliding migration numbers, copied ruleset, endless review, disclosed gap.
 
-## Version 1.2 (since 1.1)
+## Version 1.2.0 (since 1.1.0)
 Seven lessons from practice (the same day 1.1 was adopted):
 1. **Source of truth in shared files from day one** (principle 9, 3.4, 4.1, 4.4, 16.1, 17.1, 17.2): the HLD and Plan live in `hld/`, not in chat knowledge; they are edited directly after an ADR is accepted; the ADR template drops "text to paste"; the folder is backed up. Why: deleting a chat lost the only copy of the HLD, which then had to be rebuilt.
 2. **AI review scripts run from the base branch; the owner always reviews changes to `.github/` and the CI scripts** (3.2, 6.4, 17.3). Why: a PR that changes a workflow or the review script could otherwise edit its own check.
@@ -52,7 +57,7 @@ New anti-patterns: source of truth in the chat, a PR edits its own check, uncont
 - Stylistic copy-editing of the Czech and English versions (no change to content or scope, no information removed).
 - Not adopted: a technical safeguard for owner approval (the reviewer: the rule is enough); a prescribed tool for changelog fragments. The "a PR edits its own check" anti-pattern was already in 1.2.
 
-## Version 1.1 (since 1.0, after the review of 2026-11-28)
+## Version 1.1.0 (since 1.0.0, after the review of 2026-11-28)
 - Principles: verifiability of AI claims (5), a new fresh-context principle (11), two review modes.
 - Roles: thread length, handoff note, external reviews in a new chat.
 - Day 0: AI review as a required check, replaced by the owner's checklist for up to 7 days.

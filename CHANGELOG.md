@@ -1,11 +1,16 @@
-# PRCAT – historie změn
+# MOST – historie změn
 
-Historie verzí metodiky PRCAT (dříve „Metodika AI-assisted vývoje software“). Aktuální změny jsou v kap. 18 textu metodiky. Čísla v historii pocházejí z jednoho projektu, ze kterého metodika vznikla; nemají veřejný odkaz na běh nebo commit a slouží jen jako ilustrace důvodu změny. Odkazy na kapitoly se vztahují k dané verzi.
+Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika AI-assisted vývoje software“). Aktuální změny jsou v kap. 18 textu metodiky. Čísla v historii pocházejí z jednoho projektu, ze kterého metodika vznikla; nemají veřejný odkaz na běh nebo commit a slouží jen jako ilustrace důvodu změny. Odkazy na kapitoly se vztahují k dané verzi.
 
-## Verze 1.4 (2026-12-01)
-Viz kap. 18 textu verze 1.4.
+Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
-## Verze 1.3 (proti 1.2)
+## Verze 1.5.0 (2026-12-02)
+Viz kap. 18 textu verze 1.5.0.
+
+## Verze 1.4.0 (2026-12-01)
+Viz kap. 18 textu verze 1.4.0 (`archive/metodika-ai-assisted-vyvoje-v1.4.md`).
+
+## Verze 1.3.0 (proti 1.2.0)
 Pět poučení z prvního dne zavádění 1.2 (účet bota, přísnější ruleset, AI revize jako povinný check):
 1. **Jedna identita agenta** (3.1, 6.3, 5.6, 16.1, 17.1). Důvod: PR otevíral účet bota přes konektor, ale git push z kontejneru šel pod přístupovými údaji vlastníka. Commity nebyly podepsané klíčem, který ruleset uznává, posledním pusherem byl vlastník (a nemohl proto PR schválit) a merge šel jen s dočasně vypnutým pravidlem.
 2. **Zavedení nebo zpřísnění rulesetu je migrace** (3.2, 6.3, 16.1). Důvod: otevřené PR, které otevřel účet vlastníka, po zapnutí povinného schválení a Code Owners schválit nešly a musely se přeotevřít pod účtem bota.
@@ -30,7 +35,7 @@ Stylistická korektura české i anglické verze (2026-11-29, jiná relace než 
 
 Nové antivzory: dvě identity agenta, ruleset bez migrace, revize přehlasuje vlastníka, globální vypínač, test, který nemůže selhat; změna výpočtu bez evaluace, poslední pusher vlastník, kolize čísel migrací, zkopírovaný ruleset, nekonečná revize, zveřejněná mezera.
 
-## Verze 1.2 (proti 1.1)
+## Verze 1.2.0 (proti 1.1.0)
 Sedm poučení z praxe (stejný den po zavedení 1.1):
 1. **Zdroj pravdy od prvního dne ve sdílených souborech** (princip 9, 3.4, 4.1, 4.4, 16.1, 17.1, 17.2): HLD a Plán v `hld/`, ne ve znalostech chatu; po přijetí ADR se upravují přímo, šablona ADR bez „textu k vložení“; záloha složky. Důvod: smazáním chatu se ztratil jediný exemplář HLD a musel se obnovovat.
 2. **Skripty AI revize z base větve; změny `.github/` a skriptů CI vždy reviduje vlastník** (3.2, 6.4, 17.3). Důvod: PR, který mění workflow nebo revizní skript, by si jinak mohl upravit vlastní check.
@@ -52,7 +57,7 @@ Nové antivzory: zdroj pravdy v chatu, PR upraví vlastní kontrolu, nekontrolov
 - Stylistická korektura české i anglické verze (bez změny obsahu a rozsahu sdělení, bez redukce informací).
 - Nepřijato: technická pojistka pro souhlas vlastníka (oponent: pravidlo stačí); předepsaný nástroj pro fragmenty changelogu. Antivzor „PR upraví vlastní kontrolu“ už v 1.2 byl.
 
-## Verze 1.1 (proti 1.0, po oponentuře 2026-11-28)
+## Verze 1.1.0 (proti 1.0.0, po oponentuře 2026-11-28)
 - Principy: ověřitelnost tvrzení AI (5), nový princip čerstvého kontextu (11); dva režimy revize.
 - Role: délka vlákna, předávací poznámka, oponentura v novém chatu.
 - Den 0: AI revize jako povinný check, do 7 dní náhrada checklistem.

@@ -1,10 +1,10 @@
-# PRCAT – Process with Review, Controls, Adoption and Traceability
+# MOST – Measured Oversight with Structured Traceability
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 1.4, **PŘIJATO** vlastníkem 2026-12-01. Anglická verze: `README.md`.
+> Stav tohoto README: verze 1.5.0, **PŘIJATO** vlastníkem 2026-12-02. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 
-PRCAT je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
+MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
 ## Pro koho je
 - Jeden vlastník nebo malý tým, AI agenti píšou většinu změn, repozitář na GitHubu (ideálně veřejný), CI v GitHub Actions.
@@ -15,19 +15,22 @@ PRCAT je praktická metodika pro vývoj software, kde kód, testy a dokumentaci 
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
 2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
 3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“.
+4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
+
+**Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`.
 
 ## Soubory
 | Soubor | Obsah |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.4.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v1.4.md` | anglická verze se stejnou strukturou |
+| `metodika-ai-assisted-vyvoje-v1.5.md` | česká verze (text pro AI kontext) |
+| `ai-assisted-development-methodology-v1.5.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
 | `archive/` | předchozí verze beze změny |
 
 Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich požadované chování.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/prcat](https://github.com/xomtra/prcat) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
 
 ---
 
