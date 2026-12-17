@@ -4,7 +4,7 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
-## Verze 2.0.0 (návrh, 2.0.0-draft.2)
+## Verze 2.0.0 (návrh, 2.0.0-draft.3)
 Viz kap. 18 textu verze 2.0.0. MAJOR: obecné jádro a profily P1–P5 podle vlastnosti produktu (nová 4.7, značky v textu, kontrola značek v CI repozitáře); zrušeno pravidlo „export a import dat jako funkce produktu“ (kap. 9); dále převzetí verdiktu AI revize, AI výstupy jako zásady a ADR projektu, kontroly proti aktuální base, povinné checky z efektivních pravidel, C u adopčního záznamu, kontrola dílčích návrhů, historická ADR a jádro při upgradu, jednotka pravidla, zadání oponenta. Repozitář: skript `scripts/check_profiles.py` s testy a workflow `profiles`.
 
 ## Verze 1.6.0 (2026-12-02)

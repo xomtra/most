@@ -4,7 +4,7 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
-## Version 2.0.0 (proposal, 2.0.0-draft.2)
+## Version 2.0.0 (proposal, 2.0.0-draft.3)
 See section 18 of the version 2.0.0 text. MAJOR: a general core and profiles P1–P5 by product property (new 4.7, tags in the text, a tag check in the repository's CI); the rule "data export and import as a product feature" removed (section 9); also taking over an AI review verdict, AI output as principles plus a project ADR, checks against the current base, required checks from the effective rules, C for an adoption record, a check of partial proposals, historical ADRs and the core during an upgrade, the unit of a rule, the reviewer brief. Repository: the script `scripts/check_profiles.py` with tests and the `profiles` workflow.
 
 ## Version 1.6.0 (2026-12-02)
