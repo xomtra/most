@@ -4,7 +4,7 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 2.0.0 (wording 2.0.0-draft.3), a **PROPOSAL** until the owner's explicit "yes"; the latest accepted version is 1.6.0 (tag `v1.6.0`). The SWOT reflects the state as of 2026-12-02 and assesses the 1.5 series; the 1.6.0 and 2.0.0 changes (section 18) do not alter it, because there is no practice with them yet: no project has adopted version 2.0.0 so far. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+> Status of this README: version 2.0.0, **ACCEPTED** by the owner on 2026-12-17 (tag `v2.0.0`). The SWOT reflects the state as of 2026-12-02 and assesses the 1.5 series; the 1.6.0 and 2.0.0 changes (section 18) do not alter it, because there is no practice with them yet: no project has adopted version 2.0.0 so far. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
 
 MOST is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. From version 2.0.0 it has a general core that applies to every project, and profiles P1–P5 with rules only for a product with a particular property: installed at the user's site, analytical output, user sign-in, a public website, a public project (section 4.7). It grew out of practice on one real open-source project and repeated independent review.
 
@@ -17,7 +17,7 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 1. Read the introduction, the glossary, section 1 (principles) and 5.6 (minimal mode).
 2. Paste the text of section 17.1 into the project instructions and work through the Day 0 checklist (section 16.1, first part).
 3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date". For each profile, state "applies" or "does not apply, because the product does not have the property" (section 4.7).
-4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). While 2.0.0 is a proposal, pin the latest accepted version 1.6.0 (tag `v1.6.0`); the 2.0.0 text will be available under the tag `v2.0.0` only once it is accepted. Take a newer version only after a gap analysis and with the owner's consent.
+4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). The current version is 2.0.0 (tag `v2.0.0`). Take a newer version only after a gap analysis and with the owner's consent.
 
 **For existing users (up to 1.4, without a pin):** your pinned version is the last version you have an adoption record for. Record it in your instructions before you start reading the text from `main` (section 14.2). Every version can be found by its `vX.Y.Z` tag. Moving from the 1.x series to 2.0.0 is MAJOR: the adoption record states the profiles that apply and converts the statuses as described in section 18 (the "Conversion" paragraph).
 

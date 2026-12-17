@@ -4,7 +4,7 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 2.0.0 (znění 2.0.0-draft.3), **NÁVRH** do výslovného „ano“ vlastníka; poslední přijatá verze je 1.6.0 (tag `v1.6.0`). SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 a 2.0.0 (kap. 18) na něm nic nemění, protože s nimi zatím není praxe: žádný projekt verzi 2.0.0 zatím neadoptoval. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 2.0.0, **PŘIJATO** vlastníkem 2026-12-17 (tag `v2.0.0`). SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 a 2.0.0 (kap. 18) na něm nic nemění, protože s nimi zatím není praxe: žádný projekt verzi 2.0.0 zatím neadoptoval. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 
 MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Od verze 2.0.0 má obecné jádro, které platí pro každý projekt, a profily P1–P5 s pravidly jen pro produkt s určitou vlastností: instalace u uživatele, analytický výstup, přihlášení uživatelů, veřejný web, veřejný projekt (kap. 4.7). Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
@@ -17,7 +17,7 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
 2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
 3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“. U každého profilu uveďte „platí“, nebo „neplatí, protože produkt vlastnost nemá“ (kap. 4.7).
-4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Dokud je 2.0.0 návrh, připněte poslední přijatou verzi 1.6.0 (tag `v1.6.0`); text 2.0.0 bude k dispozici pod tagem `v2.0.0` až po přijetí. Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
+4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.0.0 (tag `v2.0.0`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
 
 **Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`. Přechod z řady 1.x na 2.0.0 je MAJOR: adopční záznam uvede platné profily a převod stavů podle kap. 18 (odstavec „Převod“).
 
