@@ -54,7 +54,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo
 
 **Changes from the assessment as of 2026-12-01:** W1 and W8 weakened (the 1.3 and 1.4 mechanisms now run in required checks), new records added to S2, S6 and T3, W4 persists (the share of analytics PRs fell, the release pace calmed down), W2 and W6 strengthened (1.5 added duties and text), new S8 (traceable versions) and W10 (mechanisms are code that fails).
 
-**Changes from the assessment as of 2026-12-02:** W4 strengthened (the share of analytics PRs fell further), W5 and W8 updated with new measurements (review runs, green staging for four releases), W6 adjusted (the text keeps growing, but profiles separate what does not concern a project), W9 and T6 weakened (the subtitle and rules no longer tie the methodology to Cloudflare and one type of product), O5 partly taken up (the 2.0.0 profiles), S8 updated with a MAJOR version.
+**Changes from the assessment as of 2026-12-02:** W4 strengthened (the share of analytics PRs fell further), W5 and W8 updated with new measurements (review runs, green staging for four releases), W6 adjusted (the text keeps growing, but profiles separate what does not concern a project), W9 and T6 clarified (the subtitle and rules no longer tie the methodology to Cloudflare and one type of product; ratings unchanged, the effect of profiles is not documented yet), O5 partly taken up (the 2.0.0 profiles), S8 updated with a MAJOR version.
 
 ### Strengths (S)
 | # | Strength | Evidence | Impact |
@@ -99,7 +99,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo
 | T3 | **Attack on the AI pipeline:** prompt injection from public issues, PRs and comments read by agents with write access; the bot account and the review key as targets; a spoofed required check. Documented: a job in another workflow with the same name can report a required check; the new check detects this only when it runs itself, the repository ruleset does not prevent it, and the risk is accepted with a point on the owner's checklist. | M | H |
 | T4 | **Leak of internal details** when project artefacts are published. | M | H |
 | T5 | **A single model provider and platform:** a change in price, availability, model or rulesets breaks mechanisms or the budget. | M | M |
-| T6 | **Misuse without context:** adopting the whole methodology at once without minimal mode overwhelms a new project; profiles reduce the number of rules that do not concern a project, but not the length of the text (W6). | L | M |
+| T6 | **Misuse without context:** adopting the whole methodology at once without minimal mode overwhelms a new project; profiles may reduce the number of rules that do not concern a project (O), but not the length of the text (W6). | M | M |
 | T7 | **Model pace outruns verification:** pressure to release faster than gates and reviews can keep up. | M | M |
 | T8 | **Legal uncertainty** about authorship and licensing of AI-generated text and code; provider terms. | L | M |
 

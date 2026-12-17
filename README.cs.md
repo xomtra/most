@@ -54,7 +54,7 @@ Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/ze
 
 **Posun proti hodnocení k 2026-12-01:** W1 a W8 oslabeny (mechanismy 1.3 a 1.4 už běží v povinných checcích), S2, S6 a T3 doplněny o nové záznamy, W4 trvá (podíl PR na analýzy klesl, tempo vydávání se zklidnilo), W2 a W6 zesíleny (1.5 přidala povinnosti a text), nově S8 (dohledatelné verze) a W10 (mechanismy jsou kód, který selhává).
 
-**Posun proti hodnocení k 2026-12-02:** W4 zesílena (podíl PR na analýzy dál klesl), W5 a W8 doplněny o nová měření (běhy revize, zelený staging čtyř vydání), W6 upravena (text dál roste, ale profily oddělují, co se projektu netýká), W9 a T6 oslabeny (podtitul a pravidla už neváží metodiku na Cloudflare a jeden typ produktu), O5 částečně využita (profily 2.0.0), S8 doplněna o MAJOR verzi.
+**Posun proti hodnocení k 2026-12-02:** W4 zesílena (podíl PR na analýzy dál klesl), W5 a W8 doplněny o nová měření (běhy revize, zelený staging čtyř vydání), W6 upravena (text dál roste, ale profily oddělují, co se projektu netýká), W9 a T6 upřesněny (podtitul a pravidla už neváží metodiku na Cloudflare a jeden typ produktu; hodnocení beze změny, účinek profilů zatím není doložen), O5 částečně využita (profily 2.0.0), S8 doplněna o MAJOR verzi.
 
 ### Silné stránky (S)
 | # | Silná stránka | Důkaz | Dopad |
@@ -99,7 +99,7 @@ Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/ze
 | T3 | **Útok na AI pipeline:** prompt injection z veřejných issue, PR a komentářů čtených agenty s právem zápisu; účet bota a klíč revize jako cíl; podvržený povinný check. Doloženo: povinný check lze vykázat jobem jiného workflow se stejným názvem; nový check to odhalí jen tehdy, když sám běží; ruleset repozitáře tomu nezabrání a riziko je přijaté s bodem v checklistu vlastníka. | S | V |
 | T4 | **Únik interních údajů** při zveřejnění projektových artefaktů. | S | V |
 | T5 | **Jeden poskytovatel modelu a platforma:** změna ceny, dostupnosti, modelu nebo rulesetů rozbije mechanismy nebo rozpočet. | S | S |
-| T6 | **Chybné použití bez kontextu:** převzetí celé metodiky najednou bez minimálního režimu zahltí nový projekt; profily snižují počet pravidel, která se projektu netýkají, ale ne délku textu (W6). | N | S |
+| T6 | **Chybné použití bez kontextu:** převzetí celé metodiky najednou bez minimálního režimu zahltí nový projekt; profily mohou snížit počet pravidel, která se projektu netýkají (O), délku textu ne (W6). | S | S |
 | T7 | **Tempo modelu předbíhá ověřování:** tlak vydávat rychleji, než stíhají brány a revize. | S | S |
 | T8 | **Právní nejistota** autorství a licence textu a kódu generovaného AI; podmínky poskytovatele. | N | S |
 
