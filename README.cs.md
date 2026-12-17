@@ -4,34 +4,37 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 1.6.0, **PŘIJATO** vlastníkem 2026-12-02. SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 (kap. 18) na něm nic nemění, protože s nimi zatím není praxe. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 2.0.0, **PŘIJATO** vlastníkem 2026-12-17 (tag `v2.0.0`). SWOT je ke stavu 2026-12-02 a hodnotí řadu 1.5; změny 1.6.0 a 2.0.0 (kap. 18) na něm nic nemění, protože s nimi zatím není praxe: žádný projekt verzi 2.0.0 zatím neadoptoval. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 
-MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
+MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Od verze 2.0.0 má obecné jádro, které platí pro každý projekt, a profily P1–P5 s pravidly jen pro produkt s určitou vlastností: instalace u uživatele, analytický výstup, přihlášení uživatelů, veřejný web, veřejný projekt (kap. 4.7). Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
 ## Pro koho je
 - Jeden vlastník nebo malý tým, AI agenti píšou většinu změn, repozitář na GitHubu (ideálně veřejný), CI v GitHub Actions.
-- Produkty, kde záleží na bezpečnosti, upgradu a pravdivé komunikaci (self-hosted software, datové platformy, nástroje pro uživatele).
+- Produkty, kde záleží na bezpečnosti, upgradu a pravdivé komunikaci (self-hosted software, datové platformy, nástroje pro uživatele). Díky profilům ji lze od verze 2.0.0 použít i pro jiné typy produktů (např. SaaS, knihovna, CLI); praxi s nimi zatím nemá.
 - Méně vhodná pro velké týmy s vlastním procesem a lidskými revizory, pro jednorázové prototypy a pro projekty bez verzovaných dat.
 
 ## Jak začít
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
 2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
-3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“.
-4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
+3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“. U každého profilu uveďte „platí“, nebo „neplatí, protože produkt vlastnost nemá“ (kap. 4.7).
+4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.0.0 (tag `v2.0.0`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
 
-**Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`.
+**Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`. Přechod z řady 1.x na 2.0.0 je MAJOR: adopční záznam uvede platné profily a převod stavů podle kap. 18 (odstavec „Převod“).
 
 ## Soubory
 | Soubor | Obsah |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v1.6.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v1.6.md` | anglická verze se stejnou strukturou |
+| `metodika-ai-assisted-vyvoje-v2.0.md` | česká verze (text pro AI kontext) |
+| `ai-assisted-development-methodology-v2.0.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
 | `archive/` | předchozí verze beze změny |
 | `LICENSE` | licence CC BY 4.0 |
 | `CITATION.cff` | údaje pro citaci metodiky |
+| `scripts/check_profiles.py` | kontrola značek profilů `[P1]`–`[P5]` v CZ a EN proti výčtu v kap. 4.7 |
+| `tests/` | negativní testy kontroly značek |
+| `.github/workflows/profiles.yml` | workflow, které kontrolu značek a její testy spouští u každého PR |
 
-Skripty a checky, které text jmenuje, nejsou součástí; text popisuje jejich požadované chování.
+Skripty a checky, které text metodiky jmenuje, v repozitáři nejsou; text popisuje jejich požadované chování. Kontrola značek je infrastruktura repozitáře metodiky, ne součást metodiky.
 
 ## Licence
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
@@ -47,7 +50,7 @@ Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/ze
 
 **Jak je hodnoceno:** druh důkazu **M** = změřeno (běh, počet z API), **D** = doloženo záznamem (stav repa, PR, rozhodnutí), **P** = pozorování z praxe bez záznamu, **O** = odhad nebo úsudek. Dopad na cíl metodiky (bezpečný a udržitelný vývoj s AI): **V** vysoký, **S** střední, **N** nízký. U příležitostí a hrozeb i pravděpodobnost (V/S/N). Položky v kvadrantu jsou seřazené podle dopadu.
 
-**Omezení hodnocení:** jeden projekt, jeden vlastník, jedenáct dní (2026-11-22 až 12-02), před betou, bez kontrolní skupiny. Mechanismy verzí 1.3 a 1.4 běží v CI nejvýš dva dny, jejich účinek tedy zatím ukazuje jen několik PR; mechanismy 1.5 v CI zatím neběží (W1). Autor, revizor, tester i většina oponentur byly stejná rodina modelů. Původní analýzu (k 2026-12-01, verze 1.4) připravila AI, která metodiku spoluvytvářela, a posoudili ji dva AI oponenti (jeden jiné rodiny). Tuto aktualizaci připravila stejná rodina modelů bez nové oponentury; věcnou správnost proti záznamům projektu zkontrolovala jiná relace. Hodnocení je podklad, rozhoduje vlastník. Platí pro řadu 1.5.
+**Omezení hodnocení:** jeden projekt, jeden vlastník, jedenáct dní (2026-11-22 až 12-02), před betou, bez kontrolní skupiny. Mechanismy verzí 1.3 a 1.4 běží v CI nejvýš dva dny, jejich účinek tedy zatím ukazuje jen několik PR; mechanismy 1.5 v CI zatím neběží (W1). Autor, revizor, tester i většina oponentur byly stejná rodina modelů. Původní analýzu (k 2026-12-01, verze 1.4) připravila AI, která metodiku spoluvytvářela, a posoudili ji dva AI oponenti (jeden jiné rodiny). Tuto aktualizaci připravila stejná rodina modelů bez nové oponentury; věcnou správnost proti záznamům projektu zkontrolovala jiná relace. Hodnocení je podklad, rozhoduje vlastník. Platí pro řadu 1.5. Profily verze 2.0.0 míří na W6, W9, O5 a T6; jejich účinek zatím není doložen, proto se hodnocení nemění.
 
 **Posun proti hodnocení k 2026-12-01:** W1 a W8 oslabeny (mechanismy 1.3 a 1.4 už běží v povinných checcích), S2, S6 a T3 doplněny o nové záznamy, W4 trvá (podíl PR na analýzy klesl, tempo vydávání se zklidnilo), W2 a W6 zesíleny (1.5 přidala povinnosti a text), nově S8 (dohledatelné verze) a W10 (mechanismy jsou kód, který selhává).
 
