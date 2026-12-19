@@ -1,0 +1,117 @@
+name: "Podnět ke změně metodiky / Methodology change proposal"
+description: "Podnět z praxe projektu, který MOST používá (MOST 14.1, 14.5, 17.15). / A proposal from a project that uses MOST (sections 14.1, 14.5, 17.15)."
+title: "Podnět: "
+labels: ["podnet", "stav:novy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Zranitelnosti a vady pravidel s bezpečnostním dopadem sem nepatří.** Hlaste je neveřejně podle [SECURITY.md](https://github.com/xomtra/most/blob/main/SECURITY.md).
+        Repozitář je veřejný a účet autora issue je vidět; anonymní je jen text. Nepište nic interního (adresy, hostname, identity, neveřejné nálezy, posudky, podklady) a neodkazujte na vlákna, PR ani záznamy neveřejného projektu. Kdo chce skrýt zdroj, použije SECURITY.md. Založení issue schvaluje vlastník zdrojového projektu včetně přesného znění (MOST 14.1).
+
+        **Vulnerabilities and rule flaws with a security impact do not belong here.** Report them privately as set out in SECURITY.md. This repository is public and the author's account is visible; only the text is anonymous. Post nothing internal and no links to threads, PRs or records of a non-public project.
+  - type: input
+    id: zdroj
+    attributes:
+      label: "Zdrojový projekt / Source project"
+      description: "Výchozí „adoptující projekt“; jméno jen se souhlasem vlastníka projektu. / Default \"an adopting project\"; a name only with the project owner's consent."
+      value: "adoptující projekt / an adopting project"
+    validations:
+      required: true
+  - type: input
+    id: verze
+    attributes:
+      label: "Verze MOST (připnutá; při upgradu i cílová) / MOST version (pinned; for an upgrade also the target)"
+      placeholder: "2.1.0 (tag v2.1.0)"
+    validations:
+      required: true
+  - type: dropdown
+    id: spoustec
+    attributes:
+      label: "Spouštěč (MOST 14.5) / Trigger"
+      options:
+        - "SP1 uzavření vlákna / thread closed"
+        - "SP2 práh metriky / metric threshold"
+        - "SP3 analýza nesouladu při upgradu / gap analysis during an upgrade"
+        - "SP4 brána nebo oponentura / gate or review"
+        - "SP5 výjimka nebo obejití / exception or workaround"
+        - "SP6 ruční krok / manual step"
+        - "SP7 selhání po merge nebo vydání / failure after merge or release"
+        - "SP8 opakované selhání checku nebo skriptu metodiky / repeated failure of a methodology check or script"
+        - "bez spouštěče (projekt bez 14.5) / no trigger (project without 14.5)"
+    validations:
+      required: true
+  - type: dropdown
+    id: situace
+    attributes:
+      label: "Proč měnit (MOST 14.1, Kdy navrhnout změnu) / Why"
+      options:
+        - "1 Opakovaný problém (více vláken nebo PR) / Recurring problem"
+        - "2 Nový antivzor / New anti-pattern"
+        - "3 Změna nástrojů nebo omezení / Tooling change"
+        - "4 Po oponentuře nebo bráně / After a review or gate"
+        - "5 Podnět vlastníka / Owner's request"
+    validations:
+      required: true
+  - type: input
+    id: pravidlo
+    attributes:
+      label: "Pravidlo a profily / Rule and profiles"
+      description: "Jednotka podle 14.1 (např. „6.1 bod 4“), nebo „chybí“ + nejbližší kapitola. / A unit under 14.1, or \"missing\" + nearest section."
+      placeholder: "6.1 bod 4; profil P1"
+    validations:
+      required: true
+  - type: dropdown
+    id: druh
+    attributes:
+      label: "Druh (MOST 17.15) / Kind"
+      options:
+        - "a zdrželo / slowed down"
+        - "b chybí / missing"
+        - "c nejasné, jen s výkladem / unclear"
+        - "d rozpor / contradiction"
+        - "e zafungovalo / worked"
+        - "f ruční krok / manual step"
+        - "g kandidát na odstranění (zastaralé, redundantní, zbytečné, bezpředmětné) / candidate for removal"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problém a náklad / Problem and cost"
+      description: "Co se stalo (1–3 věty), náklad (čas, kola revize, PR navíc) a co pravidlo chrání („nevím“ je platná odpověď)."
+    validations:
+      required: true
+  - type: textarea
+    id: dukaz
+    attributes:
+      label: "Důkaz / Evidence"
+      description: "Typ M/D/P/O (17.15) a veřejný odkaz (repo#PR, commit, běh CI), nebo „neveřejný, v projektu“. Do filtru 14.5 musí být aspoň jeden M nebo D. Jednorázový problém, který jde vyřešit v projektu, není podnět (14.1 Co ne)."
+    validations:
+      required: true
+  - type: input
+    id: zaznamy
+    attributes:
+      label: "Záznamy a počet nezávislých zdrojů / Records and number of independent sources"
+      description: "ID záznamů deníku tření (T-…) bez odkazů do neveřejného projektu; u zmírnění i záznamy „zafungovalo“. / Friction record IDs, no links into a non-public project."
+      placeholder: "T-20270115-…-1, T-20270203-…-2 · 2 zdroje"
+  - type: textarea
+    id: navrh
+    attributes:
+      label: "Navrhovaná změna / Proposed change"
+    validations:
+      required: true
+  - type: textarea
+    id: dopad
+    attributes:
+      label: "Dopad na vlastníka a rychlost vývoje; alternativy / Owner burden, speed, alternatives"
+      description: "U zmírnění, zrušení nebo automatizace body 1–4 z MOST 14.1 (Zmírnění, odstranění a automatizace)."
+  - type: dropdown
+    id: uroven
+    attributes:
+      label: "Odhad úrovně (rozhodne vlastník) / Estimated level (owner decides)"
+      options:
+        - "nevím / unknown"
+        - "PATCH (beze změny významu)"
+        - "MINOR"
+        - "MAJOR"

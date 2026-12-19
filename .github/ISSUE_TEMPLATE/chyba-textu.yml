@@ -1,0 +1,23 @@
+name: "Chyba v textu / Text error"
+description: "Překlep, nefunkční odkaz nebo nesoulad CZ/EN beze změny pravidla (kandidát na PATCH). / Typo, broken link or CZ/EN mismatch."
+title: "Text: "
+labels: ["chyba-textu", "stav:novy"]
+body:
+  - type: input
+    id: verze
+    attributes:
+      label: "Verze a soubor / Version and file"
+      placeholder: "2.1.0 · metodika-ai-assisted-vyvoje-v2.1.md"
+    validations:
+      required: true
+  - type: textarea
+    id: misto
+    attributes:
+      label: "Místo a současné znění / Location and current text"
+      description: "Kapitola, řádek, citace (CZ i EN, pokud jde o nesoulad)."
+    validations:
+      required: true
+  - type: textarea
+    id: oprava
+    attributes:
+      label: "Navrhovaná oprava / Proposed fix"
