@@ -49,7 +49,7 @@ The scripts and checks the methodology text names are not in the repository; the
 - Text errors without a rule change: the "Text error" template.
 
 ## Citation
-Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
+Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). DOI of version 2.1.0: [doi:10.5281/zenodo.25431173](https://doi.org/10.5281/zenodo.25431173). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
 
 ---
 
