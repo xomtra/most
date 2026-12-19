@@ -4,7 +4,7 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
-## Verze 2.1.0 (návrh, 2.1.0-draft.2, 2026-12-19)
+## Verze 2.1.0 (návrh, 2.1.0-draft.3, 2026-12-19)
 Viz kap. 18 textu verze 2.1. MINOR: smyčka zlepšování (14.5, deník tření 17.15, spouštěče, filtr, kanály, převod podnětů mezi verzemi), řídicí kritérium změn, podmínky zveřejnění podnětu, kritérium pro zmírnění, odstranění a automatizaci, bilance a měkký rozpočet, úklidová revize a odstraňování pravidel (14.1). Repozitář: `SECURITY.md` (neveřejný kanál) a šablony issue (podnět, chyba textu); verzi nemění. Nepřijato.
 
 ## Verze 2.0.0 (2026-12-17)

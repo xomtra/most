@@ -4,7 +4,7 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
-## Version 2.1.0 (draft, 2.1.0-draft.2, 2026-12-19)
+## Version 2.1.0 (draft, 2.1.0-draft.3, 2026-12-19)
 See section 18 of the version 2.1 text. MINOR: improvement loop (14.5, friction log 17.15, triggers, filter, channels, mapping proposals between versions), governing criterion for changes, conditions for publishing a proposal, criterion for relaxing, removing and automating, balance and soft budget, clean-up review and removal of rules (14.1). Repository: `SECURITY.md` (private channel) and issue templates (proposal, text error); these do not change the version. Not accepted.
 
 ## Version 2.0.0 (2026-12-17)
