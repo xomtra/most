@@ -37,7 +37,12 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 Skripty a checky, které text metodiky jmenuje, v repozitáři nejsou; text popisuje jejich požadované chování. Kontrola značek je infrastruktura repozitáře metodiky, ne součást metodiky.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj: [github.com/xomtra/most](https://github.com/xomtra/most).
+
+## Zpětná vazba a bezpečnost
+- **Podněty ke změně metodiky** z projektů, které MOST používají (i z externích): issue šablonou „Podnět ke změně metodiky“ (formát záznamu MOST 17.15, postup 14.5). Repozitář je veřejný a účet autora issue je vidět; nic interního sem nepatří.
+- **Neveřejně** (vada pravidla s bezpečnostním dopadem, podnět se skrytým zdrojem): e-mail na info@xomtra.com podle [`SECURITY.md`](SECURITY.md). Zranitelnosti produktů sem nepatří.
+- Chyby v textu beze změny pravidla: šablona „Chyba v textu“.
 
 ## Citace
 Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).

@@ -37,7 +37,12 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 The scripts and checks the methodology text names are not in the repository; the text describes the behaviour they must have. The tag check is infrastructure of the methodology repository, not part of the methodology.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source: [github.com/xomtra/most](https://github.com/xomtra/most).
+
+## Feedback and security
+- **Proposals to change the methodology** from projects that use MOST (external ones included): an issue with the "Methodology change proposal" template (record format MOST 17.15, procedure 14.5). The repository is public and the issue author's account is visible; nothing internal belongs here.
+- **Privately** (a rule flaw with a security impact, a proposal with a hidden source): email info@xomtra.com as set out in [`SECURITY.md`](SECURITY.md). Product vulnerabilities do not belong here.
+- Text errors without a rule change: the "Text error" template.
 
 ## Citation
 Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
