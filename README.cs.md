@@ -51,7 +51,7 @@ Skripty a checky, které text metodiky jmenuje, v repozitáři nejsou; text popi
 - Chyby v textu beze změny pravidla: šablona „Chyba v textu“.
 
 ## Citace
-Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). DOI verze 2.1.0: [doi:10.5281/zenodo.25431173](https://doi.org/10.5281/zenodo.25431173). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).
+Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). DOI verze 2.2.0: [doi:10.5281/zenodo.25467688](https://doi.org/10.5281/zenodo.25467688); verze 2.1.0: [doi:10.5281/zenodo.25431173](https://doi.org/10.5281/zenodo.25431173). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).
 
 ---
 
