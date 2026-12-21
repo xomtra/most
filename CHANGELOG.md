@@ -4,6 +4,9 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
+## Verze 2.2.1 (2026-12-21, NÁVRH)
+PATCH: v tabulce 5.6 stojí značka `[P1]` ve dvou buňkách za tečkou věty, kterou pokrývá (4.7), CZ i EN; EN 7 sjednoceno s CZ (věta o merge testového PR před posledním commitem autora kódu samostatně za bodem 4). Význam pravidel beze změny.
+
 ## Verze 2.2.0 (2026-12-21)
 Viz kap. 18 textu verze 2.2. MINOR, úklidová revize podle 14.1: soulad s nevypnutelným jádrem (PR vláken otevírá účet bota; povinné schválení a revize změn CI vlastníkem bez varianty „bez bota“; vzdálený přístup na stroj vlastníka jen z ověřeného prostředí bez jeho přístupových údajů a podpisového klíče – 3.1, 3.2, 3.5, 6.1, 6.4, 16.1) a odstranění 12 redundantních opisů pravidel uvedených jinde (kap. 2, 4.2, 4.7, 9, 13.1, 14, 16.1). K odstranění neoznačena žádná jednotka pravidla. Velikost textu: CZ 27 046 slov (2.1.0: 27 026), EN 34 003 (2.1.0: 33 961). Přijato vlastníkem 2026-12-21.
 
