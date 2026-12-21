@@ -4,8 +4,8 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
-## Version 2.2.1 (2026-12-21, DRAFT)
-PATCH: in the 5.6 table the `[P1]` tag in two cells now follows the full stop of the sentence it covers (4.7), Czech and English; EN 7 aligned with CZ (the sentence on merging the test PR before the code author's last commit stands on its own after step 4). The meaning of the rules is unchanged.
+## Version 2.2.1 (2026-12-21)
+PATCH: in the 5.6 table the `[P1]` tag in two cells now follows the full stop of the sentence it covers (4.7), Czech and English; EN 7 aligned with CZ (the sentence on merging the test PR before the code author's last commit stands on its own after the sentence on the commit that removes a marker). The meaning of the rules is unchanged. Accepted by the owner on 2026-12-21.
 
 ## Version 2.2.0 (2026-12-21)
 See section 18 of the version 2.2 text. MINOR, clean-up review under 14.1: consistency with the core that cannot be switched off (thread PRs are opened by the bot account; mandatory approval and the owner's review of CI changes without a no-bot variant; remote access to the owner's machine only from a checked environment without the owner's credentials or signing key – 3.1, 3.2, 3.5, 6.1, 6.4, 16.1) and removal of 12 redundant restatements of rules stated elsewhere (sections 2, 4.2, 4.7, 9, 13.1, 14, 16.1). No rule unit marked for removal. Text size: CZ 27,046 words (2.1.0: 27,026), EN 34,003 (2.1.0: 33,961). Accepted by the owner on 2026-12-21.

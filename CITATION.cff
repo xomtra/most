@@ -13,7 +13,7 @@ authors:
   - family-names: "Dvořák"
     given-names: "Miroslav"
     orcid: "https://orcid.org/0009-0009-0207-5691"
-version: "2.2.0"
+version: "2.2.1"
 doi: "10.5281/zenodo.24760661"
 date-released: "2026-12-21"
 license: CC-BY-4.0
