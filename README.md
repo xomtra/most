@@ -26,10 +26,10 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 ## Files
 | File | Contents |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v2.1.md` | Czech version (the text for AI context) |
-| `ai-assisted-development-methodology-v2.1.md` | English version with the same structure |
+| `metodika-ai-assisted-vyvoje-v2.2.md` | Czech version (the text for AI context) |
+| `ai-assisted-development-methodology-v2.2.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
-| `archive/` | earlier versions, unchanged (Czech 1.0–2.0, English 1.1–2.0) |
+| `archive/` | earlier versions, unchanged (Czech 1.0–2.1, English 1.1–2.1) |
 | `LICENSE` | CC BY 4.0 licence |
 | `CITATION.cff` | citation data for the methodology |
 | `SECURITY.md` | private reports: rule flaws with a security impact and proposals that should not be public |

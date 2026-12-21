@@ -4,6 +4,9 @@ History of MOST methodology versions (called PRCAT up to version 1.4.0, before t
 
 From version 1.5.0, versions are numbered MAJOR.MINOR.PATCH (section 14.1); versions 1.0–1.4 correspond to 1.0.0–1.4.0.
 
+## Version 2.2.0 (draft 2.2.0-draft.1, 2026-12-21)
+See section 18 of the version 2.2 text. MINOR, clean-up review under 14.1: consistency with the non-waivable core (thread PRs are opened by the bot account; mandatory approval and the owner's review of CI changes without a no-bot variant – 3.1, 3.2, 6.1, 6.4, 16.1) and removal of 12 redundant restatements of rules stated elsewhere (sections 2, 4.2, 4.7, 9, 13.1, 14, 16.1). No rule unit marked for removal. Text shorter by 173 words (CZ) and 234 words (EN). Draft, not accepted.
+
 ## Version 2.1.0 (2026-12-19)
 See section 18 of the version 2.1 text. MINOR: improvement loop (14.5, friction log 17.15, triggers, filter, channels, mapping proposals between versions), governing criterion for changes, conditions for publishing a proposal, criterion for relaxing, removing and automating, balance and soft budget, clean-up review and removal of rules (14.1). Repository: `SECURITY.md` (private channel) and issue templates (proposal, text error); these do not change the version. Accepted by the owner on 2026-12-19.
 

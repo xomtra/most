@@ -26,10 +26,10 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 ## Soubory
 | Soubor | Obsah |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v2.1.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v2.1.md` | anglická verze se stejnou strukturou |
+| `metodika-ai-assisted-vyvoje-v2.2.md` | česká verze (text pro AI kontext) |
+| `ai-assisted-development-methodology-v2.2.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
-| `archive/` | předchozí verze beze změny (česky 1.0–2.0, anglicky 1.1–2.0) |
+| `archive/` | předchozí verze beze změny (česky 1.0–2.1, anglicky 1.1–2.1) |
 | `LICENSE` | licence CC BY 4.0 |
 | `CITATION.cff` | údaje pro citaci metodiky |
 | `SECURITY.md` | neveřejná hlášení: vady pravidel s bezpečnostním dopadem a podněty, které nemají být veřejné |
