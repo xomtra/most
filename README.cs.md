@@ -4,7 +4,7 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 2.2.0, **PŘIJATO** vlastníkem 2026-12-21 (tag `v2.2.0`). Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 2.2.1, **PŘIJATO** vlastníkem 2026-12-21 (tag `v2.2.1`). Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
 >
 > SWOT je ke stavu 2026-12-17: hodnotí praxi projektu na verzi 1.6.0 a text 2.0.0 (kap. 18) tak, jak je napsán. Změny 2.1.0 a 2.2.0 (kap. 18 každé verze) hodnocení nemění, protože jejich účinek zatím není doložen praxí. Verze 2.1.0 se dotýká W2 (nové povinnosti vlastníka metodiky: výběr podnětů, schválení jejich přesného znění, neveřejný kanál), W6 (bilance pravidel a měkký rozpočet velikosti v kap. 14.1), W7 a O3 (kanál zpětné vazby: smyčka zlepšování v kap. 14.5, šablony issue a `SECURITY.md`; ke dni 2026-12-21 má repozitář 18 issue, všechna se štítkem `podnet` a založená účtem bota projektu, žádné zvenku) a T3 a T4 (obsah issue je nedůvěryhodný vstup; podmínky zveřejnění podnětu). Verze 2.2.0 se dotýká S1 (povinné schválení PR platí vždy, kap. 3.2), T3 (vzdálený přístup agenta na stroj vlastníka jen z prostředí, kde agent nedosáhne na přístupové údaje ani podpisový klíč vlastníka, kap. 3.5) a W6 (úklidová revize odstranila 12 opisů; český text má 27 046 slov a 1 130 řádků proti 27 026 a 1 141 ve 2.1.0 a 24 696 a 1 062 ve 2.0.0).
 
@@ -19,7 +19,7 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
 2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
 3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“. U každého profilu uveďte „platí“, nebo „neplatí, protože produkt vlastnost nemá“ (kap. 4.7). Smyčku zlepšování (kap. 14.5) smíte označit „neadoptováno“ s důvodem; podmínky zveřejnění podnětu (kap. 14.1) platí i tak.
-4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.2.0 (tag `v2.2.0`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
+4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.2.1 (tag `v2.2.1`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
 
 **Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`. Přechod z řady 1.x na řadu 2.x je MAJOR: adopční záznam uvede platné profily a převod stavů podle kap. 18 verze 2.0.0 (`archive/`, odstavec „Převod“). Přechody uvnitř řady 2.x (2.0.0 → 2.1.0 → 2.2.0) jsou MINOR: adopční záznam pokryje jen položky z odstavce „Převod“ v kap. 18 každé přeskočené verze (starší verze v `archive/`); analýza nesouladu zahrne kap. 18 všech přeskočených verzí (kap. 14.2). Při přechodu na 2.2.0 zapne projekt s botem bez povinného schválení toto schválení jako migraci rulesetu (kap. 3.2) a vzdálený přístup agenta na stroj vlastníka použije až po ověření, že agent nedosáhne na přístupové údaje ani podpisový klíč vlastníka (kap. 3.5).
 
