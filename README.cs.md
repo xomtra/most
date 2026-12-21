@@ -4,32 +4,38 @@
 
 **Metodika pro AI-assisted vývoj, kde člověk rozhoduje a AI připravuje.**
 
-> Stav tohoto README: verze 2.0.0, **PŘIJATO** vlastníkem 2026-12-17 (tag `v2.0.0`). SWOT je ke stavu 2026-12-17: praxi hodnotí podle projektu na verzi 1.6.0, text 2.0.0 (kap. 18) podle znění, protože verzi 2.0.0 zatím žádný projekt neadoptoval. Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+> Stav tohoto README: verze 2.2.0, **PŘIJATO** vlastníkem 2026-12-21 (tag `v2.2.0`). Verze se číslují MAJOR.MINOR.PATCH (kap. 14.1). Anglická verze: `README.md`.
+>
+> SWOT je ke stavu 2026-12-17: hodnotí praxi projektu na verzi 1.6.0 a text 2.0.0 (kap. 18) tak, jak je napsán. Změny 2.1.0 a 2.2.0 (kap. 18 každé verze) hodnocení nemění, protože jejich účinek zatím není doložen praxí. Verze 2.1.0 se dotýká W2 (nové povinnosti vlastníka metodiky: výběr podnětů, schválení jejich přesného znění, neveřejný kanál), W6 (bilance pravidel a měkký rozpočet velikosti v kap. 14.1), W7 a O3 (kanál zpětné vazby: smyčka zlepšování v kap. 14.5, šablony issue a `SECURITY.md`; ke dni 2026-12-21 má repozitář 18 issue, všechna se štítkem `podnet` a založená účtem bota projektu, žádné zvenku) a T3 a T4 (obsah issue je nedůvěryhodný vstup; podmínky zveřejnění podnětu). Verze 2.2.0 se dotýká S1 (povinné schválení PR platí vždy, kap. 3.2), T3 (vzdálený přístup agenta na stroj vlastníka jen z prostředí, kde agent nedosáhne na přístupové údaje ani podpisový klíč vlastníka, kap. 3.5) a W6 (úklidová revize odstranila 12 opisů; český text má 27 046 slov a 1 130 řádků proti 27 026 a 1 141 ve 2.1.0 a 24 696 a 1 062 ve 2.0.0).
 
-MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Od verze 2.0.0 má obecné jádro, které platí pro každý projekt, a profily P1–P5 s pravidly jen pro produkt s určitou vlastností: instalace u uživatele, analytický výstup, přihlášení uživatelů, veřejný web, veřejný projekt (kap. 4.7). Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
+MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci píše převážně AI (Claude) a rozhoduje jeden vlastník produktu nebo malý tým. Popisuje role, nastavení GitHubu a CI, cyklus PR, nezávislou revizi, bezpečnost, migrace, vydávání, šablony a kontrolní seznamy. Od verze 2.0.0 má obecné jádro, které platí pro každý projekt, a profily P1–P5 s pravidly jen pro produkt s určitou vlastností: instalace u uživatele, analytický výstup, přihlášení uživatelů, veřejný web, veřejný projekt (kap. 4.7). Od verze 2.1.0 projekty zapisují tření s metodikou a podněty ke změně posílají zpět do tohoto repozitáře (smyčka zlepšování, kap. 14.5; viz Zpětná vazba a bezpečnost). Vznikla z praxe jednoho reálného open-source projektu a z opakované nezávislé oponentury.
 
 ## Pro koho je
-- Jeden vlastník nebo malý tým, AI agenti píšou většinu změn, repozitář na GitHubu (ideálně veřejný), CI v GitHub Actions.
+- Jeden vlastník nebo malý tým, AI agenti píšou většinu změn pod samostatným účtem bota (kap. 3.1), repozitář na GitHubu (ideálně veřejný), CI v GitHub Actions.
 - Produkty, kde záleží na bezpečnosti, upgradu a pravdivé komunikaci (self-hosted software, datové platformy, nástroje pro uživatele). Díky profilům ji lze od verze 2.0.0 použít i pro jiné typy produktů (např. SaaS, knihovna, CLI); praxi s nimi zatím nemá.
 - Méně vhodná pro velké týmy s vlastním procesem a lidskými revizory, pro jednorázové prototypy a pro projekty bez verzovaných dat.
 
 ## Jak začít
 1. Přečtěte úvod, pojmy, kap. 1 (principy) a 5.6 (minimální režim).
 2. Vložte text kap. 17.1 do instrukcí projektu a projděte kontrolní seznam Den 0 (kap. 16.1, první část).
-3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“. U každého profilu uveďte „platí“, nebo „neplatí, protože produkt vlastnost nemá“ (kap. 4.7).
-4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.0.0 (tag `v2.0.0`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
+3. Založte adopční záznam (kap. 14.1) jen v rozsahu minimálního režimu: výchozí stav pravidel je „platí“, mechanismy do Gate β zapište jako „ručně“ nebo „plán s termínem“. U každého profilu uveďte „platí“, nebo „neplatí, protože produkt vlastnost nemá“ (kap. 4.7). Smyčku zlepšování (kap. 14.5) smíte označit „neadoptováno“ s důvodem; podmínky zveřejnění podnětu (kap. 14.1) platí i tak.
+4. Připněte verzi: do instrukcí projektu zapište číslo a tag verze, podle které projekt jede (kap. 14.2). Aktuální verze je 2.2.0 (tag `v2.2.0`). Novější verzi převezměte až po analýze nesouladu a se souhlasem vlastníka.
 
-**Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`. Přechod z řady 1.x na 2.0.0 je MAJOR: adopční záznam uvede platné profily a převod stavů podle kap. 18 (odstavec „Převod“).
+**Pro stávající uživatele (do 1.4 bez připnutí):** za připnutou se považuje poslední verze, ke které máte adopční záznam. Zapište ji do instrukcí dřív, než začnete číst text z `main` (kap. 14.2). Každá verze je dohledatelná tagem `vX.Y.Z`. Přechod z řady 1.x na řadu 2.x je MAJOR: adopční záznam uvede platné profily a převod stavů podle kap. 18 verze 2.0.0 (`archive/`, odstavec „Převod“). Přechody uvnitř řady 2.x (2.0.0 → 2.1.0 → 2.2.0) jsou MINOR: adopční záznam pokryje jen položky z odstavce „Převod“ v kap. 18 každé přeskočené verze (starší verze v `archive/`); analýza nesouladu zahrne kap. 18 všech přeskočených verzí (kap. 14.2). Při přechodu na 2.2.0 zapne projekt s botem bez povinného schválení toto schválení jako migraci rulesetu (kap. 3.2) a vzdálený přístup agenta na stroj vlastníka použije až po ověření, že agent nedosáhne na přístupové údaje ani podpisový klíč vlastníka (kap. 3.5).
+
+**Upozornění k řadě 2.1** (kap. 14.2): 3.5 připouštěl vzdálený přístup agenta na stroj vlastníka i pro podpis, bez oddělení přístupových údajů a podpisového klíče vlastníka; opraveno v 2.2.0 (viz `CHANGELOG.md`).
 
 ## Soubory
 | Soubor | Obsah |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v2.0.md` | česká verze (text pro AI kontext) |
-| `ai-assisted-development-methodology-v2.0.md` | anglická verze se stejnou strukturou |
+| `metodika-ai-assisted-vyvoje-v2.2.md` | česká verze (text pro AI kontext) |
+| `ai-assisted-development-methodology-v2.2.md` | anglická verze se stejnou strukturou |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | historie změn starších verzí |
-| `archive/` | předchozí verze beze změny |
+| `archive/` | předchozí verze beze změny (česky 1.0–2.1, anglicky 1.1–2.1) |
 | `LICENSE` | licence CC BY 4.0 |
 | `CITATION.cff` | údaje pro citaci metodiky |
+| `SECURITY.md` | neveřejná hlášení: vady pravidel s bezpečnostním dopadem a podněty, které nemají být veřejné |
+| `.github/ISSUE_TEMPLATE/` | šablony issue: podnět ke změně metodiky, chyba v textu |
 | `scripts/check_profiles.py` | kontrola značek profilů `[P1]`–`[P5]` v CZ a EN proti výčtu v kap. 4.7 |
 | `tests/` | negativní testy kontroly značek |
 | `.github/workflows/profiles.yml` | workflow, které kontrolu značek a její testy spouští u každého PR |
@@ -37,10 +43,15 @@ MOST je praktická metodika pro vývoj software, kde kód, testy a dokumentaci p
 Skripty a checky, které text metodiky jmenuje, v repozitáři nejsou; text popisuje jejich požadované chování. Kontrola značek je infrastruktura repozitáře metodiky, ne součást metodiky.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj a zpětná vazba: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Text smíte sdílet a upravovat i pro komerční účely, pokud uvedete autora, odkaz na licenci a vyznačíte změny. Autor: Miroslav Dvořák. Text vznikl ve spolupráci s AI (Claude); poskytuje se bez záruky a nenahrazuje bezpečnostní audit. Zdroj: [github.com/xomtra/most](https://github.com/xomtra/most).
+
+## Zpětná vazba a bezpečnost
+- **Podněty ke změně metodiky** z projektů, které MOST používají (i z externích): issue šablonou „Podnět ke změně metodiky“ (formát záznamu MOST 17.15, postup 14.5). Repozitář je veřejný a účet autora issue je vidět; nic interního sem nepatří.
+- **Neveřejně** (vada pravidla s bezpečnostním dopadem, podnět se skrytým zdrojem): e-mail na info@xomtra.com podle [`SECURITY.md`](SECURITY.md). Zranitelnosti produktů sem nepatří.
+- Chyby v textu beze změny pravidla: šablona „Chyba v textu“.
 
 ## Citace
-Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).
+Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (DOI pro všechny verze; každá verze má na Zenodo i vlastní). DOI verze 2.2.0: [doi:10.5281/zenodo.25467688](https://doi.org/10.5281/zenodo.25467688); verze 2.1.0: [doi:10.5281/zenodo.25431173](https://doi.org/10.5281/zenodo.25431173). Údaje pro citaci jsou v `CITATION.cff` a GitHub je nabízí pod „Cite this repository“. Citujte verzi, kterou se váš projekt řídí (kap. 14.2).
 
 ---
 
@@ -50,7 +61,7 @@ Archivováno na Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/ze
 
 **Jak je hodnoceno:** druh důkazu **M** = změřeno (běh, počet z API), **D** = doloženo záznamem (stav repa, PR, rozhodnutí), **P** = pozorování z praxe bez záznamu, **O** = odhad nebo úsudek. Dopad na cíl metodiky (bezpečný a udržitelný vývoj s AI): **V** vysoký, **S** střední, **N** nízký. U příležitostí a hrozeb i pravděpodobnost (V/S/N). Položky v kvadrantu jsou seřazené podle dopadu.
 
-**Omezení hodnocení:** jeden projekt, jeden vlastník, 26 dní (2026-11-22 až 12-17), Gate β formálně nevyhlášená, bez kontrolní skupiny. Autor, revizor, tester i většina oponentur byly stejná rodina modelů. Původní analýzu (k 2026-12-01, verze 1.4) připravila AI, která metodiku spoluvytvářela, a posoudili ji dva AI oponenti (jeden jiné rodiny). Tuto aktualizaci (k 2026-12-17, verze 2.0.0) připravila stejná rodina modelů bez nové oponentury; věcnou správnost proti záznamům projektu kontroluje jiná relace. Hodnocení je podklad, rozhoduje vlastník. Verze 2.0.0 zatím žádný projekt neadoptoval; projekt, ze kterého hodnocení vychází, je na 1.6.0, takže položky k profilům 2.0.0 hodnotí text, ne praxi (O).
+**Omezení hodnocení:** jeden projekt, jeden vlastník, 26 dní (2026-11-22 až 12-17), Gate β formálně nevyhlášená, bez kontrolní skupiny. Autor, revizor, tester i většina oponentur byly stejná rodina modelů. Původní analýzu (k 2026-12-01, verze 1.4) připravila AI, která metodiku spoluvytvářela, a posoudili ji dva AI oponenti (jeden jiné rodiny). Tuto aktualizaci (k 2026-12-17, verze 2.0.0) připravila stejná rodina modelů bez nové oponentury; věcnou správnost proti záznamům projektu zkontrolovala jiná relace. Hodnocení je podklad, rozhoduje vlastník. Projekt, ze kterého hodnocení vychází, je na 1.6.0, takže položky k profilům 2.0.0 hodnotí text, ne praxi (O).
 
 **Posun proti hodnocení k 2026-12-01:** W1 a W8 oslabeny (mechanismy 1.3 a 1.4 už běží v povinných checcích), S2, S6 a T3 doplněny o nové záznamy, W4 trvá (podíl PR na analýzy klesl, tempo vydávání se zklidnilo), W2 a W6 zesíleny (1.5 přidala povinnosti a text), nově S8 (dohledatelné verze) a W10 (mechanismy jsou kód, který selhává).
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Neveřejně: vada pravidla s bezpečnostním dopadem, neveřejný podnět / Private: security-relevant rule flaw, non-public proposal"
+    url: "https://github.com/xomtra/most/blob/main/SECURITY.md"
+    about: "Nehlaste veřejně. E-mail podle SECURITY.md. / Do not report publicly. Email as set out in SECURITY.md."
+  - name: "Kontakt / Contact"
+    url: "mailto:info@xomtra.com"
+    about: "Obecné dotazy k metodice MOST. / General questions about the MOST methodology."

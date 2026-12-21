@@ -4,32 +4,38 @@
 
 **A methodology for AI-assisted development where people decide and AI prepares.**
 
-> Status of this README: version 2.0.0, **ACCEPTED** by the owner on 2026-12-17 (tag `v2.0.0`). The SWOT reflects the state as of 2026-12-17: it assesses practice from a project on version 1.6.0 and the 2.0.0 text (section 18) as written, because no project has adopted version 2.0.0 so far. Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+> Status of this README: version 2.2.0, **ACCEPTED** by the owner on 2026-12-21 (tag `v2.2.0`). Versions are numbered MAJOR.MINOR.PATCH (section 14.1). Czech version: `README.cs.md`.
+>
+> The SWOT reflects the state as of 2026-12-17: it assesses practice from a project on version 1.6.0 and the 2.0.0 text (section 18) as written. The 2.1.0 and 2.2.0 changes (section 18 of each version) do not alter the ratings, because their effect has not been documented in practice yet. Version 2.1.0 bears on W2 (new duties for the methodology's owner: selecting proposals, approving their exact wording, the private channel), W6 (the rule balance and the soft size budget in section 14.1), W7 and O3 (a feedback channel: the improvement loop in section 14.5, issue templates and `SECURITY.md`; as of 2026-12-21 the repository has 18 issues, all labelled `podnet` and opened by the project's bot account, none from outside), and T3 and T4 (issue content is untrusted input; conditions for publishing a proposal). Version 2.2.0 bears on S1 (mandatory PR approval always applies, section 3.2), T3 (the agent's remote access to the owner's machine only from an environment where the agent cannot reach the owner's credentials or signing key, section 3.5) and W6 (the clean-up review removed 12 restatements; the Czech text has 27,046 words and 1,130 lines, against 27,026 and 1,141 in 2.1.0 and 24,696 and 1,062 in 2.0.0).
 
-MOST is a practical methodology for software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. From version 2.0.0 it has a general core that applies to every project, and profiles P1–P5 with rules only for a product with a particular property: installed at the user's site, analytical output, user sign-in, a public website, a public project (section 4.7). It grew out of practice on one real open-source project and repeated independent review.
+The MOST methodology is a practical approach to software development in which AI (Claude) writes most of the code, tests and documentation, and a single product owner or a small team makes the decisions. It covers roles, GitHub and CI setup, the PR cycle, independent review, security, migrations, releases, templates and checklists. From version 2.0.0 it has a general core that applies to every project, and profiles P1–P5 with rules only for a product with a particular property: installed at the user's site, analytical output, user sign-in, a public website, a public project (section 4.7). From version 2.1.0, projects record friction with the methodology and send proposals for changes back to this repository (the improvement loop, section 14.5; see Feedback and security). It grew out of practice on one real open-source project and repeated independent review.
 
 ## Who it is for
-- A single owner or a small team, AI agents writing most changes, a repository on GitHub (ideally public), CI in GitHub Actions.
+- A single owner or a small team, AI agents writing most changes under a separate bot account (section 3.1), a repository on GitHub (ideally public), CI in GitHub Actions.
 - Products where security, upgrades and honest communication matter (self-hosted software, data platforms, user tools). Thanks to the profiles, from version 2.0.0 it can also be used for other types of product (for example SaaS, a library, a CLI); there is no practice with them yet.
 - Less suitable for large teams with their own process and human reviewers, for one-off prototypes and for projects without versioned data.
 
 ## Getting started
 1. Read the introduction, the glossary, section 1 (principles) and 5.6 (minimal mode).
 2. Paste the text of section 17.1 into the project instructions and work through the Day 0 checklist (section 16.1, first part).
-3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date". For each profile, state "applies" or "does not apply, because the product does not have the property" (section 4.7).
-4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). The current version is 2.0.0 (tag `v2.0.0`). Take a newer version only after a gap analysis and with the owner's consent.
+3. Create an adoption record (section 14.1) covering only the scope of minimal mode: the default status of the rules is "applies"; record the mechanisms due by Gate β as "manual" or "planned with a date". For each profile, state "applies" or "does not apply, because the product does not have the property" (section 4.7). The improvement loop (section 14.5) may be marked "not adopted" with a reason; the conditions for publishing a proposal (section 14.1) apply regardless.
+4. Pin the version: record in the project instructions the number and tag of the version the project follows (section 14.2). The current version is 2.2.0 (tag `v2.2.0`). Take a newer version only after a gap analysis and with the owner's consent.
 
-**For existing users (up to 1.4, without a pin):** your pinned version is the last version you have an adoption record for. Record it in your instructions before you start reading the text from `main` (section 14.2). Every version can be found by its `vX.Y.Z` tag. Moving from the 1.x series to 2.0.0 is MAJOR: the adoption record states the profiles that apply and converts the statuses as described in section 18 (the "Conversion" paragraph).
+**For existing users (up to 1.4, without a pin):** your pinned version is the last version you have an adoption record for. Record it in your instructions before you start reading the text from `main` (section 14.2). Every version can be found by its `vX.Y.Z` tag. Moving from the 1.x series to the 2.x series is MAJOR: the adoption record states the profiles that apply and converts the statuses as described in section 18 of version 2.0.0 (`archive/`, the "Conversion" paragraph). Moves within the 2.x series (2.0.0 → 2.1.0 → 2.2.0) are MINOR: the adoption record covers only the items in the "Conversion" paragraph of section 18 of each skipped version (earlier versions in `archive/`); the gap analysis covers section 18 of every skipped version (section 14.2). When moving to 2.2.0, a project with a bot but without mandatory approval turns that approval on as a ruleset migration (section 3.2), and uses the agent's remote access to the owner's machine only after checking that the agent cannot reach the owner's credentials or signing key (section 3.5).
+
+**Warning for the 2.1 series** (section 14.2): 3.5 allowed the agent's remote access to the owner's machine, including for signing, without separating the owner's credentials and signing key; fixed in 2.2.0 (see `CHANGELOG.en.md`).
 
 ## Files
 | File | Contents |
 |---|---|
-| `metodika-ai-assisted-vyvoje-v2.0.md` | Czech version (the text for AI context) |
-| `ai-assisted-development-methodology-v2.0.md` | English version with the same structure |
+| `metodika-ai-assisted-vyvoje-v2.2.md` | Czech version (the text for AI context) |
+| `ai-assisted-development-methodology-v2.2.md` | English version with the same structure |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | history of changes in earlier versions |
-| `archive/` | earlier versions, unchanged |
+| `archive/` | earlier versions, unchanged (Czech 1.0–2.1, English 1.1–2.1) |
 | `LICENSE` | CC BY 4.0 licence |
 | `CITATION.cff` | citation data for the methodology |
+| `SECURITY.md` | private reports: rule flaws with a security impact and proposals that should not be public |
+| `.github/ISSUE_TEMPLATE/` | issue templates: methodology change proposal, text error |
 | `scripts/check_profiles.py` | check of the profile tags `[P1]`–`[P5]` in the Czech and English texts against the list in section 4.7 |
 | `tests/` | negative tests of the tag check |
 | `.github/workflows/profiles.yml` | workflow that runs the tag check and its tests on every PR |
@@ -37,10 +43,15 @@ MOST is a practical methodology for software development in which AI (Claude) wr
 The scripts and checks the methodology text names are not in the repository; the text describes the behaviour they must have. The tag check is infrastructure of the methodology repository, not part of the methodology.
 
 ## Licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source and feedback: [github.com/xomtra/most](https://github.com/xomtra/most) (Issues).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the text, including for commercial purposes, as long as you credit the author, link to the licence and indicate changes. Author: Miroslav Dvořák. The text was written in collaboration with AI (Claude); it is provided without warranty and does not replace a security audit. Source: [github.com/xomtra/most](https://github.com/xomtra/most).
+
+## Feedback and security
+- **Proposals to change the methodology** from projects that use the MOST methodology (external ones included): an issue with the "Methodology change proposal" template (record format in section 17.15, procedure in section 14.5). The repository is public and the issue author's account is visible; nothing internal belongs here.
+- **Privately** (a rule flaw with a security impact, a proposal with a hidden source): email info@xomtra.com as set out in [`SECURITY.md`](SECURITY.md). Product vulnerabilities do not belong here.
+- Text errors without a rule change: the "Text error" template.
 
 ## Citation
-Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
+Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo.24760661) (the DOI for all versions; Zenodo also gives each version its own). DOI of version 2.2.0: [doi:10.5281/zenodo.25467688](https://doi.org/10.5281/zenodo.25467688); version 2.1.0: [doi:10.5281/zenodo.25431173](https://doi.org/10.5281/zenodo.25431173). Citation details are in `CITATION.cff`, and GitHub offers them under "Cite this repository". Cite the version your project follows (section 14.2).
 
 ---
 
@@ -50,7 +61,7 @@ Archived on Zenodo: [doi:10.5281/zenodo.24760661](https://doi.org/10.5281/zenodo
 
 **How it is rated:** type of evidence **M** = measured (a run, a count from the API), **D** = documented by a record (repository state, PR, decision), **P** = observation from practice without a record, **O** = estimate or judgement. Impact on the methodology's goal (safe and sustainable development with AI): **H** high, **M** medium, **L** low. Opportunities and threats also have a likelihood (H/M/L). Items in each quadrant are ordered by impact.
 
-**Limitations:** one project, one owner, 26 days (2026-11-22 to 12-17), Gate β not formally declared, no control group. The author, the reviewer, the tester and most of the external reviewers came from the same model family. The original analysis (as of 2026-12-01, version 1.4) was prepared by the AI that co-wrote the methodology and was assessed by two AI reviewers (one from a different family). This update (as of 2026-12-17, version 2.0.0) was prepared by the same model family without a new external review; a different session checks it against the project records for factual accuracy. The assessment is input, and the owner decides. No project has adopted version 2.0.0 yet; the project the assessment draws on is on 1.6.0, so items about the 2.0.0 profiles assess the text, not practice (O).
+**Limitations:** one project, one owner, 26 days (2026-11-22 to 12-17), Gate β not formally declared, no control group. The author, the reviewer, the tester and most of the external reviewers came from the same model family. The original analysis (as of 2026-12-01, version 1.4) was prepared by the AI that co-wrote the methodology and was assessed by two AI reviewers (one from a different family). This update (as of 2026-12-17, version 2.0.0) was prepared by the same model family without a new external review; a different session checked it against the project records for factual accuracy. The assessment is input, and the owner decides. The project the assessment draws on is on 1.6.0, so items about the 2.0.0 profiles assess the text, not practice (O).
 
 **Changes from the assessment as of 2026-12-01:** W1 and W8 weakened (the 1.3 and 1.4 mechanisms now run in required checks), new records added to S2, S6 and T3, W4 persists (the share of analytics PRs fell, the release pace calmed down), W2 and W6 strengthened (1.5 added duties and text), new S8 (traceable versions) and W10 (mechanisms are code that fails).
 
