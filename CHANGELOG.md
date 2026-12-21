@@ -4,8 +4,8 @@ Historie verzí metodiky MOST (do verze 1.4.0 PRCAT, ještě dříve „Metodika
 
 Od verze 1.5.0 se verze číslují MAJOR.MINOR.PATCH (kap. 14.1); verze 1.0–1.4 odpovídají 1.0.0–1.4.0.
 
-## Verze 2.2.0 (návrh 2.2.0-draft.1, 2026-12-21)
-Viz kap. 18 textu verze 2.2. MINOR, úklidová revize podle 14.1: soulad s nevypnutelným jádrem (PR vláken otevírá účet bota; povinné schválení a revize změn CI vlastníkem bez varianty bez bota – 3.1, 3.2, 6.1, 6.4, 16.1) a odstranění 12 redundantních opisů pravidel uvedených jinde (kap. 2, 4.2, 4.7, 9, 13.1, 14, 16.1). K odstranění neoznačena žádná jednotka pravidla. Text kratší o 173 slov (CZ) a 234 slov (EN). Návrh, nepřijato.
+## Verze 2.2.0 (návrh 2.2.0-draft.2, 2026-12-21)
+Viz kap. 18 textu verze 2.2. MINOR, úklidová revize podle 14.1: soulad s nevypnutelným jádrem (PR vláken otevírá účet bota; povinné schválení a revize změn CI vlastníkem bez varianty bez bota; vzdálený přístup na stroj vlastníka bez jeho přístupových údajů a podpisového klíče – 3.1, 3.2, 3.5, 6.1, 6.4, 16.1) a odstranění 12 redundantních opisů pravidel uvedených jinde (kap. 2, 4.2, 4.7, 9, 13.1, 14, 16.1). K odstranění neoznačena žádná jednotka pravidla. Text kratší o 55 slov (CZ) a 56 slov (EN). Návrh, nepřijato.
 
 ## Verze 2.1.0 (2026-12-19)
 Viz kap. 18 textu verze 2.1. MINOR: smyčka zlepšování (14.5, deník tření 17.15, spouštěče, filtr, kanály, převod podnětů mezi verzemi), řídicí kritérium změn, podmínky zveřejnění podnětu, kritérium pro zmírnění, odstranění a automatizaci, bilance a měkký rozpočet, úklidová revize a odstraňování pravidel (14.1). Repozitář: `SECURITY.md` (neveřejný kanál) a šablony issue (podnět, chyba textu); verzi nemění. Přijato vlastníkem 2026-12-19.
